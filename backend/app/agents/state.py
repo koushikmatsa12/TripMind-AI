@@ -65,3 +65,4 @@ class WorkflowState(BaseModel):
     max_replans: int = 3
     events: List[AgentEvent] = Field(default_factory=list)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+

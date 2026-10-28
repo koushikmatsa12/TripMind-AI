@@ -50,3 +50,4 @@ async def test_register_and_login_flow(async_client: AsyncClient):
     me_resp = await async_client.get("/api/v1/auth/me", headers={"Authorization": f"Bearer {token}"})
     assert me_resp.status_code == 200
     assert me_resp.json()["data"]["username"] == "janedoe"
+

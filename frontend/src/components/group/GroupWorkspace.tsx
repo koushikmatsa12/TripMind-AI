@@ -4,11 +4,11 @@ import {
   UserPlus,
   Send,
   ThumbsUp,
-  ThumbsDown,
   Shield,
   Copy,
   Check,
   MessageSquare,
+  Share2,
 } from 'lucide-react';
 import { ActivityVoteSummary, GroupMember, TripComment } from '../../types';
 
@@ -16,17 +16,19 @@ interface GroupWorkspaceProps {
   tripId: string;
   members: GroupMember[];
   comments: TripComment[];
-  votes: ActivityVoteSummary[];
+  votes?: ActivityVoteSummary[];
+  invitationToken?: string;
   onInvite: (email: string, role: string) => Promise<{ invitation_link: string }>;
   onAddComment: (content: string) => Promise<void>;
-  onVote: (activityId: string, vote: number) => Promise<void>;
+  onVote?: (activityId: string, vote: number) => Promise<void>;
 }
 
 export const GroupWorkspace: React.FC<GroupWorkspaceProps> = ({
   tripId,
   members,
   comments,
-  votes,
+  votes = [],
+  invitationToken,
   onInvite,
   onAddComment,
   onVote,
@@ -34,6 +36,7 @@ export const GroupWorkspace: React.FC<GroupWorkspaceProps> = ({
   const [inviteEmail, setInviteEmail] = useState('');
   const [inviteRole, setInviteRole] = useState('editor');
   const [copiedLink, setCopiedLink] = useState('');
+  const [isCopied, setIsCopied] = useState(false);
   const [isInviting, setIsInviting] = useState(false);
   const [commentContent, setCommentContent] = useState('');
   const [isPostingComment, setIsPostingComment] = useState(false);
@@ -52,6 +55,14 @@ export const GroupWorkspace: React.FC<GroupWorkspaceProps> = ({
     }
   };
 
+  const handleCopyLink = () => {
+    const linkToCopy = copiedLink || (invitationToken ? `${window.location.origin}/join/${invitationToken}` : '');
+    if (!linkToCopy) return;
+    navigator.clipboard.writeText(linkToCopy);
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2500);
+  };
+
   const handleCommentSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!commentContent.trim()) return;
@@ -64,138 +75,164 @@ export const GroupWorkspace: React.FC<GroupWorkspaceProps> = ({
     }
   };
 
-  const copyToClipboard = (text: string) => {
-    navigator.clipboard.writeText(text);
-    alert('Invitation link copied to clipboard!');
-  };
-
   return (
-    <div className="space-y-6">
-      {/* Invite Collaborator Bar */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-2 flex items-center gap-2">
-          <UserPlus className="w-4 h-4 text-teal-600" />
-          <span>Invite Collaborators to Trip</span>
-        </h4>
-        <p className="text-xs text-slate-400 mb-4">
-          Share trip planning with friends or family. Collaborators can vote on activities, discuss options, and make edits.
-        </p>
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {/* Left Column: Members & Invite */}
+      <div className="space-y-6 lg:col-span-1">
+        {/* Invite Card */}
+        <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm space-y-4">
+          <h3 className="text-base font-black text-tripmind-charcoal-900 dark:text-white flex items-center gap-2">
+            <UserPlus className="w-4 h-4 text-tripmind-coral" />
+            <span>Invite Collaborators</span>
+          </h3>
 
-        <form onSubmit={handleInviteSubmit} className="flex flex-col sm:flex-row gap-2">
-          <input
-            type="email"
-            placeholder="friend@example.com"
-            value={inviteEmail}
-            onChange={e => setInviteEmail(e.target.value)}
-            className="flex-1 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white"
-            required
-          />
-          <select
-            value={inviteRole}
-            onChange={e => setInviteRole(e.target.value)}
-            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white"
-          >
-            <option value="editor">Editor (Can edit & vote)</option>
-            <option value="viewer">Viewer (Read-only & vote)</option>
-          </select>
-          <button
-            type="submit"
-            disabled={isInviting}
-            className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold shadow-sm transition-all disabled:opacity-50 flex items-center justify-center gap-1.5"
-          >
-            <span>{isInviting ? 'Generating...' : 'Create Invite'}</span>
-          </button>
-        </form>
+          <form onSubmit={handleInviteSubmit} className="space-y-3">
+            <div>
+              <label className="block text-[11px] font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
+                Friend or Family Email
+              </label>
+              <input
+                type="email"
+                required
+                placeholder="friend@example.com"
+                value={inviteEmail}
+                onChange={e => setInviteEmail(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+              />
+            </div>
 
-        {copiedLink && (
-          <div className="mt-3 p-3 rounded-xl bg-teal-50 dark:bg-teal-950/40 border border-teal-200 dark:border-teal-800 flex items-center justify-between text-xs">
-            <span className="truncate mr-2 text-teal-900 dark:text-teal-200 font-mono">{copiedLink}</span>
+            <div>
+              <label className="block text-[11px] font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
+                Access Permission
+              </label>
+              <select
+                value={inviteRole}
+                onChange={e => setInviteRole(e.target.value)}
+                className="w-full px-3.5 py-2.5 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-xs font-semibold capitalize"
+              >
+                <option value="editor">Editor (Can edit & vote)</option>
+                <option value="viewer">Viewer (Read-only)</option>
+              </select>
+            </div>
+
             <button
-              onClick={() => copyToClipboard(copiedLink)}
-              className="p-1 rounded bg-teal-600 text-white hover:bg-teal-500 flex items-center gap-1 px-2 flex-shrink-0"
+              type="submit"
+              disabled={isInviting}
+              className="w-full py-2.5 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 font-black text-xs shadow-warm-sm hover:scale-[1.02] active:scale-[0.98] transition-all disabled:opacity-50"
             >
-              <Copy className="w-3 h-3" />
-              <span>Copy Link</span>
+              {isInviting ? 'Generating Invitation...' : 'Send Invitation'}
             </button>
-          </div>
-        )}
-      </div>
+          </form>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Quick Copy Link */}
+          {(copiedLink || invitationToken) && (
+            <div className="pt-2 border-t border-tripmind-ivory-200 dark:border-tripmind-charcoal-800">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-tripmind-charcoal-400 block mb-1.5">
+                Shareable Invite Link
+              </span>
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  readOnly
+                  value={copiedLink || (invitationToken ? `${window.location.origin}/join/${invitationToken}` : '')}
+                  className="flex-1 px-3 py-1.5 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-[11px] font-mono text-tripmind-charcoal-600 truncate"
+                />
+                <button
+                  type="button"
+                  onClick={handleCopyLink}
+                  className="p-2 rounded-xl bg-tripmind-yellow text-tripmind-charcoal-950 hover:scale-105 transition-transform"
+                  title="Copy link"
+                >
+                  {isCopied ? <Check className="w-4 h-4 text-emerald-800" /> : <Copy className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+
         {/* Members List */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-            <Users className="w-4 h-4 text-teal-600" />
-            <span>Trip Collaborators ({members.length})</span>
-          </h4>
-          <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
-            {members.map(m => (
-              <div key={m.id} className="py-3 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-8 h-8 rounded-full bg-teal-100 dark:bg-teal-900 text-teal-700 dark:text-teal-300 font-bold flex items-center justify-center text-xs">
-                    {m.full_name?.charAt(0) || m.username?.charAt(0) || 'U'}
-                  </div>
-                  <div>
-                    <span className="font-semibold text-slate-900 dark:text-white">{m.full_name || m.username}</span>
-                    <span className="block text-[11px] text-slate-400">{m.email}</span>
-                  </div>
+        <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-black text-tripmind-charcoal-900 dark:text-white flex items-center gap-2">
+              <Users className="w-4 h-4 text-tripmind-forest dark:text-emerald-400" />
+              <span>Trip Members</span>
+            </h3>
+            <span className="text-xs font-bold text-tripmind-charcoal-400">{members.length} Active</span>
+          </div>
+
+          <div className="divide-y divide-tripmind-ivory-200 dark:divide-tripmind-charcoal-800">
+            {members.map(member => (
+              <div key={member.id} className="py-2.5 flex items-center justify-between text-xs">
+                <div>
+                  <span className="font-bold text-tripmind-charcoal-900 dark:text-white block">
+                    {member.user_id}
+                  </span>
+                  <span className="text-[10px] text-tripmind-charcoal-400">
+                    Joined {new Date(member.joined_at).toLocaleDateString()}
+                  </span>
                 </div>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                  {m.role}
+                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 capitalize">
+                  {member.role}
                 </span>
               </div>
             ))}
           </div>
         </div>
+      </div>
 
-        {/* Discussion / Comments Feed */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between h-[420px]">
-          <div>
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-              <MessageSquare className="w-4 h-4 text-indigo-500" />
-              <span>Trip Discussion ({comments.length})</span>
-            </h4>
+      {/* Right Column: Discussion Feed */}
+      <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm lg:col-span-2 flex flex-col justify-between space-y-4">
+        <div>
+          <h3 className="text-base font-black text-tripmind-charcoal-900 dark:text-white flex items-center gap-2 mb-4">
+            <MessageSquare className="w-4 h-4 text-tripmind-coral" />
+            <span>Group Discussion & Activity Notes</span>
+          </h3>
 
-            <div className="overflow-y-auto max-h-64 space-y-3 pr-1">
-              {comments.length > 0 ? (
-                comments.map(c => (
-                  <div
-                    key={c.id}
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 text-xs"
-                  >
-                    <div className="flex items-center justify-between text-slate-400 text-[10px] mb-1">
-                      <span className="font-bold text-slate-700 dark:text-slate-300">{c.user_name}</span>
-                      <span>{new Date(c.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-                    </div>
-                    <p className="text-slate-800 dark:text-slate-200">{c.content}</p>
+          <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
+            {comments.length > 0 ? (
+              comments.map(c => (
+                <div
+                  key={c.id}
+                  className="p-4 rounded-2xl bg-tripmind-ivory/60 dark:bg-tripmind-charcoal-800 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 space-y-1"
+                >
+                  <div className="flex items-center justify-between text-xs font-bold">
+                    <span className="text-tripmind-charcoal-900 dark:text-white">{c.user_id}</span>
+                    <span className="text-[10px] font-normal text-tripmind-charcoal-400 font-mono">
+                      {new Date(c.created_at).toLocaleTimeString()}
+                    </span>
                   </div>
-                ))
-              ) : (
-                <div className="py-12 text-center text-xs text-slate-400">
-                  No comments yet. Start the conversation with your travel companions!
+                  <p className="text-xs text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 font-medium leading-relaxed">
+                    {c.content}
+                  </p>
                 </div>
-              )}
-            </div>
+              ))
+            ) : (
+              <div className="py-16 text-center text-xs text-tripmind-charcoal-400">
+                No discussion messages yet. Start the conversation with your fellow travelers!
+              </div>
+            )}
           </div>
-
-          {/* Comment input form */}
-          <form onSubmit={handleCommentSubmit} className="mt-3 flex gap-2">
-            <input
-              type="text"
-              placeholder="Ask a question or suggest an idea..."
-              value={commentContent}
-              onChange={e => setCommentContent(e.target.value)}
-              className="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs text-slate-900 dark:text-white"
-            />
-            <button
-              type="submit"
-              disabled={isPostingComment || !commentContent.trim()}
-              className="px-3.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold shadow-sm transition-all disabled:opacity-50 flex items-center gap-1"
-            >
-              <Send className="w-3.5 h-3.5" />
-            </button>
-          </form>
         </div>
+
+        {/* Post Message Input Form */}
+        <form onSubmit={handleCommentSubmit} className="pt-4 border-t border-tripmind-ivory-200 dark:border-tripmind-charcoal-800 flex items-center gap-2">
+          <input
+            type="text"
+            required
+            placeholder="Suggest a museum, restaurant, or travel note..."
+            value={commentContent}
+            onChange={e => setCommentContent(e.target.value)}
+            className="flex-1 px-4 py-2.5 rounded-full border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+          />
+          <button
+            type="submit"
+            disabled={isPostingComment}
+            className="p-2.5 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 hover:scale-105 active:scale-95 transition-transform disabled:opacity-50"
+            title="Post comment"
+          >
+            <Send className="w-4 h-4" />
+          </button>
+        </form>
       </div>
     </div>
   );

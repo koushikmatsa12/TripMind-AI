@@ -51,3 +51,4 @@ class WeatherAgent:
         )
         state.events.append(event)
         return state
+

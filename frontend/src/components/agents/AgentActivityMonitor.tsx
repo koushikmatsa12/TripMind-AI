@@ -9,95 +9,114 @@ import {
   Layers,
   Database,
   ExternalLink,
+  RefreshCw,
+  Sparkles,
 } from 'lucide-react';
 import { AgentEvent, AgentRun, ValidationFinding } from '../../types';
 
 interface AgentActivityMonitorProps {
   run?: AgentRun | null;
   events: AgentEvent[];
+  onTriggerRun?: () => void;
+  isRunning?: boolean;
 }
 
-export const AgentActivityMonitor: React.FC<AgentActivityMonitorProps> = ({ run, events }) => {
+export const AgentActivityMonitor: React.FC<AgentActivityMonitorProps> = ({
+  run,
+  events,
+  onTriggerRun,
+  isRunning = false,
+}) => {
   return (
     <div className="space-y-6">
       {/* Execution Run Summary Card */}
-      {run && (
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      {run ? (
+        <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">
+              <span className="text-[10px] font-black uppercase tracking-wider text-tripmind-coral">
                 Execution Run ID:
               </span>
-              <code className="text-xs px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+              <code className="text-[11px] px-2 py-0.5 rounded-md bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 font-mono">
                 {run.id}
               </code>
             </div>
-            <h3 className="text-base font-bold text-slate-900 dark:text-white mt-1.5 flex items-center gap-2">
-              <Cpu className="w-5 h-5 text-teal-500" />
-              <span>Multi-Agent Planning Pipeline</span>
+            <h3 className="text-lg font-black text-tripmind-charcoal-900 dark:text-white mt-1.5 flex items-center gap-2">
+              <Cpu className="w-5 h-5 text-tripmind-yellow-600 dark:text-tripmind-yellow" />
+              <span>Multi-Agent Orchestration Pipeline</span>
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              Stage: <span className="font-semibold capitalize text-slate-700 dark:text-slate-300">{run.workflow_stage.replace('_', ' ')}</span> • Replanning loops: {run.retry_count} • Feasibility:{' '}
-              <span className={`font-semibold ${run.is_feasible ? 'text-emerald-600' : 'text-rose-600'}`}>
-                {run.is_feasible ? 'Deterministic Verified' : 'Critical Constraints Active'}
+            <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-1 font-medium">
+              Stage: <span className="font-bold capitalize text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200">{run.workflow_stage.replace('_', ' ')}</span> • Replanning loops: {run.retry_count} • Feasibility:{' '}
+              <span className={`font-bold ${run.is_feasible ? 'text-tripmind-forest dark:text-emerald-400' : 'text-tripmind-coral'}`}>
+                {run.is_feasible ? 'Deterministic Verified (100%)' : 'Critical Constraints Active'}
               </span>
             </p>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-3">
             <span
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider ${
+              className={`px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-wider ${
                 run.status === 'completed'
-                  ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-300/40'
+                  ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300/40'
                   : run.status === 'partially_completed'
-                  ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-300/40'
-                  : 'bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-300/40'
+                  ? 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300 border border-amber-300/40'
+                  : 'bg-tripmind-yellow/20 text-tripmind-charcoal-900 dark:text-tripmind-yellow border border-tripmind-yellow/40'
               }`}
             >
               {run.status.replace('_', ' ')}
             </span>
+
+            {onTriggerRun && (
+              <button
+                onClick={onTriggerRun}
+                disabled={isRunning}
+                className="px-4 py-2 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 font-black text-xs shadow-warm-sm flex items-center gap-1.5 hover:scale-105 active:scale-95 transition-all disabled:opacity-50"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isRunning ? 'animate-spin' : ''}`} />
+                <span>{isRunning ? 'Planning...' : 'Re-run Graph'}</span>
+              </button>
+            )}
           </div>
+        </div>
+      ) : (
+        <div className="p-8 text-center rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 space-y-3">
+          <Cpu className="w-8 h-8 text-tripmind-yellow mx-auto" />
+          <h4 className="font-black text-sm text-tripmind-charcoal-900 dark:text-white">
+            No Active Execution Recorded
+          </h4>
+          <p className="text-xs text-tripmind-charcoal-400 max-w-sm mx-auto">
+            Click Generate Itinerary to launch the 12 specialized agents and inspect their live execution trace.
+          </p>
         </div>
       )}
 
       {/* Validation Findings Table */}
       {run && run.findings && run.findings.length > 0 && (
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-amber-500" />
+        <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm">
+          <h4 className="text-sm font-black text-tripmind-charcoal-900 dark:text-white mb-4 flex items-center gap-2">
+            <ShieldAlert className="w-4 h-4 text-tripmind-coral" />
             <span>Critic & Verification Audit Findings</span>
           </h4>
-          <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+          <div className="divide-y divide-tripmind-ivory-200 dark:divide-tripmind-charcoal-800 text-xs font-semibold">
             {run.findings.map((f, i) => (
-              <div key={i} className="py-2.5 flex items-start gap-3">
+              <div key={i} className="py-3 flex items-start gap-3">
                 {f.severity === 'critical' ? (
-                  <ShieldAlert className="w-4 h-4 text-rose-500 flex-shrink-0 mt-0.5" />
+                  <ShieldAlert className="w-4 h-4 text-tripmind-coral flex-shrink-0 mt-0.5" />
                 ) : f.severity === 'warning' ? (
                   <AlertTriangle className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
                 ) : (
                   <Info className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />
                 )}
                 <div>
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold uppercase tracking-wider text-[10px] text-slate-500">
-                      {f.rule_code}
+                  <div className="flex items-center gap-2 mb-0.5">
+                    <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300">
+                      {f.code}
                     </span>
-                    <span
-                      className={`text-[9px] uppercase font-bold px-1.5 py-0.2 rounded ${
-                        f.severity === 'critical'
-                          ? 'bg-rose-100 text-rose-700'
-                          : f.severity === 'warning'
-                          ? 'bg-amber-100 text-amber-700'
-                          : 'bg-blue-100 text-blue-700'
-                      }`}
-                    >
-                      {f.severity}
+                    <span className="font-bold text-tripmind-charcoal-900 dark:text-white">
+                      Day {f.day_number || 'General'}
                     </span>
-                    {f.day_number && (
-                      <span className="text-[10px] text-slate-400">Day {f.day_number}</span>
-                    )}
                   </div>
-                  <p className="mt-1 text-slate-700 dark:text-slate-300 font-medium">{f.message}</p>
+                  <p className="text-tripmind-charcoal-600 dark:text-tripmind-charcoal-400">{f.message}</p>
                 </div>
               </div>
             ))}
@@ -105,75 +124,62 @@ export const AgentActivityMonitor: React.FC<AgentActivityMonitorProps> = ({ run,
         </div>
       )}
 
-      {/* Persisted Agent Execution Events Stream */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-          <Layers className="w-4 h-4 text-teal-600" />
-          <span>Agent Execution Trace & Evidence Provenance</span>
-        </h4>
+      {/* Persisted Agent Execution Trace Timeline */}
+      <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm space-y-4">
+        <div className="flex items-center justify-between">
+          <h4 className="text-sm font-black text-tripmind-charcoal-900 dark:text-white flex items-center gap-2">
+            <Layers className="w-4 h-4 text-tripmind-forest dark:text-emerald-400" />
+            <span>Persisted Multi-Agent Event Stream</span>
+          </h4>
+          <span className="text-[10px] font-bold text-tripmind-charcoal-400">
+            {events.length} Trace Events Recorded
+          </span>
+        </div>
 
-        {events.length > 0 ? (
-          <div className="space-y-4">
-            {events.map((ev, idx) => (
-              <div
-                key={ev.id || idx}
-                className="p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 text-xs flex items-start gap-3"
-              >
-                <div className="w-6 h-6 rounded-full bg-teal-100 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center font-bold text-[10px] flex-shrink-0 mt-0.5">
-                  {idx + 1}
+        <div className="divide-y divide-tripmind-ivory-200 dark:divide-tripmind-charcoal-800 max-h-96 overflow-y-auto">
+          {events.length > 0 ? (
+            events.map((ev, i) => (
+              <div key={ev.id || i} className="py-3.5 flex items-start gap-3.5 text-xs">
+                <div className="w-8 h-8 rounded-full bg-tripmind-yellow/20 text-tripmind-charcoal-900 dark:text-tripmind-yellow flex items-center justify-center flex-shrink-0 font-bold text-[10px]">
+                  {i + 1}
                 </div>
 
-                <div className="flex-1">
-                  <div className="flex items-center justify-between gap-2 flex-wrap">
-                    <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-900 dark:text-white capitalize">
-                        {ev.agent_type.replace('_', ' ')} Agent
-                      </span>
-                      <span
-                        className={`px-1.5 py-0.5 rounded text-[10px] font-bold uppercase ${
-                          ev.status === 'completed'
-                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
-                            : 'bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300'
-                        }`}
-                      >
-                        {ev.status}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-2 text-[11px] text-slate-400">
-                      <Clock className="w-3 h-3" />
-                      <span>{ev.duration_ms ? `${ev.duration_ms.toFixed(0)}ms` : 'instant'}</span>
-                      <span>•</span>
-                      <span>{new Date(ev.timestamp).toLocaleTimeString()}</span>
-                    </div>
+                <div className="flex-1 space-y-1">
+                  <div className="flex items-center justify-between">
+                    <span className="font-black text-tripmind-charcoal-900 dark:text-white capitalize">
+                      {ev.agent_type.replace('_', ' ')}
+                    </span>
+                    <span className="text-[10px] text-tripmind-charcoal-400 font-mono">
+                      {new Date(ev.timestamp).toLocaleTimeString()}
+                    </span>
                   </div>
 
-                  <p className="mt-1.5 text-slate-700 dark:text-slate-300 font-medium">{ev.message}</p>
+                  <p className="text-tripmind-charcoal-600 dark:text-tripmind-charcoal-300 font-medium">
+                    {ev.message}
+                  </p>
 
-                  {/* Sourced Providers Badges */}
+                  {/* Sourced Data Attribution Tags */}
                   {ev.data_sources && ev.data_sources.length > 0 && (
-                    <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[10px] text-slate-400 font-semibold uppercase">Sources:</span>
-                      {ev.data_sources.map((src, sIdx) => (
+                    <div className="flex flex-wrap items-center gap-1.5 pt-1">
+                      {ev.data_sources.map((src, idx) => (
                         <span
-                          key={sIdx}
-                          className="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400"
+                          key={idx}
+                          className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700"
                         >
-                          <Database className="w-2.5 h-2.5 text-teal-500" />
-                          <span>{src}</span>
+                          Source: {src}
                         </span>
                       ))}
                     </div>
                   )}
                 </div>
               </div>
-            ))}
-          </div>
-        ) : (
-          <div className="py-8 text-center text-xs text-slate-400">
-            No agent events recorded yet for this trip.
-          </div>
-        )}
+            ))
+          ) : (
+            <div className="py-12 text-center text-xs text-tripmind-charcoal-400">
+              No events in current pipeline trace.
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

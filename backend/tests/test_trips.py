@@ -57,3 +57,4 @@ async def test_trip_invalid_dates_rejected(async_client: AsyncClient, auth_heade
     
     resp = await async_client.post("/api/v1/trips/", json=payload, headers=auth_headers)
     assert resp.status_code == 422
+

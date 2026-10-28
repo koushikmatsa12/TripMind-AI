@@ -52,3 +52,4 @@ Verification status values:
 - `estimated`: Calculated using deterministic algorithmic models.
 - `user_provided`: Explicitly supplied by the traveler.
 - `unavailable`: Data currently unreachable.
+

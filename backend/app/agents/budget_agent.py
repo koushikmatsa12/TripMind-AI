@@ -152,3 +152,4 @@ class BudgetAgent:
         )
         state.events.append(event)
         return state
+

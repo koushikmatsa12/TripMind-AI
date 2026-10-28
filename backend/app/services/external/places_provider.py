@@ -227,3 +227,4 @@ class PlacesProvider:
                 )
             ))
         return results
+

@@ -11,3 +11,4 @@ def get_inference_provider() -> InferenceProvider:
     if provider_name == "openai":
         return OpenAIProvider()
     return OllamaProvider()
+

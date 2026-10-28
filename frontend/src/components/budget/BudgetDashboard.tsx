@@ -5,10 +5,6 @@ import {
   Cell,
   ResponsiveContainer,
   Tooltip,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
 } from 'recharts';
 import {
   DollarSign,
@@ -19,23 +15,26 @@ import {
   AlertCircle,
   PieChart as PieIcon,
   ShieldCheck,
+  CheckCircle2,
 } from 'lucide-react';
 import { BudgetAnalysis, Expense } from '../../types';
 
 interface BudgetDashboardProps {
-  budget: BudgetAnalysis;
+  budget: BudgetAnalysis | null;
   expenses: Expense[];
   onAddExpense: (expense: any) => Promise<void>;
   onDeleteExpense: (expenseId: string) => Promise<void>;
+  currency?: string;
 }
 
-const COLORS = ['#0d9488', '#0284c7', '#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981'];
+const PALETTE = ['#F5BE38', '#E65353', '#456B4E', '#22272E', '#DF9F1C', '#8A580C', '#5C8C67'];
 
 export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
   budget,
   expenses,
   onAddExpense,
   onDeleteExpense,
+  currency = 'USD',
 }) => {
   const [showAddForm, setShowAddForm] = useState(false);
   const [formData, setFormData] = useState({
@@ -47,10 +46,27 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  if (!budget) {
+    return (
+      <div className="p-12 text-center rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 space-y-4">
+        <DollarSign className="w-8 h-8 text-tripmind-yellow mx-auto" />
+        <h3 className="text-lg font-black text-tripmind-charcoal-900 dark:text-white">
+          No Budget Analysis Yet
+        </h3>
+        <p className="text-xs text-tripmind-charcoal-500 max-w-sm mx-auto">
+          Generate an itinerary to receive itemized lodging, transit, activity, and dining estimates computed by our Budget Intelligence Agent.
+        </p>
+      </div>
+    );
+  }
+
   const chartData = Object.entries(budget.categories || {}).map(([key, item]) => ({
     name: key.replace('_', ' ').toUpperCase(),
     value: item.amount,
   }));
+
+  const totalActual = expenses.reduce((acc, e) => acc + (e.amount || 0), 0);
+  const isOverBudget = totalActual > budget.total_budget;
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -62,7 +78,7 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
         title: formData.title,
         category: formData.category,
         amount: parseFloat(formData.amount),
-        currency: budget.currency || 'USD',
+        currency: budget.currency || currency,
         date: formData.date,
         notes: formData.notes,
       });
@@ -81,229 +97,256 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
 
   return (
     <div className="space-y-6">
-      {/* KPI Cards Header */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold">
-            <span>Total Budget</span>
-            <DollarSign className="w-4 h-4 text-teal-500" />
+      {/* Overview Cards */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-tripmind-charcoal-400">
+            Target Budget Ceiling
+          </span>
+          <div className="text-2xl font-black text-tripmind-charcoal-900 dark:text-white mt-1">
+            ${budget.total_budget?.toLocaleString()}{' '}
+            <span className="text-xs font-normal text-tripmind-charcoal-400">{budget.currency}</span>
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
-            ${budget.total_budget.toLocaleString()}
-          </div>
-          <div className="mt-1 text-xs text-slate-400">Target limit configured</div>
+          <span className="text-[11px] font-bold text-tripmind-forest dark:text-emerald-400 flex items-center gap-1 mt-2">
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>Deterministic Math Check</span>
+          </span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold">
-            <span>Planned Itinerary Cost</span>
-            <TrendingUp className="w-4 h-4 text-blue-500" />
+        <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-tripmind-charcoal-400">
+            Planned Total Estimate
+          </span>
+          <div className="text-2xl font-black text-tripmind-charcoal-900 dark:text-white mt-1">
+            ${budget.total_estimated_cost?.toLocaleString()}{' '}
+            <span className="text-xs font-normal text-tripmind-charcoal-400">{budget.currency}</span>
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
-            ${budget.total_estimated_cost.toLocaleString()}
-          </div>
-          <div className="mt-1 text-xs text-slate-400">
-            {budget.utilization_percentage}% of total budget
-          </div>
+          <span className="text-[11px] font-semibold text-tripmind-charcoal-500 mt-2 block">
+            {((budget.total_estimated_cost / budget.total_budget) * 100).toFixed(0)}% of ceiling utilized
+          </span>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold">
-            <span>Actual Logged Expenses</span>
-            <CreditCard className="w-4 h-4 text-indigo-500" />
+        <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-tripmind-charcoal-400">
+            Logged Actual Expenses
+          </span>
+          <div className={`text-2xl font-black mt-1 ${isOverBudget ? 'text-tripmind-coral' : 'text-tripmind-charcoal-900 dark:text-white'}`}>
+            ${totalActual.toLocaleString()}{' '}
+            <span className="text-xs font-normal text-tripmind-charcoal-400">{budget.currency}</span>
           </div>
-          <div className="mt-2 text-2xl font-extrabold text-slate-900 dark:text-white">
-            ${budget.actual_spending_total.toLocaleString()}
-          </div>
-          <div className="mt-1 text-xs text-slate-400">{expenses.length} transaction(s) recorded</div>
-        </div>
-
-        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-semibold">
-            <span>Remaining Budget</span>
-            <ShieldCheck className="w-4 h-4 text-emerald-500" />
-          </div>
-          <div
-            className={`mt-2 text-2xl font-extrabold ${
-              budget.actual_remaining_budget >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600'
-            }`}
-          >
-            ${budget.actual_remaining_budget.toLocaleString()}
-          </div>
-          <div className="mt-1 text-xs text-slate-400">
-            {budget.actual_remaining_budget >= 0 ? 'Available surplus' : 'Budget overrun'}
-          </div>
+          <span className="text-[11px] font-semibold text-tripmind-charcoal-500 mt-2 block">
+            {expenses.length} actual expense records logged
+          </span>
         </div>
       </div>
 
-      {/* Breakdown Chart & Category Table */}
+      {/* Chart & Category Allocation */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Category Donut Chart */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
-            <PieIcon className="w-4 h-4 text-teal-600" />
-            <span>Estimated Cost by Category</span>
-          </h4>
+        <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-black text-tripmind-charcoal-900 dark:text-white flex items-center gap-2">
+              <PieIcon className="w-4 h-4 text-tripmind-yellow-600 dark:text-tripmind-yellow" />
+              <span>Category Allocation</span>
+            </h3>
+            <span className="text-[10px] font-bold text-tripmind-charcoal-400">
+              Verified & Estimated Breakdowns
+            </span>
+          </div>
 
-          {chartData.length > 0 ? (
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={chartData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={55}
-                    outerRadius={85}
-                    paddingAngle={3}
-                    dataKey="value"
-                  >
-                    {chartData.map((_, index) => (
-                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip
-                    formatter={(val: number) => [`$${val.toFixed(2)}`, 'Cost']}
-                    contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px rgba(0,0,0,0.1)' }}
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
+                <Pie
+                  data={chartData}
+                  cx="50%"
+                  cy="50%"
+                  innerRadius={60}
+                  outerRadius={95}
+                  paddingAngle={4}
+                  dataKey="value"
+                >
+                  {chartData.map((_, index) => (
+                    <Cell key={`cell-${index}`} fill={PALETTE[index % PALETTE.length]} />
+                  ))}
+                </Pie>
+                <Tooltip
+                  formatter={(val: any) => [`$${val.toLocaleString()}`, 'Estimated']}
+                  contentStyle={{
+                    backgroundColor: '#22272E',
+                    borderColor: '#343E4B',
+                    borderRadius: '16px',
+                    color: '#FFFFFF',
+                    fontSize: '12px',
+                    fontWeight: 'bold',
+                  }}
+                />
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
+
+          {/* Category Chips List */}
+          <div className="grid grid-cols-2 gap-2 pt-2">
+            {Object.entries(budget.categories || {}).map(([key, item], idx) => (
+              <div
+                key={key}
+                className="p-3 rounded-2xl bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 flex items-center justify-between text-xs"
+              >
+                <div className="flex items-center gap-2">
+                  <div
+                    className="w-3 h-3 rounded-full flex-shrink-0"
+                    style={{ backgroundColor: PALETTE[idx % PALETTE.length] }}
                   />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-          ) : (
-            <div className="h-64 flex items-center justify-center text-xs text-slate-400">
-              Generate an itinerary to view category breakdown
-            </div>
-          )}
-        </div>
-
-        {/* Category Details Table */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col justify-between">
-          <div>
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3">Planned Breakdown</h4>
-            <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
-              {Object.entries(budget.categories || {}).map(([key, cat]) => (
-                <div key={key} className="py-2.5 flex items-center justify-between">
-                  <div>
-                    <span className="font-semibold text-slate-800 dark:text-slate-200 capitalize">
-                      {key.replace('_', ' ')}
-                    </span>
-                    <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 uppercase">
-                      {cat.price_status}
-                    </span>
-                    <p className="text-[11px] text-slate-400">{cat.description}</p>
-                  </div>
-                  <div className="text-right">
-                    <span className="font-bold text-slate-900 dark:text-white text-sm">
-                      ${cat.amount.toFixed(2)}
-                    </span>
-                    <p className="text-[10px] text-slate-400">${cat.per_day.toFixed(2)} / day</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Actual Expenses Section */}
-      <div className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h4 className="text-sm font-bold text-slate-900 dark:text-white">Actual Trip Expenses</h4>
-            <p className="text-xs text-slate-400">Track and verify real receipts during travel</p>
-          </div>
-          <button
-            onClick={() => setShowAddForm(!showAddForm)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold shadow-sm transition-all"
-          >
-            <Plus className="w-3.5 h-3.5" />
-            <span>Log Expense</span>
-          </button>
-        </div>
-
-        {/* Add Expense Form */}
-        {showAddForm && (
-          <form onSubmit={handleFormSubmit} className="mb-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700/60 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-3">
-            <input
-              type="text"
-              placeholder="Title (e.g. Dinner, Taxi)"
-              value={formData.title}
-              onChange={e => setFormData({ ...formData, title: e.target.value })}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
-              required
-            />
-            <select
-              value={formData.category}
-              onChange={e => setFormData({ ...formData, category: e.target.value })}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
-            >
-              <option value="food">Food & Dining</option>
-              <option value="local_transport">Local Transport</option>
-              <option value="accommodation">Accommodation</option>
-              <option value="activities">Activities & Tickets</option>
-              <option value="shopping">Shopping</option>
-              <option value="miscellaneous">Miscellaneous</option>
-            </select>
-            <input
-              type="number"
-              step="0.01"
-              placeholder="Amount ($)"
-              value={formData.amount}
-              onChange={e => setFormData({ ...formData, amount: e.target.value })}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
-              required
-            />
-            <input
-              type="date"
-              value={formData.date}
-              onChange={e => setFormData({ ...formData, date: e.target.value })}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
-              required
-            />
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-semibold hover:bg-teal-500 disabled:opacity-50"
-            >
-              {isSubmitting ? 'Saving...' : 'Add Record'}
-            </button>
-          </form>
-        )}
-
-        {/* Expenses List */}
-        {expenses.length > 0 ? (
-          <div className="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
-            {expenses.map(exp => (
-              <div key={exp.id} className="py-2.5 flex items-center justify-between">
-                <div>
-                  <span className="font-semibold text-slate-800 dark:text-slate-200">{exp.title}</span>
-                  <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 capitalize">
-                    {exp.category.replace('_', ' ')}
+                  <span className="font-bold capitalize text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200">
+                    {key.replace('_', ' ')}
                   </span>
-                  <div className="text-[11px] text-slate-400 mt-0.5">
-                    {exp.date} • Paid by {exp.user_name || 'Traveler'}
-                  </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <span className="font-bold text-slate-900 dark:text-white text-sm">
-                    ${exp.amount.toFixed(2)}
-                  </span>
-                  <button
-                    onClick={() => onDeleteExpense(exp.id)}
-                    className="p-1 rounded text-slate-400 hover:text-rose-600 transition-colors"
-                    title="Delete expense"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                <span className="font-black text-tripmind-charcoal-900 dark:text-white">
+                  ${item.amount.toLocaleString()}
+                </span>
               </div>
             ))}
           </div>
-        ) : (
-          <div className="py-8 text-center text-xs text-slate-400">
-            No expenses logged yet. Add actual receipts above to reconcile against your budget.
+        </div>
+
+        {/* Actual Expenses Logger */}
+        <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm space-y-4">
+          <div className="flex items-center justify-between">
+            <h3 className="text-base font-black text-tripmind-charcoal-900 dark:text-white flex items-center gap-2">
+              <CreditCard className="w-4 h-4 text-tripmind-coral" />
+              <span>Actual Expenses</span>
+            </h3>
+
+            <button
+              onClick={() => setShowAddForm(!showAddForm)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 font-black text-xs shadow-warm-sm hover:scale-105 active:scale-95 transition-all"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>Log Expense</span>
+            </button>
           </div>
-        )}
+
+          {/* Add Expense Form Modal/Inline */}
+          {showAddForm && (
+            <form onSubmit={handleFormSubmit} className="p-4 rounded-2xl bg-tripmind-ivory/70 dark:bg-tripmind-charcoal-800 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
+                    Expense Title
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Dinner at Le Relais"
+                    value={formData.title}
+                    onChange={e => setFormData({ ...formData, title: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-xs font-semibold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
+                    Category
+                  </label>
+                  <select
+                    value={formData.category}
+                    onChange={e => setFormData({ ...formData, category: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-xs font-semibold capitalize"
+                  >
+                    {['food', 'accommodation', 'transportation', 'activities', 'shopping', 'other'].map(c => (
+                      <option key={c} value={c}>{c}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
+                    Amount ({budget.currency})
+                  </label>
+                  <input
+                    type="number"
+                    step="0.01"
+                    required
+                    placeholder="0.00"
+                    value={formData.amount}
+                    onChange={e => setFormData({ ...formData, amount: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-xs font-semibold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
+                    Date
+                  </label>
+                  <input
+                    type="date"
+                    required
+                    value={formData.date}
+                    onChange={e => setFormData({ ...formData, date: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-xs font-semibold"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => setShowAddForm(false)}
+                  className="px-3 py-1.5 rounded-full border border-tripmind-ivory-300 text-xs font-bold"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="px-4 py-1.5 rounded-full bg-tripmind-charcoal-900 text-white font-bold text-xs"
+                >
+                  {isSubmitting ? 'Saving...' : 'Save Record'}
+                </button>
+              </div>
+            </form>
+          )}
+
+          {/* Logged Expenses List */}
+          <div className="space-y-2 max-h-80 overflow-y-auto">
+            {expenses.length > 0 ? (
+              expenses.map(exp => (
+                <div
+                  key={exp.id}
+                  className="p-3.5 rounded-2xl bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 flex items-center justify-between text-xs"
+                >
+                  <div>
+                    <span className="font-bold text-tripmind-charcoal-900 dark:text-white block">
+                      {exp.title}
+                    </span>
+                    <span className="text-[11px] text-tripmind-charcoal-400 capitalize">
+                      {exp.category} • {exp.date}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <span className="font-black text-sm text-tripmind-charcoal-900 dark:text-white">
+                      ${exp.amount?.toFixed(2)}
+                    </span>
+                    <button
+                      onClick={() => onDeleteExpense(exp.id)}
+                      className="text-tripmind-charcoal-300 hover:text-tripmind-coral transition-colors"
+                      title="Delete expense"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="py-12 text-center text-xs text-tripmind-charcoal-400">
+                No actual expenses recorded yet. Click "Log Expense" to track on-trip spending.
+              </div>
+            )}
+          </div>
+        </div>
       </div>
     </div>
   );

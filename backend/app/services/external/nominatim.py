@@ -90,3 +90,4 @@ class NominatimClient:
             if k in q:
                 return [loc]
         return []
+

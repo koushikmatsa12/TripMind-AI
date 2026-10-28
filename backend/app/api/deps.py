@@ -90,3 +90,4 @@ def require_trip_owner(
     if role != TripRole.OWNER:
         raise ForbiddenException("Owner permissions required for this action")
     return trip
+

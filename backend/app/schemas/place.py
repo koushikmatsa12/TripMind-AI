@@ -43,3 +43,4 @@ class PlaceResponse(BaseSchema):
     currency: str = "USD"
     provenance: Optional[ProvenanceRecord] = None
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+

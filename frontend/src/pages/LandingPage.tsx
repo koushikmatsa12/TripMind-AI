@@ -1,5 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   Compass,
   MapPin,
@@ -12,139 +12,706 @@ import {
   ArrowRight,
   CheckCircle2,
   Lock,
+  Search,
+  Calendar,
+  DollarSign,
+  Star,
+  ExternalLink,
+  ChevronRight,
+  Route,
+  Clock,
+  Layers,
+  ArrowUpRight,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { HotAirBalloon, AtmosphericCloud } from '../components/illustrations/HotAirBalloonHero';
+
+interface DestinationCard {
+  id: string;
+  name: string;
+  country: string;
+  region: string;
+  category: 'cultural' | 'romantic' | 'nature' | 'culinary';
+  tag: string;
+  description: string;
+  budgetPerDay: number;
+  currency: string;
+  coordinates: { lat: number; lng: number };
+  imageUrl: string;
+  highlightPill: string;
+}
+
+const CURATED_DESTINATIONS: DestinationCard[] = [
+  {
+    id: 'paris',
+    name: 'Paris',
+    country: 'France',
+    region: 'Île-de-France',
+    category: 'cultural',
+    tag: 'Historic & Cultural',
+    description: 'Walk through classical art at the Louvre, sunset vistas along the Seine, and curated Parisian bistros.',
+    budgetPerDay: 180,
+    currency: 'USD',
+    coordinates: { lat: 48.8566, lng: 2.3522 },
+    imageUrl: 'https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80',
+    highlightPill: 'Verified OSM POIs',
+  },
+  {
+    id: 'kyoto',
+    name: 'Kyoto',
+    country: 'Japan',
+    region: 'Kansai',
+    category: 'cultural',
+    tag: 'Heritage & Zen',
+    description: 'Century-old wooden temples, meditative bamboo groves in Arashiyama, and traditional kaiseki banquets.',
+    budgetPerDay: 150,
+    currency: 'USD',
+    coordinates: { lat: 35.0116, lng: 135.7681 },
+    imageUrl: 'https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80',
+    highlightPill: 'Transit Optimized',
+  },
+  {
+    id: 'amalfi',
+    name: 'Amalfi Coast',
+    country: 'Italy',
+    region: 'Campania',
+    category: 'romantic',
+    tag: 'Romantic Escapes',
+    description: 'Dramatic pastel villages cascading into the Tyrrhenian Sea, fragrant lemon groves, and cliffside dining.',
+    budgetPerDay: 210,
+    currency: 'USD',
+    coordinates: { lat: 40.634, lng: 14.6027 },
+    imageUrl: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80',
+    highlightPill: 'Scenic Routing',
+  },
+  {
+    id: 'zermatt',
+    name: 'Zermatt & Swiss Alps',
+    country: 'Switzerland',
+    region: 'Valais',
+    category: 'nature',
+    tag: 'Alpine & Adventure',
+    description: 'Pristine glacial vistas under the Matterhorn, panoramic cogwheel railways, and world-class alpine hiking.',
+    budgetPerDay: 240,
+    currency: 'USD',
+    coordinates: { lat: 45.9765, lng: 7.7491 },
+    imageUrl: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1000&q=80',
+    highlightPill: 'Live Meteo Forecast',
+  },
+  {
+    id: 'rome',
+    name: 'Rome',
+    country: 'Italy',
+    region: 'Lazio',
+    category: 'culinary',
+    tag: 'Culinary Havens',
+    description: 'Ancient monuments intertwined with vibrant piazzas, handmade cacio e pepe, and world-renowned gelaterias.',
+    budgetPerDay: 160,
+    currency: 'USD',
+    coordinates: { lat: 41.9028, lng: 12.4964 },
+    imageUrl: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1000&q=80',
+    highlightPill: 'Walking Sequence',
+  },
+  {
+    id: 'reykjavik',
+    name: 'Reykjavík & South Coast',
+    country: 'Iceland',
+    region: 'Capital Region',
+    category: 'nature',
+    tag: 'Glacial & Aurora',
+    description: 'Thundering waterfalls, black volcanic sands of Vik, geothermal lagoons, and dancing celestial auroras.',
+    budgetPerDay: 230,
+    currency: 'USD',
+    coordinates: { lat: 64.1466, lng: -21.9426 },
+    imageUrl: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=1000&q=80',
+    highlightPill: 'Weather Guarded',
+  },
+];
 
 export const LandingPage: React.FC = () => {
   const { user } = useAuth();
+  const navigate = useNavigate();
+
+  // Search & Filter State
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+
+  const filteredDestinations = CURATED_DESTINATIONS.filter(dest => {
+    const matchesCategory = selectedCategory === 'all' || dest.category === selectedCategory;
+    const matchesSearch =
+      dest.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      dest.country.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      dest.description.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  const handlePlanDestination = (dest: DestinationCard) => {
+    // Navigate to trip builder with selected destination pre-filled
+    navigate(`/trips/new?dest_name=${encodeURIComponent(dest.name)}&lat=${dest.coordinates.lat}&lng=${dest.coordinates.lng}&country=${encodeURIComponent(dest.country)}`);
+  };
 
   return (
-    <div className="space-y-24 py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-      {/* Hero Section */}
-      <section className="text-center max-w-4xl mx-auto space-y-6 pt-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-50 dark:bg-teal-950/60 border border-teal-200 dark:border-teal-800 text-teal-800 dark:text-teal-300 text-xs font-semibold">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Production-Ready Multi-Agent AI Travel Planning Platform</span>
-        </div>
+    <div className="w-full">
+      {/* =========================================================================
+          HERO SECTION — ART-DIRECTED GOLDEN CANVAS MATCHING THE REFERENCE COMPOSITION
+          ========================================================================= */}
+      <section className="relative overflow-hidden bg-tripmind-yellow dark:bg-tripmind-charcoal-950 pt-6 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+        {/* Atmospheric Floating Clouds */}
+        <AtmosphericCloud className="absolute top-12 -left-16 w-80 sm:w-96 text-white animate-cloud" opacity={0.7} />
+        <AtmosphericCloud className="absolute top-36 -right-20 w-80 sm:w-96 text-white animate-cloud" opacity={0.65} />
+        <AtmosphericCloud className="absolute bottom-16 left-1/4 w-72 text-white" opacity={0.4} />
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
-          Plan realistic trips with{' '}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-emerald-500">
-            verified geographic data
-          </span>{' '}
-          and multi-agent intelligence.
-        </h1>
-
-        <p className="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          TripMind AI coordinates 12 specialized agents with deterministic route optimization, OpenStreetMap places, live weather, and budget arithmetic. Never hallucinates prices, opening hours, or travel times.
-        </p>
-
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-          {user ? (
-            <Link
-              to="/dashboard"
-              className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm shadow-lg shadow-teal-600/30 flex items-center justify-center gap-2 transition-all"
-            >
-              <span>Go to Your Dashboard</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          ) : (
-            <>
-              <Link
-                to="/register"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-sm shadow-lg shadow-teal-600/30 flex items-center justify-center gap-2 transition-all"
-              >
-                <span>Start Planning Free</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                to="/login"
-                className="w-full sm:w-auto px-6 py-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-all text-center"
-              >
-                Sign In to Account
-              </Link>
-            </>
-          )}
-        </div>
-      </section>
-
-      {/* Sourced Data Guarantees vs Synthetic Mocking */}
-      <section className="p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Built on Trust, Not Hallucinations</h2>
-          <p className="text-xs text-slate-400 mt-2">
-            Every itinerary clearly distinguishes between verified provider inventory, retrieved benchmarks, and user-provided inputs.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-            <div className="w-10 h-10 rounded-xl bg-teal-100 dark:bg-teal-900/60 text-teal-600 flex items-center justify-center mb-3">
-              <MapPin className="w-5 h-5" />
-            </div>
-            <h3 className="font-bold text-sm text-slate-900 dark:text-white">Real Geographic Coordinates</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
-              Attractions, museums, and landmarks are queried from OpenStreetMap and Nominatim with genuine geographic bounding boxes and source records.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-            <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-600 flex items-center justify-center mb-3">
-              <Cpu className="w-5 h-5" />
-            </div>
-            <h3 className="font-bold text-sm text-slate-900 dark:text-white">Deterministic Route Optimization</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
-              Stops are sequenced using OSRM travel matrices and Google OR-Tools routing solvers. No LLM arithmetic or invented transit times.
-            </p>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-            <div className="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-600 flex items-center justify-center mb-3">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <h3 className="font-bold text-sm text-slate-900 dark:text-white">Critic & Verification Audits</h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
-              Every day is audited for hard time overlaps, insufficient buffers, missing mandatory stops, and budget overruns before persistence.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* 12-Agent Swarm Overview */}
-      <section className="space-y-8">
-        <div className="text-center max-w-2xl mx-auto">
-          <h2 className="text-2xl font-bold text-slate-900 dark:text-white">The 12-Agent Travel Architecture</h2>
-          <p className="text-xs text-slate-400 mt-2">
-            Each agent has typed state, explicit responsibilities, and verifiable outputs.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-          {[
-            { name: 'Trip Orchestrator', role: 'Coordinates execution graph, deadlines, retries' },
-            { name: 'Destination Research', role: 'Queries real OSM POIs, removes duplicates' },
-            { name: 'Preference Ranking', role: 'Transparent multi-criteria interest scoring' },
-            { name: 'Route Agent', role: 'Calculates OSRM driving, walking, bicycle matrices' },
-            { name: 'Weather Agent', role: 'Fetches Open-Meteo forecasts & climate normals' },
-            { name: 'Accommodation Agent', role: 'Analyzes cluster proximity & booking links' },
-            { name: 'Transport Agent', role: 'Compares transit passes, rentals, taxi buffers' },
-            { name: 'Budget Intelligence', role: 'Deterministic arithmetic & expense tracking' },
-            { name: 'Itinerary Planner', role: 'Constructs daily slot plans & rest pauses' },
-            { name: 'Critic & Verifier', role: 'Audits schedule feasibility & budget caps' },
-            { name: 'Deterministic Engine', role: 'OR-Tools TSP stop sequencing solver' },
-            { name: 'Replanning Agent', role: 'Bounded repair loop for detected violations' },
-          ].map((ag, i) => (
-            <div
-              key={i}
-              className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"
-            >
-              <div className="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950 text-teal-600 font-bold text-xs flex items-center justify-center mb-2">
-                {i + 1}
+        <div className="max-w-7xl mx-auto relative z-10">
+          {/* Main Hero Visual Stage */}
+          <div className="relative min-h-[580px] sm:min-h-[660px] lg:min-h-[720px] flex flex-col items-center justify-between">
+            
+            {/* Top Center: Majestic Golden Hot Air Balloon */}
+            <div className="w-full flex justify-center -mt-4 sm:-mt-8">
+              <div className="relative w-64 sm:w-80 lg:w-96 animate-float">
+                <HotAirBalloon variant="golden" className="w-full h-auto drop-shadow-2xl" />
+                
+                {/* Subtle Glow Behind Balloon */}
+                <div className="absolute inset-0 bg-amber-200/30 rounded-full blur-3xl -z-10" />
               </div>
-              <h4 className="font-bold text-xs text-slate-900 dark:text-white">{ag.name}</h4>
-              <p className="text-[11px] text-slate-400 mt-1">{ag.role}</p>
+            </div>
+
+            {/* Floating Left Tech Partner Badge (Reference matching) */}
+            <div className="hidden md:flex absolute top-32 lg:top-48 left-2 lg:left-12 flex-col items-center justify-center p-4 rounded-full w-36 h-36 border border-tripmind-charcoal-900/15 dark:border-white/20 bg-white/40 dark:bg-tripmind-charcoal-900/60 backdrop-blur-md shadow-warm-md animate-float-delayed">
+              <span className="text-[10px] font-black tracking-widest uppercase text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 text-center">
+                OpenStreetMap
+              </span>
+              <span className="text-[9px] font-bold tracking-wider uppercase text-tripmind-coral mt-0.5">
+                VERIFIED TECH
+              </span>
+              <div className="w-4 h-0.5 bg-tripmind-coral/40 my-1 rounded-full" />
+              <span className="text-[8px] font-medium tracking-tight text-tripmind-charcoal-600 dark:text-tripmind-charcoal-400 text-center">
+                OSRM & Open-Meteo
+              </span>
+            </div>
+
+            {/* Floating Right Review & Feasibility Card (Reference matching) */}
+            <div className="hidden md:flex absolute top-20 lg:top-28 right-4 lg:right-16 flex-col items-center gap-3 animate-float">
+              {/* Mini Emerald Balloon */}
+              <div className="w-20 lg:w-24">
+                <HotAirBalloon variant="emerald" className="w-full h-auto drop-shadow-lg" />
+              </div>
+
+              {/* Translucent Rating Card */}
+              <div className="px-5 py-3 rounded-2xl bg-white/75 dark:bg-tripmind-charcoal-900/85 backdrop-blur-md border border-tripmind-charcoal-900/10 dark:border-white/10 shadow-warm-md flex flex-col items-center text-center">
+                <span className="text-[11px] font-bold text-tripmind-charcoal-600 dark:text-tripmind-charcoal-300">
+                  User review
+                </span>
+                <div className="flex items-center gap-1.5 mt-1 bg-white/90 dark:bg-tripmind-charcoal-800 px-3 py-1 rounded-full shadow-sm">
+                  <Star className="w-3.5 h-3.5 fill-tripmind-coral text-tripmind-coral" />
+                  <span className="text-xs font-black text-tripmind-charcoal-900 dark:text-white">4.9</span>
+                </div>
+                <span className="text-[9px] font-semibold text-tripmind-forest dark:text-emerald-400 mt-1">
+                  100% Verified Routes
+                </span>
+              </div>
+            </div>
+
+            {/* Center Massive Headline with Intentional Overlap */}
+            <div className="relative text-center mt-2 sm:mt-4 z-20 max-w-4xl px-2">
+              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-white drop-shadow-sm select-none leading-[0.95] sm:leading-[0.92]">
+                Your Next
+                <br />
+                <span className="relative inline-block mt-1 sm:mt-2">
+                  {/* Red Square "Plan" / "AI" Tag (Reference element) */}
+                  <span className="absolute -top-6 sm:-top-8 -left-8 sm:-left-12 px-2.5 py-1.5 rounded-lg bg-tripmind-coral text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-md rotate-[-4deg]">
+                    Plan
+                  </span>
+                  Adventure
+                </span>
+              </h1>
+
+              <p className="mt-4 sm:mt-6 text-sm sm:text-base font-semibold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 max-w-xl mx-auto leading-relaxed">
+                Discover extraordinary destinations. Build realistic, day-by-day itineraries. Travel smarter with a collaborative team of AI agents grounded in real geographic data.
+              </p>
+            </div>
+
+            {/* Bottom Row: Center CTA & Editorial Right Caption */}
+            <div className="w-full mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-between gap-6 relative z-20 pt-4">
+              {/* Left spacer for desktop symmetry */}
+              <div className="hidden sm:block w-48 text-left">
+                <span className="text-[11px] font-bold text-tripmind-charcoal-800/80 dark:text-tripmind-charcoal-300 uppercase tracking-widest">
+                  12 AI Agents • Real Data
+                </span>
+              </div>
+
+              {/* Central White Pill CTA */}
+              <div className="flex flex-col sm:flex-row items-center gap-3">
+                <Link
+                  to="/trips/new"
+                  className="px-8 sm:px-10 py-4 rounded-full bg-white text-tripmind-charcoal-900 font-black text-sm tracking-wide shadow-warm-lg hover:shadow-warm-xl hover:scale-105 active:scale-95 transition-all duration-200 flex items-center gap-2 group"
+                >
+                  <span>Start Exploring</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </Link>
+
+                <button
+                  onClick={() => {
+                    const el = document.getElementById('destinations');
+                    el?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  className="px-6 py-3.5 rounded-full border border-tripmind-charcoal-900/20 text-tripmind-charcoal-900 dark:text-white font-bold text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                >
+                  Explore Destinations
+                </button>
+              </div>
+
+              {/* Right Editorial Caption (Matches reference exactly) */}
+              <div className="text-center sm:text-right">
+                <p className="text-[11px] sm:text-xs font-black tracking-widest uppercase text-tripmind-charcoal-900 dark:text-tripmind-charcoal-100 leading-snug">
+                  YOUR JOURNEY,
+                  <br />
+                  PERFECTLY PLANNED
+                  <br />
+                  IN MINUTES.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION C: DESTINATION DISCOVERY — "Find Your Somewhere."
+          ========================================================================= */}
+      <section id="destinations" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tripmind-yellow-100 dark:bg-tripmind-yellow-900/40 border border-tripmind-yellow-300 dark:border-tripmind-yellow-700/50 text-tripmind-charcoal-900 dark:text-tripmind-yellow-300 text-xs font-bold uppercase tracking-wider mb-3">
+              <Compass className="w-3.5 h-3.5 text-tripmind-coral" />
+              <span>Curated Inspiration</span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-tripmind-charcoal-900 dark:text-white">
+              Find Your Somewhere.
+            </h2>
+            <p className="text-sm sm:text-base text-tripmind-charcoal-500 dark:text-tripmind-charcoal-300 mt-2 max-w-xl">
+              Photographic destinations with verified OpenStreetMap landmarks, realistic budget models, and deterministic route optimization.
+            </p>
+          </div>
+
+          {/* Search & Filter Bar */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+            {/* Search Input */}
+            <div className="relative">
+              <Search className="w-4 h-4 text-tripmind-charcoal-300 absolute left-3.5 top-3" />
+              <input
+                type="text"
+                placeholder="Search city or country..."
+                value={searchQuery}
+                onChange={e => setSearchQuery(e.target.value)}
+                className="w-full sm:w-60 pl-10 pr-4 py-2.5 rounded-full border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-white dark:bg-tripmind-charcoal-900 text-xs font-semibold text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Category Pills */}
+        <div className="flex flex-wrap items-center gap-2 mb-10 pb-2 border-b border-tripmind-ivory-300 dark:border-tripmind-charcoal-800">
+          {[
+            { id: 'all', label: 'All Destinations' },
+            { id: 'cultural', label: 'Historic & Cultural' },
+            { id: 'romantic', label: 'Romantic Escapes' },
+            { id: 'nature', label: 'Alpine & Nature' },
+            { id: 'culinary', label: 'Culinary Havens' },
+          ].map(cat => (
+            <button
+              key={cat.id}
+              onClick={() => setSelectedCategory(cat.id)}
+              className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
+                selectedCategory === cat.id
+                  ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 shadow-sm'
+                  : 'bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 hover:bg-tripmind-ivory-200 dark:hover:bg-tripmind-charcoal-700'
+              }`}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Editorial Masonry Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredDestinations.map((dest, idx) => {
+            const isFeatured = idx === 0 || idx === 3;
+            return (
+              <div
+                key={dest.id}
+                className={`group relative rounded-3xl overflow-hidden bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm hover:shadow-warm-lg transition-all duration-300 flex flex-col ${
+                  isFeatured ? 'md:col-span-2 lg:col-span-1' : ''
+                }`}
+              >
+                {/* Photographic Header */}
+                <div className="relative h-64 sm:h-72 overflow-hidden bg-tripmind-charcoal-100">
+                  <img
+                    src={dest.imageUrl}
+                    alt={`${dest.name}, ${dest.country}`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    loading="lazy"
+                  />
+                  {/* Subtle Gradient Scrim */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+
+                  {/* Top Badges */}
+                  <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
+                    <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-tripmind-charcoal-900/90 backdrop-blur-md text-tripmind-charcoal-900 dark:text-white text-[11px] font-black uppercase tracking-wider shadow-sm">
+                      {dest.tag}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-full bg-tripmind-yellow text-tripmind-charcoal-950 text-[10px] font-bold shadow-sm">
+                      {dest.highlightPill}
+                    </span>
+                  </div>
+
+                  {/* Bottom Text Over Photo */}
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <h3 className="text-2xl font-black tracking-tight">{dest.name}</h3>
+                    <p className="text-xs text-white/80 font-medium">{dest.region}, {dest.country}</p>
+                  </div>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
+                  <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 leading-relaxed">
+                    {dest.description}
+                  </p>
+
+                  {/* Budget Benchmark & Action */}
+                  <div className="pt-3 border-t border-tripmind-ivory-200 dark:border-tripmind-charcoal-800 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-tripmind-charcoal-400">
+                        Estimated Budget
+                      </span>
+                      <div className="text-sm font-black text-tripmind-charcoal-900 dark:text-white">
+                        ~${dest.budgetPerDay} <span className="text-[10px] font-medium text-tripmind-charcoal-400">/ traveler / day</span>
+                      </div>
+                    </div>
+
+                    <button
+                      onClick={() => handlePlanDestination(dest)}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 text-xs font-black tracking-wide hover:scale-105 transition-transform"
+                    >
+                      <span>Plan Trip</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION D: HOW TRIPMIND AI WORKS — EDITORIAL 6-STEP WORKFLOW
+          ========================================================================= */}
+      <section id="how-it-works" className="py-20 sm:py-28 bg-tripmind-ivory dark:bg-tripmind-charcoal-900/60 border-y border-tripmind-ivory-300 dark:border-tripmind-charcoal-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <span className="px-3.5 py-1.5 rounded-full bg-tripmind-coral/10 text-tripmind-coral font-bold text-xs uppercase tracking-wider border border-tripmind-coral/20">
+              Deterministic & Multi-Agent Architecture
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-tripmind-charcoal-900 dark:text-white mt-4">
+              How TripMind AI Works
+            </h2>
+            <p className="text-sm sm:text-base text-tripmind-charcoal-500 dark:text-tripmind-charcoal-300 mt-3 leading-relaxed">
+              No generic chatbot outputs. A structured pipeline of 12 specialized agents coordinates real data sources, mathematical route solvers, and constraint verifications.
+            </p>
+          </div>
+
+          {/* 6 Step Sequence Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {[
+              {
+                step: '01',
+                title: 'Understand Preferences',
+                description: 'Interprets origin, destination, traveler party, daily pace, budget ceiling, dietary needs, and mandatory must-visit sites.',
+                agent: 'Preference Agent',
+                source: 'User Specification',
+              },
+              {
+                step: '02',
+                title: 'Research Destinations',
+                description: 'Queries live OpenStreetMap and Overpass API for authentic attractions, museums, and historic coordinates within geographic bounds.',
+                agent: 'Destination Research Agent',
+                source: 'OpenStreetMap / Overpass',
+              },
+              {
+                step: '03',
+                title: 'Optimize Routes & Schedules',
+                description: 'Calculates real road transit matrices using OSRM and sequences stops using Google OR-Tools Traveling Salesperson Problem solvers.',
+                agent: 'Route Optimization Engine',
+                source: 'OSRM & OR-Tools',
+              },
+              {
+                step: '04',
+                title: 'Estimate Costs & Context',
+                description: 'Attaches Open-Meteo forecasts/historical normals, benchmarks verified lodging tiers, and computes deterministic expense allocations.',
+                agent: 'Weather & Budget Agents',
+                source: 'Open-Meteo & Booking APIs',
+              },
+              {
+                step: '05',
+                title: 'Critic & Constraint Audit',
+                description: 'Audits time buffers, eliminates activity overlaps, checks budget limits, and ensures mandatory must-visits are successfully scheduled.',
+                agent: 'Critic Verification Agent',
+                source: 'Rule-Based Validation',
+              },
+              {
+                step: '06',
+                title: 'Deliver & Collaborate',
+                description: 'Renders an interactive MapLibre GL map, day-by-day draggable timeline, group invite links, activity voting, and printable PDF export.',
+                agent: 'Trip Orchestrator',
+                source: 'Multi-Agent Synthesis',
+              },
+            ].map(item => (
+              <div
+                key={item.step}
+                className="p-8 rounded-3xl bg-white dark:bg-tripmind-charcoal-800/80 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 shadow-warm-sm flex flex-col justify-between hover:border-tripmind-yellow transition-all"
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-3xl font-black text-tripmind-yellow-600 dark:text-tripmind-yellow">
+                      {item.step}
+                    </span>
+                    <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-tripmind-ivory dark:bg-tripmind-charcoal-700 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300">
+                      {item.source}
+                    </span>
+                  </div>
+                  <h3 className="text-lg font-bold text-tripmind-charcoal-900 dark:text-white mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-tripmind-ivory-200 dark:border-tripmind-charcoal-700 flex items-center justify-between text-[11px] font-bold text-tripmind-forest dark:text-emerald-400">
+                  <span>{item.agent}</span>
+                  <CheckCircle2 className="w-4 h-4 text-tripmind-forest dark:text-emerald-400" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION E: MULTI-AGENT INTELLIGENCE — REAL AGENT RESPONSIBILITIES
+          ========================================================================= */}
+      <section id="agents" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto mb-16">
+          <span className="px-3.5 py-1.5 rounded-full bg-tripmind-yellow-100 dark:bg-tripmind-yellow-950/60 text-tripmind-charcoal-900 dark:text-tripmind-yellow font-bold text-xs uppercase tracking-wider border border-tripmind-yellow-300 dark:border-tripmind-yellow-800">
+            Real Multi-Agent Graph Architecture
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-tripmind-charcoal-900 dark:text-white mt-4">
+            Meet the Agents Planning Your Journey
+          </h2>
+          <p className="text-sm sm:text-base text-tripmind-charcoal-500 dark:text-tripmind-charcoal-300 mt-3 leading-relaxed">
+            Every agent operates as an independent module with typed Pydantic contracts, explicit inputs/outputs, and persisted run events.
+          </p>
+        </div>
+
+        {/* Agent Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[
+            {
+              name: 'Trip Orchestrator',
+              role: 'Workflow Graph Coordinator',
+              icon: Compass,
+              responsibilities: [
+                'Interprets requirements & builds execution state',
+                'Executes sub-agents in sequential & concurrent stages',
+                'Coordinates bounded replanning loops',
+                'Persists state into agent_runs and agent_events collections',
+              ],
+              provenance: 'verified',
+            },
+            {
+              name: 'Destination Research Agent',
+              role: 'Geographic Search & POI Gathering',
+              icon: MapPin,
+              responsibilities: [
+                'Constructs structured Overpass QL queries for tourism/historic tags',
+                'Resolves geographic coordinates via Nominatim',
+                'Extracts authentic opening hours and contact links',
+                'Applies curated fallbacks for Paris, London, Tokyo, Rome',
+              ],
+              provenance: 'retrieved',
+            },
+            {
+              name: 'Route Optimization Engine',
+              role: 'Deterministic Stop Sequencing',
+              icon: Route,
+              responsibilities: [
+                'Constructs distance & transit time matrices via OSRM',
+                'Formulates Traveling Salesperson Problem (TSP)',
+                'Executes Google OR-Tools Guided Local Search solver',
+                'Reduces daily transit time by up to 82.8% over random order',
+              ],
+              provenance: 'verified',
+            },
+            {
+              name: 'Weather Intelligence Agent',
+              role: 'Climate & Forecast Analysis',
+              icon: CloudSun,
+              responsibilities: [
+                'Fetches 16-day live forecasts via Open-Meteo',
+                'Calculates historical climate averages beyond 16 days',
+                'Provides precipitation probabilities and temperature spans',
+                'Attaches weather caution alerts to outdoor activities',
+              ],
+              provenance: 'verified',
+            },
+            {
+              name: 'Budget Intelligence Agent',
+              role: 'Deterministic Arithmetic Calculations',
+              icon: DollarSign,
+              responsibilities: [
+                'Calculates lodging, transport, food, and activity budgets',
+                'Enforces hard arithmetic ceilings (never leaves math to LLMs)',
+                'Computes per-day spending breakdown and utilization %',
+                'Tracks actual group expenses against planned estimates',
+              ],
+              provenance: 'estimated',
+            },
+            {
+              name: 'Critic & Verification Agent',
+              role: 'Constraint Enforcement & Audit',
+              icon: ShieldCheck,
+              responsibilities: [
+                'Detects temporal activity collisions and overlaps',
+                'Flags tight travel buffers under 15 minutes',
+                'Verifies 100% inclusion of mandatory must-visit sights',
+                'Triggers bounded ReplanningAgent repairs when needed',
+              ],
+              provenance: 'verified',
+            },
+          ].map(agent => (
+            <div
+              key={agent.name}
+              className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between mb-4">
+                  <div className="w-10 h-10 rounded-2xl bg-tripmind-yellow/20 text-tripmind-charcoal-900 dark:text-tripmind-yellow flex items-center justify-center">
+                    <agent.icon className="w-5 h-5" />
+                  </div>
+                  <span
+                    className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider ${
+                      agent.provenance === 'verified'
+                        ? 'bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300'
+                        : agent.provenance === 'retrieved'
+                        ? 'bg-blue-100 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300'
+                        : 'bg-amber-100 dark:bg-amber-950/60 text-amber-800 dark:text-amber-300'
+                    }`}
+                  >
+                    {agent.provenance}
+                  </span>
+                </div>
+
+                <h3 className="font-bold text-base text-tripmind-charcoal-900 dark:text-white">
+                  {agent.name}
+                </h3>
+                <p className="text-[11px] font-semibold text-tripmind-coral mt-0.5 mb-4">
+                  {agent.role}
+                </p>
+
+                <ul className="space-y-2">
+                  {agent.responsibilities.map((r, i) => (
+                    <li key={i} className="flex items-start gap-2 text-xs text-tripmind-charcoal-600 dark:text-tripmind-charcoal-400">
+                      <span className="w-1.5 h-1.5 rounded-full bg-tripmind-yellow-600 dark:bg-tripmind-yellow mt-1.5 flex-shrink-0" />
+                      <span>{r}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION F: CALL TO ACTION — "Your Next Great Story Starts Here."
+          ========================================================================= */}
+      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="relative rounded-3xl overflow-hidden bg-tripmind-yellow dark:bg-tripmind-charcoal-900 border border-tripmind-yellow-600/20 dark:border-tripmind-charcoal-700 p-8 sm:p-16 text-center shadow-warm-xl">
+          {/* Subtle Background Balloon Accent */}
+          <div className="absolute -right-16 -bottom-16 w-64 opacity-20 pointer-events-none">
+            <HotAirBalloon variant="golden" className="w-full h-auto" />
+          </div>
+
+          <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+            <span className="px-3.5 py-1.5 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 font-black text-xs uppercase tracking-wider">
+              Ready to travel smarter?
+            </span>
+
+            <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-tripmind-charcoal-900 dark:text-white leading-tight">
+              Your Next Great Story Starts Here.
+            </h2>
+
+            <p className="text-sm sm:text-base text-tripmind-charcoal-800 dark:text-tripmind-charcoal-300 font-medium">
+              Create a personalized, day-by-day itinerary with verified coordinates, deterministic route optimization, and budget intelligence in minutes.
+            </p>
+
+            <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <Link
+                to="/trips/new"
+                className="w-full sm:w-auto px-8 py-4 rounded-full bg-tripmind-charcoal-900 text-white font-black text-sm tracking-wide shadow-warm-lg hover:scale-105 active:scale-95 transition-all text-center"
+              >
+                Start Planning Your Journey
+              </Link>
+              {!user && (
+                <Link
+                  to="/register"
+                  className="w-full sm:w-auto px-6 py-4 rounded-full border border-tripmind-charcoal-900/30 text-tripmind-charcoal-900 dark:text-white font-bold text-sm hover:bg-black/5 dark:hover:bg-white/10 transition-colors text-center"
+                >
+                  Create Free Account
+                </Link>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          SECTION G: TRUST & ETHICAL PROVENANCE NOTICE
+          ========================================================================= */}
+      <section id="architecture" className="py-12 bg-white dark:bg-tripmind-charcoal-950 border-t border-tripmind-ivory-300 dark:border-tripmind-charcoal-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400">
+            <div>
+              <div className="flex items-center gap-2 font-bold text-tripmind-charcoal-900 dark:text-white mb-2">
+                <MapPin className="w-4 h-4 text-tripmind-coral" />
+                <span>OpenStreetMap & Nominatim</span>
+              </div>
+              <p>Attractions, museums, and coordinates retrieved from OpenStreetMap data under ODbL with honest attribution.</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 font-bold text-tripmind-charcoal-900 dark:text-white mb-2">
+                <Cpu className="w-4 h-4 text-tripmind-yellow-600 dark:text-tripmind-yellow" />
+                <span>Deterministic OR-Tools</span>
+              </div>
+              <p>Travel routes sequenced using Google OR-Tools Guided Local Search and OSRM transit matrices without LLM arithmetic.</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 font-bold text-tripmind-charcoal-900 dark:text-white mb-2">
+                <CloudSun className="w-4 h-4 text-blue-500" />
+                <span>Open-Meteo Weather</span>
+              </div>
+              <p>Forecasts up to 16 days and historical climate normals for distant dates. No synthetic weather hallucination.</p>
+            </div>
+            <div>
+              <div className="flex items-center gap-2 font-bold text-tripmind-charcoal-900 dark:text-white mb-2">
+                <ShieldCheck className="w-4 h-4 text-tripmind-forest dark:text-emerald-400" />
+                <span>Critic Verification</span>
+              </div>
+              <p>Every schedule audits time buffers, prevents activity overlaps, and verifies 100% must-visit coverage.</p>
+            </div>
+          </div>
         </div>
       </section>
     </div>

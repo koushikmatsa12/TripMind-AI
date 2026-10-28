@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { Compass, Users, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Users, ArrowRight, ShieldCheck } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
+import { BrandLogo } from '../components/brand/BrandLogo';
 
 export const JoinTripPage: React.FC = () => {
   const { token } = useParams<{ token: string }>();
@@ -27,21 +28,23 @@ export const JoinTripPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[70vh] flex items-center justify-center py-12 px-4 sm:px-6">
-      <div className="max-w-md w-full p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl text-center space-y-6">
-        <div className="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-950 text-teal-600 flex items-center justify-center mx-auto shadow-sm">
-          <Users className="w-6 h-6" />
+    <div className="min-h-[70vh] flex items-center justify-center py-16 px-4 sm:px-6">
+      <div className="max-w-md w-full p-8 sm:p-10 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-lg text-center space-y-6">
+        <div className="flex justify-center mb-2">
+          <BrandLogo size="lg" />
         </div>
 
         <div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Join Shared Trip</h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <h2 className="text-2xl font-black text-tripmind-charcoal-900 dark:text-white">
+            Join Shared Trip
+          </h2>
+          <p className="text-xs font-semibold text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-1 max-w-xs mx-auto">
             You have been invited to collaborate on a trip itinerary in TripMind AI.
           </p>
         </div>
 
         {errorMsg && (
-          <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 text-rose-700 text-xs">
+          <div className="p-3.5 rounded-2xl bg-tripmind-coral/10 border border-tripmind-coral/20 text-tripmind-coral text-xs font-semibold">
             {errorMsg}
           </div>
         )}
@@ -50,22 +53,29 @@ export const JoinTripPage: React.FC = () => {
           <button
             onClick={handleJoin}
             disabled={isJoining}
-            className="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-2 transition-all disabled:opacity-50"
+            className="w-full py-3.5 rounded-full bg-tripmind-yellow text-tripmind-charcoal-950 font-black text-xs tracking-wide shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 transition-all disabled:opacity-50"
           >
-            <span>{isJoining ? 'Joining...' : 'Accept Invitation & Open Trip'}</span>
+            <span>{isJoining ? 'Joining...' : 'Accept Invitation & Open Workspace'}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         ) : (
           <div className="space-y-3">
-            <p className="text-xs text-slate-500">Please sign in or create an account to join this trip.</p>
+            <p className="text-xs text-tripmind-charcoal-500">
+              Please sign in or create an account to join this trip.
+            </p>
             <Link
               to={`/login?redirect=/join/${token}`}
-              className="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm block text-center"
+              className="w-full py-3 rounded-full bg-tripmind-charcoal-900 text-white font-black text-xs block text-center hover:scale-[1.02] transition-all"
             >
               Sign In to Continue
             </Link>
           </div>
         )}
+
+        <div className="pt-2 flex items-center justify-center gap-1.5 text-[11px] text-tripmind-forest dark:text-emerald-400 font-semibold">
+          <ShieldCheck className="w-3.5 h-3.5" />
+          <span>Role-Based Collaboration Security</span>
+        </div>
       </div>
     </div>
   );

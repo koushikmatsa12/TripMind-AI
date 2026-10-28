@@ -23,3 +23,4 @@ async def health_check():
         },
         message="System health check"
     )
+

@@ -61,3 +61,4 @@ volumes:
 networks:
   tripmind-network:
     driver: bridge
+

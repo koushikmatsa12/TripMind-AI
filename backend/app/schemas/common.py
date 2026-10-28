@@ -41,3 +41,4 @@ class APIResponse(BaseSchema, Generic[T]):
     data: Optional[T] = None
     message: Optional[str] = None
     errors: Optional[List[Any]] = None
+

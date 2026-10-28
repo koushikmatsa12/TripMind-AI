@@ -107,3 +107,4 @@ class OpenAIProvider(InferenceProvider):
         except Exception as exc:
             pass
         return {"provider": "openai", "status": "unavailable"}
+

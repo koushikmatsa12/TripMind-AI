@@ -96,3 +96,4 @@ async def root():
         "status": "operational",
         "docs": f"{api_v1_prefix}/docs" if settings.DEBUG else None
     }
+

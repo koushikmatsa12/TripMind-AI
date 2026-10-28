@@ -26,3 +26,4 @@ class InferenceProvider(ABC):
     async def health_check(self) -> Dict[str, Any]:
         """Check availability and latency of the inference engine."""
         pass
+

@@ -58,3 +58,4 @@ async def test_full_itinerary_generation_pipeline(
     assert b_data["total_estimated_cost"] > 0
     assert "accommodation" in b_data["categories"]
     assert "activities" in b_data["categories"]
+

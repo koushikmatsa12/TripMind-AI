@@ -90,3 +90,4 @@ class AccommodationAgent:
         )
         state.events.append(event)
         return state
+

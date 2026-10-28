@@ -89,3 +89,4 @@ def generate_benchmark_scenarios() -> List[TripCreate]:
         ))
 
     return scenarios
+

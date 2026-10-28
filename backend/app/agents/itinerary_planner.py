@@ -201,3 +201,4 @@ class ItineraryPlannerAgent:
             total_dist += leg.distance_meters
 
         return legs, total_sec, total_dist
+

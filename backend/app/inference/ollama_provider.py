@@ -111,3 +111,4 @@ class OllamaProvider(InferenceProvider):
             "model_ready": False,
             "error": "Ollama service unreachable on host"
         }
+

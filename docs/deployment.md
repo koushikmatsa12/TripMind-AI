@@ -71,3 +71,4 @@ This initializes:
 - [x] MongoDB queries sanitized against injection.
 - [x] CORS origins restricted to authorized frontends.
 - [x] External URLs validated against SSRF.
+

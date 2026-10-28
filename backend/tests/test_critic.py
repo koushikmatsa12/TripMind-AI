@@ -61,3 +61,4 @@ def test_critic_detects_activity_overlap():
     assert mv_findings[0].severity == ValidationSeverity.CRITICAL
 
     assert state.is_feasible is False
+

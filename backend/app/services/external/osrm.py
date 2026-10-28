@@ -151,3 +151,4 @@ class OSRMClient:
                     leg = await self.get_route(coords[i], coords[j], mode=mode)
                     matrix[i][j] = leg.duration_seconds
         return matrix
+

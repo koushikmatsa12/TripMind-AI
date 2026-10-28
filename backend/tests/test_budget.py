@@ -47,3 +47,4 @@ async def test_budget_and_expenses_lifecycle(
     # 5. Delete expense
     del_resp = await async_client.delete(f"/api/v1/budget/{trip_id}/expenses/{exp_id}", headers=auth_headers)
     assert del_resp.status_code == 200
+

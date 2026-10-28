@@ -44,3 +44,4 @@ npm run build
 | `test_agents.py` | End-to-end multi-agent orchestrator, event emission, MongoDB persistence | **PASSED** (100%) |
 | `test_budget.py` | Arithmetic calculations, per-day breakdowns, actual expense tracking | **PASSED** (100%) |
 | `test_groups.py` | Invitation tokens, member joining, activity voting, comments feed | **PASSED** (100%) |
+

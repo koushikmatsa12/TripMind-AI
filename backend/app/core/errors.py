@@ -61,3 +61,4 @@ class ValidationConstraintException(TripMindException):
             code="VALIDATION_CONSTRAINT_FAILED",
             extra={"violations": violations or []}
         )
+

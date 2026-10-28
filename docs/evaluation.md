@@ -37,3 +37,4 @@ The scenarios cover:
 1. **Deterministic Optimization Value**: Integrating Google OR-Tools reduced inter-attraction transit times by **82.8%** compared to unsequenced itineraries, eliminating geographic backtracking across all tested cities.
 2. **Critic & Replanning Resilience**: The bounded replanning loop improved schedule feasibility from **82.0%** to **100.0%**, automatically resolving time buffer collisions and adjusting visit lengths.
 3. **Mandatory Constraint Integrity**: Sourced place extraction guaranteed **100%** must-visit inclusion without dropping user requirements.
+

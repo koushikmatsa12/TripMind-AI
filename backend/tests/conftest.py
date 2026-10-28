@@ -13,13 +13,6 @@ from app.main import app
 from app.schemas.trip import AccommodationType, LocationRef, MustVisitConstraint, PaceLevel, TripCreate
 
 
-@pytest.fixture(scope="session")
-def event_loop():
-    loop = asyncio.new_event_loop()
-    yield loop
-    loop.close()
-
-
 @pytest_asyncio.fixture(autouse=True)
 async def setup_test_db():
     """Use an isolated mongomock_motor database for tests."""

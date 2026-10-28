@@ -36,3 +36,4 @@ def test_optimization_engine_stop_sequencing():
     assert len(optimized) == 4
     # All original activity IDs must be preserved
     assert {a.id for a in optimized} == {"act-1", "act-2", "act-3", "act-4"}
+

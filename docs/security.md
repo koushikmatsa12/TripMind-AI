@@ -24,3 +24,4 @@ Access is validated on the backend at the database query level:
 - **SSRF Mitigation**: Outgoing requests to external providers (OSRM, Nominatim, Open-Meteo) are restricted to whitelist base URLs configured via environment variables.
 - **Prompt Injection Defense**: When prompting AI models, external place descriptions and user notes are isolated within distinct XML delimiters (`<untrusted_content>`) with strict system prompt boundaries.
 - **No Secret Leakage**: Passwords and secrets are excluded from serialization schemas and structured logs.
+

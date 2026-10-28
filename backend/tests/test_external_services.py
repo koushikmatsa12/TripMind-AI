@@ -73,3 +73,4 @@ async def test_places_provider_curated_and_provenance():
     for p in places:
         assert p.location.lat != 0.0
         assert p.provenance.verification_status in ("verified", "retrieved")
+

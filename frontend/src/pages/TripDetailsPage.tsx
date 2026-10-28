@@ -16,6 +16,8 @@ import {
   CheckCircle2,
   X,
   FileText,
+  AlertTriangle,
+  ArrowRight,
 } from 'lucide-react';
 import { api } from '../services/api';
 import {
@@ -243,17 +245,20 @@ export const TripDetailsPage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="py-24 text-center text-xs text-slate-400 flex flex-col items-center gap-2">
-        <Compass className="w-8 h-8 animate-spin text-teal-600" />
-        <span>Loading trip workspace...</span>
+      <div className="py-28 text-center text-xs text-tripmind-charcoal-400 flex flex-col items-center gap-3">
+        <Compass className="w-10 h-10 animate-spin text-tripmind-yellow" />
+        <span className="font-bold tracking-wide">Loading trip workspace...</span>
       </div>
     );
   }
 
   if (!trip) {
     return (
-      <div className="py-20 text-center text-xs text-slate-400">
-        Trip not found. <button onClick={() => navigate('/dashboard')} className="text-teal-600 font-bold underline">Return to dashboard</button>
+      <div className="py-24 text-center text-xs text-tripmind-charcoal-400">
+        Trip not found.{' '}
+        <button onClick={() => navigate('/dashboard')} className="text-tripmind-coral font-bold underline">
+          Return to dashboard
+        </button>
       </div>
     );
   }
@@ -263,47 +268,47 @@ export const TripDetailsPage: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8 space-y-6">
       {/* Trip Header Banner */}
-      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-md flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <span className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border border-teal-200/50 dark:border-teal-800/40">
+            <span className="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-tripmind-yellow/20 text-tripmind-charcoal-900 dark:text-tripmind-yellow border border-tripmind-yellow/40">
               {trip.status}
             </span>
             {itinerary && (
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700">
                 Itinerary v{itinerary.version}
               </span>
             )}
             {itinerary?.is_feasible && (
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center gap-1 border border-emerald-300/40">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-tripmind-forest dark:text-emerald-400 flex items-center gap-1 border border-emerald-300/40">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>Deterministic Verified</span>
               </span>
             )}
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2 tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black text-tripmind-charcoal-900 dark:text-white mt-2 tracking-tight">
             {trip.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-4 mt-2 text-xs text-slate-500 dark:text-slate-400">
-            <span className="flex items-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-teal-500" />
+          <div className="flex flex-wrap items-center gap-4 mt-2 text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400">
+            <span className="flex items-center gap-1 font-semibold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200">
+              <MapPin className="w-3.5 h-3.5 text-tripmind-coral" />
               <span>{trip.origin.name} → {trip.destinations.map(d => d.name).join(', ')}</span>
             </span>
 
             <span className="flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5 text-slate-400" />
+              <Calendar className="w-3.5 h-3.5 text-tripmind-charcoal-400" />
               <span>{trip.start_date} to {trip.end_date} ({trip.duration_days} days)</span>
             </span>
 
             <span className="flex items-center gap-1">
-              <Users className="w-3.5 h-3.5 text-slate-400" />
+              <Users className="w-3.5 h-3.5 text-tripmind-charcoal-400" />
               <span>{trip.travelers_count} traveler(s)</span>
             </span>
 
-            <span className="flex items-center gap-1 font-semibold text-slate-800 dark:text-slate-200">
-              <DollarSign className="w-3.5 h-3.5 text-slate-400" />
+            <span className="flex items-center gap-1 font-bold text-tripmind-charcoal-900 dark:text-white">
+              <DollarSign className="w-3.5 h-3.5 text-tripmind-yellow-600 dark:text-tripmind-yellow" />
               <span>${trip.total_budget?.toLocaleString()} Budget Cap</span>
             </span>
           </div>
@@ -314,7 +319,7 @@ export const TripDetailsPage: React.FC = () => {
           <button
             onClick={handleGenerateItinerary}
             disabled={isGenerating}
-            className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm shadow-teal-600/30 flex items-center gap-1.5 transition-all disabled:opacity-50"
+            className="px-5 py-2.5 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 font-black text-xs shadow-warm-sm hover:scale-105 active:scale-95 flex items-center gap-1.5 transition-all disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isGenerating ? 'animate-spin' : ''}`} />
             <span>{isGenerating ? 'Agents Planning...' : itinerary ? 'Replan Itinerary' : 'Generate Plan'}</span>
@@ -322,7 +327,7 @@ export const TripDetailsPage: React.FC = () => {
 
           <button
             onClick={handlePrint}
-            className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-semibold text-xs hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-1.5 transition-colors"
+            className="px-4 py-2.5 rounded-full border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-white dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 font-bold text-xs hover:bg-tripmind-ivory dark:hover:bg-tripmind-charcoal-700 flex items-center gap-1.5 transition-colors"
             title="Print or export as PDF"
           >
             <Printer className="w-3.5 h-3.5" />
@@ -332,7 +337,7 @@ export const TripDetailsPage: React.FC = () => {
       </div>
 
       {/* Main Navigation Tabs */}
-      <div className="no-print border-b border-slate-200 dark:border-slate-800 flex items-center gap-1 sm:gap-2 overflow-x-auto scrollbar-none">
+      <div className="no-print border-b border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 flex items-center gap-1 sm:gap-2 overflow-x-auto scrollbar-none">
         {[
           { id: 'itinerary', label: 'Day-by-Day Timeline', icon: Calendar },
           { id: 'map', label: 'Interactive Route Map', icon: MapPin },
@@ -346,10 +351,10 @@ export const TripDetailsPage: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex-shrink-0 px-4 py-3 text-xs font-bold transition-all flex items-center gap-2 border-b-2 -mb-px ${
+              className={`flex-shrink-0 px-4 py-3 text-xs font-black transition-all flex items-center gap-2 border-b-2 -mb-px ${
                 isActive
-                  ? 'border-teal-600 text-teal-600 dark:text-teal-400'
-                  : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                  ? 'border-tripmind-charcoal-900 text-tripmind-charcoal-900 dark:border-tripmind-yellow dark:text-tripmind-yellow'
+                  : 'border-transparent text-tripmind-charcoal-500 hover:text-tripmind-charcoal-900 dark:text-tripmind-charcoal-400 dark:hover:text-white'
               }`}
             >
               <Icon className="w-4 h-4" />
@@ -359,132 +364,154 @@ export const TripDetailsPage: React.FC = () => {
         })}
       </div>
 
-      {/* Tab Panels */}
-      <div>
-        {activeTab === 'itinerary' && (
-          <div>
-            {itinerary ? (
-              <ItineraryTimeline
-                itinerary={itinerary}
-                selectedDayNumber={selectedDayNumber}
-                onSelectDay={setSelectedDayNumber}
-                onReorderDay={handleReorderDay}
-                onEditActivity={handleOpenEditActivity}
-              />
-            ) : (
-              <div className="py-16 text-center max-w-sm mx-auto p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <Compass className="w-8 h-8 text-teal-600 mx-auto mb-3" />
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">Ready to plan</h3>
-                <p className="text-xs text-slate-400 mt-1 mb-5">
-                  Launch the multi-agent system to synthesize places, routes, weather, and budget into a verified itinerary.
-                </p>
-                <button
-                  onClick={handleGenerateItinerary}
-                  disabled={isGenerating}
-                  className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 mx-auto"
-                >
-                  <Sparkles className="w-4 h-4" />
-                  <span>{isGenerating ? 'Planning...' : 'Generate Itinerary'}</span>
-                </button>
-              </div>
-            )}
-          </div>
-        )}
-
-        {activeTab === 'map' && (
-          <div className="space-y-4">
-            <InteractiveRouteMap
-              day={selectedDay}
-              destinations={trip.destinations}
-              className="h-[520px] w-full rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-sm"
+      {/* TAB 1: DAY-BY-DAY ITINERARY TIMELINE */}
+      {activeTab === 'itinerary' && (
+        <div className="space-y-6">
+          {itinerary ? (
+            <ItineraryTimeline
+              itinerary={itinerary}
+              selectedDayNumber={selectedDayNumber}
+              onSelectDay={setSelectedDayNumber}
+              onReorderDay={handleReorderDay}
+              onEditActivity={handleOpenEditActivity}
+              onVote={handleVote}
+              votes={votes}
             />
+          ) : (
+            <div className="p-12 text-center rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 space-y-4">
+              <div className="w-12 h-12 rounded-2xl bg-tripmind-yellow/20 text-tripmind-charcoal-900 dark:text-tripmind-yellow flex items-center justify-center mx-auto">
+                <Compass className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-black text-tripmind-charcoal-900 dark:text-white">
+                No Itinerary Generated Yet
+              </h3>
+              <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 max-w-sm mx-auto">
+                Trigger our 12 AI agents to research OpenStreetMap attractions, optimize routes via Google OR-Tools, and enforce budget constraints.
+              </p>
+              <button
+                onClick={handleGenerateItinerary}
+                disabled={isGenerating}
+                className="px-6 py-3 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 font-black text-xs shadow-warm-sm hover:scale-105 active:scale-95 transition-transform"
+              >
+                {isGenerating ? 'Agents Planning...' : 'Generate Itinerary Now'}
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 2: INTERACTIVE ROUTE MAP */}
+      {activeTab === 'map' && (
+        <div className="rounded-3xl overflow-hidden border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 bg-white dark:bg-tripmind-charcoal-900 p-4">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-sm font-black text-tripmind-charcoal-900 dark:text-white">
+              Interactive Route Map (Day {selectedDayNumber})
+            </h3>
+            <span className="text-[10px] font-bold text-tripmind-charcoal-400">
+              MapLibre GL Vector Map • OpenStreetMap Coordinates
+            </span>
           </div>
-        )}
-
-        {activeTab === 'budget' && budget && (
-          <BudgetDashboard
-            budget={budget}
-            expenses={expenses}
-            onAddExpense={handleAddExpense}
-            onDeleteExpense={handleDeleteExpense}
+          <InteractiveRouteMap
+            day={selectedDay}
+            centerLat={trip.destinations[0]?.lat || 48.8566}
+            centerLng={trip.destinations[0]?.lng || 2.3522}
           />
-        )}
+        </div>
+      )}
 
-        {activeTab === 'collaborate' && (
-          <GroupWorkspace
-            tripId={trip.id}
-            members={members}
-            comments={comments}
-            votes={votes}
-            onInvite={handleInviteCollaborator}
-            onAddComment={handleAddComment}
-            onVote={handleVote}
-          />
-        )}
+      {/* TAB 3: BUDGET INTELLIGENCE */}
+      {activeTab === 'budget' && (
+        <BudgetDashboard
+          budget={budget}
+          expenses={expenses}
+          onAddExpense={handleAddExpense}
+          onDeleteExpense={handleDeleteExpense}
+          currency={trip.currency || 'USD'}
+        />
+      )}
 
-        {activeTab === 'agents' && (
-          <AgentActivityMonitor run={latestRun} events={agentEvents} />
-        )}
-      </div>
+      {/* TAB 4: GROUP WORKSPACE */}
+      {activeTab === 'collaborate' && (
+        <GroupWorkspace
+          tripId={trip.id}
+          members={members}
+          comments={comments}
+          invitationToken={trip.invitation_token}
+          onInvite={handleInviteCollaborator}
+          onAddComment={handleAddComment}
+        />
+      )}
 
-      {/* Edit Activity Modal */}
+      {/* TAB 5: AGENT ACTIVITY MONITOR */}
+      {activeTab === 'agents' && (
+        <AgentActivityMonitor
+          run={latestRun}
+          events={agentEvents}
+          onTriggerRun={handleGenerateItinerary}
+          isRunning={isGenerating}
+        />
+      )}
+
+      {/* EDIT ACTIVITY MODAL */}
       {editingActivity && (
-        <div className="fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="max-w-md w-full p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="font-bold text-sm text-slate-900 dark:text-white">Edit Itinerary Stop</h3>
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="max-w-md w-full rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 p-6 space-y-4 shadow-warm-xl">
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-black text-tripmind-charcoal-900 dark:text-white">
+                Edit Activity
+              </h3>
               <button
                 onClick={() => setEditingActivity(null)}
-                className="p-1 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                className="p-1.5 rounded-full hover:bg-tripmind-ivory dark:hover:bg-tripmind-charcoal-800"
               >
-                <X className="w-4 h-4" />
+                <X className="w-4 h-4 text-tripmind-charcoal-400" />
               </button>
             </div>
 
-            <form onSubmit={handleSaveActivityEdit} className="space-y-3.5 text-xs">
+            <form onSubmit={handleSaveActivityEdit} className="space-y-4">
               <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
                   Activity Title
                 </label>
                 <input
                   type="text"
+                  required
                   value={editForm.title}
                   onChange={e => setEditForm({ ...editForm, title: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
-                  required
+                  className="w-full px-3.5 py-2 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/40 dark:bg-tripmind-charcoal-800 text-xs font-semibold"
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
                     Start Time
                   </label>
                   <input
                     type="time"
+                    required
                     value={editForm.start_time}
                     onChange={e => setEditForm({ ...editForm, start_time: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
-                    required
+                    className="w-full px-3 py-2 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/40 dark:bg-tripmind-charcoal-800 text-xs font-semibold"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
                     End Time
                   </label>
                   <input
                     type="time"
+                    required
                     value={editForm.end_time}
                     onChange={e => setEditForm({ ...editForm, end_time: e.target.value })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
-                    required
+                    className="w-full px-3 py-2 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/40 dark:bg-tripmind-charcoal-800 text-xs font-semibold"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-2">
+              <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                  <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
                     Duration (Minutes)
                   </label>
                   <input
@@ -492,35 +519,34 @@ export const TripDetailsPage: React.FC = () => {
                     min="15"
                     step="15"
                     value={editForm.duration_minutes}
-                    onChange={e => setEditForm({ ...editForm, duration_minutes: parseInt(e.target.value) || 60 })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
+                    onChange={e => setEditForm({ ...editForm, duration_minutes: Number(e.target.value) })}
+                    className="w-full px-3 py-2 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/40 dark:bg-tripmind-charcoal-800 text-xs font-semibold"
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                    Cost ($)
+                  <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
+                    Cost ({trip.currency || 'USD'})
                   </label>
                   <input
                     type="number"
                     min="0"
-                    step="0.5"
+                    step="5"
                     value={editForm.cost_amount}
-                    onChange={e => setEditForm({ ...editForm, cost_amount: parseFloat(e.target.value) || 0 })}
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
+                    onChange={e => setEditForm({ ...editForm, cost_amount: Number(e.target.value) })}
+                    className="w-full px-3 py-2 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/40 dark:bg-tripmind-charcoal-800 text-xs font-semibold"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
-                  Notes & Details
+                <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1">
+                  Notes
                 </label>
                 <textarea
                   rows={2}
                   value={editForm.notes}
                   onChange={e => setEditForm({ ...editForm, notes: e.target.value })}
-                  placeholder="Additional tips or booking reference..."
-                  className="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs"
+                  className="w-full px-3.5 py-2 rounded-xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/40 dark:bg-tripmind-charcoal-800 text-xs font-semibold"
                 />
               </div>
 
@@ -528,13 +554,13 @@ export const TripDetailsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setEditingActivity(null)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 font-semibold"
+                  className="px-4 py-2 rounded-full border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-xs font-bold text-tripmind-charcoal-600 dark:text-tripmind-charcoal-400"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold"
+                  className="px-6 py-2 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 font-black text-xs shadow-warm-sm"
                 >
                   Save Changes
                 </button>

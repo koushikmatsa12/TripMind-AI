@@ -80,3 +80,4 @@ graph TD
 - **Predictable Latency**: Deterministic route calculations execute in under 50ms per leg; cached place searches return in under 5ms.
 - **No Synthetic Hallucinations**: Sourced records strictly carry a `verification_status` flag (`verified`, `retrieved`, `estimated`, `user_provided`, `unavailable`).
 - **Resilience**: Every external HTTP call (Nominatim, OSRM, Open-Meteo) has bounded timeouts (6-9s), automatic retries, and transparent fallbacks.
+

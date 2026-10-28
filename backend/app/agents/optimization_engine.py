@@ -104,3 +104,4 @@ class DeterministicOptimizationEngine:
             curr_lat, curr_lng = chosen.location.lat, chosen.location.lng
 
         return ordered
+

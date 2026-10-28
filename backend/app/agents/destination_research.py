@@ -82,3 +82,4 @@ class DestinationResearchAgent:
         )
         state.events.append(event)
         return state
+

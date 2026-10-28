@@ -67,3 +67,4 @@ async def test_group_collaboration_workflow(
     v_data = votes_list.json()["data"]
     assert len(v_data) >= 1
     assert v_data[0]["upvotes"] == 1
+

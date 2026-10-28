@@ -39,3 +39,4 @@ async def get_nearby_places(
     provider = PlacesProvider(cache)
     places = await provider.get_places_near(lat=lat, lng=lng, radius_meters=radius, city_name=city or "", limit=limit)
     return APIResponse(data=places)
+

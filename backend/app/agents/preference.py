@@ -95,3 +95,4 @@ class PreferenceAgent:
         )
         state.events.append(event)
         return state
+

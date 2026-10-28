@@ -74,3 +74,4 @@ Base URL: `/api/v1`
 | `GET` | `/agents/{trip_id}/events` | Persisted granular agent execution trace | Yes |
 | `GET` | `/agents/providers/health` | Status check for external providers & AI engines | No |
 | `GET` | `/health` | Core database connectivity check | No |
+

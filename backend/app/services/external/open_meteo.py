@@ -243,3 +243,4 @@ class OpenMeteoClient:
                 )
             )
         return results
+
