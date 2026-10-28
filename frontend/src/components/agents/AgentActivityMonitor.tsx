@@ -110,7 +110,7 @@ export const AgentActivityMonitor: React.FC<AgentActivityMonitorProps> = ({
                 <div>
                   <div className="flex items-center gap-2 mb-0.5">
                     <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300">
-                      {f.code}
+                      {f.rule_code || f.code}
                     </span>
                     <span className="font-bold text-tripmind-charcoal-900 dark:text-white">
                       Day {f.day_number || 'General'}

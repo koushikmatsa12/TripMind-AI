@@ -10,6 +10,8 @@ import {
   TripComment,
   ActivityVoteSummary,
   User,
+  PackingListResponse,
+  HeritageGuideResponse,
 } from '../types';
 
 const BASE_URL = '/api/v1';
@@ -222,6 +224,22 @@ class ApiClient {
 
   async listComments(tripId: string): Promise<TripComment[]> {
     return this.request<TripComment[]>(`/groups/${tripId}/comments`);
+  }
+
+  // Guides & Smart Travel Assistants
+  async getPackingList(tripId: string): Promise<PackingListResponse> {
+    return this.request<PackingListResponse>(`/trips/${tripId}/packing-list`);
+  }
+
+  async togglePackingItem(tripId: string, itemId: string, isPacked: boolean): Promise<PackingListResponse> {
+    return this.request<PackingListResponse>(`/trips/${tripId}/packing-list/items/${itemId}`, {
+      method: 'PATCH',
+      body: JSON.stringify({ is_packed: isPacked }),
+    });
+  }
+
+  async getHeritageGuide(tripId: string): Promise<HeritageGuideResponse> {
+    return this.request<HeritageGuideResponse>(`/trips/${tripId}/heritage-guide`);
   }
 
   // Agents

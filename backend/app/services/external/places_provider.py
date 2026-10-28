@@ -118,8 +118,8 @@ class PlacesProvider:
                         tags=tags,
                         is_indoor=(category in ("museum", "gallery")),
                         average_duration_minutes=90 if category == "museum" else 60,
-                        estimated_cost=15.0 if category == "museum" else 0.0,
-                        currency="USD",
+                        estimated_cost=50.0 if category == "museum" else 0.0,
+                        currency="INR",
                         provenance=ProvenanceRecord(
                             source_provider="OpenStreetMap Overpass API",
                             source_url=f"https://www.openstreetmap.org/node/{el.get('id')}",
@@ -168,7 +168,63 @@ class PlacesProvider:
                 {"name": "Trevi Fountain", "lat": 41.9009, "lng": 12.4833, "cat": "attraction", "dur": 45, "cost": 0.0, "indoor": False},
                 {"name": "Vatican Museums & Sistine Chapel", "lat": 41.9067, "lng": 12.4536, "cat": "museum", "dur": 180, "cost": 20.0, "indoor": True},
                 {"name": "Piazza Navona", "lat": 41.8992, "lng": 12.4731, "cat": "attraction", "dur": 45, "cost": 0.0, "indoor": False}
+            ],
+            "jaipur": [
+                {"name": "Amber Palace & Amer Fort", "lat": 26.9855, "lng": 75.8513, "cat": "attraction", "dur": 150, "cost": 100.0, "indoor": False},
+                {"name": "Hawa Mahal (Palace of Winds)", "lat": 26.9239, "lng": 75.8267, "cat": "attraction", "dur": 60, "cost": 50.0, "indoor": False},
+                {"name": "City Palace of Jaipur", "lat": 26.9258, "lng": 75.8237, "cat": "museum", "dur": 120, "cost": 200.0, "indoor": True},
+                {"name": "Jantar Mantar UNESCO Observatory", "lat": 26.9248, "lng": 75.8246, "cat": "attraction", "dur": 75, "cost": 50.0, "indoor": False},
+                {"name": "Nahargarh Fort & Sunset Viewpoint", "lat": 26.9374, "lng": 75.8155, "cat": "attraction", "dur": 90, "cost": 50.0, "indoor": False},
+                {"name": "Albert Hall Museum", "lat": 26.9116, "lng": 75.8195, "cat": "museum", "dur": 90, "cost": 40.0, "indoor": True},
+                {"name": "Jal Mahal (Water Palace)", "lat": 26.9535, "lng": 75.8462, "cat": "attraction", "dur": 45, "cost": 0.0, "indoor": False},
+                {"name": "Chokhi Dhani Ethnic Resort & Cultural Hall", "lat": 26.7663, "lng": 75.8364, "cat": "food_meal", "dur": 150, "cost": 850.0, "indoor": False}
+            ],
+            "delhi": [
+                {"name": "Qutub Minar & Iron Pillar Complex", "lat": 28.5245, "lng": 77.1855, "cat": "attraction", "dur": 120, "cost": 50.0, "indoor": False},
+                {"name": "Red Fort (Lal Qila)", "lat": 28.6562, "lng": 77.2410, "cat": "attraction", "dur": 120, "cost": 50.0, "indoor": False},
+                {"name": "Humayun's Tomb (Mughal Heritage)", "lat": 28.5877, "lng": 77.2507, "cat": "attraction", "dur": 90, "cost": 50.0, "indoor": False},
+                {"name": "India Gate & Kartavya Path", "lat": 28.6129, "lng": 77.2295, "cat": "park", "dur": 60, "cost": 0.0, "indoor": False},
+                {"name": "Lotus Temple (Bahá'í House of Worship)", "lat": 28.5535, "lng": 77.2588, "cat": "attraction", "dur": 75, "cost": 0.0, "indoor": True},
+                {"name": "National Museum of India", "lat": 28.6118, "lng": 77.2193, "cat": "museum", "dur": 150, "cost": 20.0, "indoor": True},
+                {"name": "Chandni Chowk & Khari Baoli Spice Bazaar", "lat": 28.6506, "lng": 77.2303, "cat": "food_meal", "dur": 90, "cost": 250.0, "indoor": False}
+            ],
+            "varanasi": [
+                {"name": "Kashi Vishwanath Jyotirlinga Temple", "lat": 25.3109, "lng": 83.0107, "cat": "attraction", "dur": 90, "cost": 0.0, "indoor": True},
+                {"name": "Dashashwamedh Ghat (Ganga Maha Aarti)", "lat": 25.3076, "lng": 83.0104, "cat": "attraction", "dur": 90, "cost": 0.0, "indoor": False},
+                {"name": "Sarnath Buddhist Stupa & Deer Park", "lat": 25.3811, "lng": 83.0227, "cat": "museum", "dur": 120, "cost": 25.0, "indoor": False},
+                {"name": "Assi Ghat & Morning Yoga", "lat": 25.2891, "lng": 83.0067, "cat": "park", "dur": 60, "cost": 0.0, "indoor": False},
+                {"name": "Manikarnika & Harishchandra Ghats", "lat": 25.3108, "lng": 83.0142, "cat": "attraction", "dur": 45, "cost": 0.0, "indoor": False},
+                {"name": "Bharat Kala Bhavan Museum (BHU)", "lat": 25.2677, "lng": 82.9913, "cat": "museum", "dur": 90, "cost": 10.0, "indoor": True}
+            ],
+            "goa": [
+                {"name": "Basilica of Bom Jesus (Old Goa)", "lat": 15.5009, "lng": 73.9116, "cat": "attraction", "dur": 75, "cost": 0.0, "indoor": True},
+                {"name": "Fort Aguada & Sea Lighthouse", "lat": 15.4925, "lng": 73.7736, "cat": "attraction", "dur": 90, "cost": 50.0, "indoor": False},
+                {"name": "Chapora Fort Cliffside View", "lat": 15.6059, "lng": 73.7364, "cat": "attraction", "dur": 60, "cost": 0.0, "indoor": False},
+                {"name": "Dudhsagar Waterfalls & Jungle Trail", "lat": 15.3144, "lng": 74.3143, "cat": "park", "dur": 180, "cost": 500.0, "indoor": False},
+                {"name": "Anjuna Coastal Promenade & Flea Market", "lat": 15.5807, "lng": 73.7432, "cat": "food_meal", "dur": 90, "cost": 0.0, "indoor": False},
+                {"name": "Fontainhas Latin Quarter Heritage Walk", "lat": 15.4989, "lng": 73.8278, "cat": "attraction", "dur": 90, "cost": 0.0, "indoor": False}
+            ],
+            "mumbai": [
+                {"name": "Gateway of India", "lat": 18.9220, "lng": 72.8347, "cat": "attraction", "dur": 60, "cost": 0.0, "indoor": False},
+                {"name": "Marine Drive Queens Necklace", "lat": 18.9432, "lng": 72.8230, "cat": "park", "dur": 75, "cost": 0.0, "indoor": False},
+                {"name": "Chhatrapati Shivaji Maharaj Vastu Museum", "lat": 18.9269, "lng": 72.8327, "cat": "museum", "dur": 120, "cost": 150.0, "indoor": True},
+                {"name": "Elephanta Island Rock-Cut Caves", "lat": 18.9633, "lng": 72.9315, "cat": "attraction", "dur": 180, "cost": 40.0, "indoor": False},
+                {"name": "Bandra Fort & Sea Link Promenade", "lat": 19.0433, "lng": 72.8194, "cat": "attraction", "dur": 60, "cost": 0.0, "indoor": False}
+            ],
+            "agra": [
+                {"name": "Taj Mahal", "lat": 27.1751, "lng": 78.0421, "cat": "attraction", "dur": 150, "cost": 50.0, "indoor": False},
+                {"name": "Agra Fort (Red Sandstone Palace)", "lat": 27.1795, "lng": 78.0211, "cat": "attraction", "dur": 120, "cost": 50.0, "indoor": False},
+                {"name": "Mehtab Bagh Riverfront Sunset Garden", "lat": 27.1799, "lng": 78.0421, "cat": "park", "dur": 60, "cost": 25.0, "indoor": False},
+                {"name": "Fatehpur Sikri Imperial Complex", "lat": 27.0945, "lng": 77.6679, "cat": "attraction", "dur": 120, "cost": 50.0, "indoor": False}
+            ],
+            "kerala": [
+                {"name": "Fort Kochi Chinese Fishing Nets & Promenade", "lat": 9.9674, "lng": 76.2427, "cat": "attraction", "dur": 60, "cost": 0.0, "indoor": False},
+                {"name": "Mattancherry Palace (Dutch Palace)", "lat": 9.9583, "lng": 76.2592, "cat": "museum", "dur": 60, "cost": 10.0, "indoor": True},
+                {"name": "Tea Museum Munnar & Plantation Trail", "lat": 10.0889, "lng": 77.0595, "cat": "museum", "dur": 90, "cost": 125.0, "indoor": True},
+                {"name": "Mattupetty Lake & Dam", "lat": 10.1065, "lng": 77.1246, "cat": "park", "dur": 60, "cost": 50.0, "indoor": False},
+                {"name": "Alleppey Backwater Houseboat Jetty", "lat": 9.4981, "lng": 76.3388, "cat": "attraction", "dur": 180, "cost": 500.0, "indoor": False}
             ]
+
         }
 
         # Check matched city
@@ -198,7 +254,7 @@ class PlacesProvider:
                     is_indoor=indoor,
                     average_duration_minutes=dur,
                     estimated_cost=cost,
-                    currency="USD",
+                    currency="INR",
                     provenance=ProvenanceRecord(
                         source_provider="Verified Geographic Sourced Directory",
                         verification_status="retrieved",
@@ -218,7 +274,7 @@ class PlacesProvider:
                 is_indoor=item["indoor"],
                 average_duration_minutes=item["dur"],
                 estimated_cost=item["cost"],
-                currency="USD",
+                currency="INR",
                 provenance=ProvenanceRecord(
                     source_provider="Official Tourism & OpenStreetMap Records",
                     source_url=f"https://www.openstreetmap.org/search?query={item['name']}",

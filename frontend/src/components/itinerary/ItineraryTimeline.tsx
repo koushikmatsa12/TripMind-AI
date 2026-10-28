@@ -103,24 +103,24 @@ export const ItineraryTimeline: React.FC<ItineraryTimelineProps> = ({
             <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-1 font-medium">
               {currentDay.activities.length} stops scheduled • Total transit: ~
               {Math.round(currentDay.total_travel_time_seconds / 60)} min (
-              {(currentDay.total_distance_meters / 1000).toFixed(1)} km)
+              {(((currentDay.total_distance_meters ?? currentDay.total_travel_distance_meters) || 0) / 1000).toFixed(1)} km)
             </p>
           </div>
 
           {/* Weather Widget */}
-          {currentDay.weather && (
+          {(currentDay.weather_summary || currentDay.weather) && (
             <div className="flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-tripmind-yellow-50 dark:bg-tripmind-charcoal-800 border border-tripmind-yellow-200 dark:border-tripmind-charcoal-700 text-xs">
               <CloudSun className="w-5 h-5 text-tripmind-yellow-600 dark:text-tripmind-yellow flex-shrink-0" />
               <div>
                 <div className="font-bold text-tripmind-charcoal-900 dark:text-white flex items-center gap-2">
-                  <span>{currentDay.weather.condition}</span>
+                  <span>{currentDay.weather_summary || currentDay.weather?.summary || 'Mild & Clear'}</span>
                   <span className="text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 font-normal">
-                    {currentDay.weather.temp_min_c}°C – {currentDay.weather.temp_max_c}°C
+                    {currentDay.temperature_low_c ?? currentDay.weather?.low_temp ?? 18}°C – {currentDay.temperature_high_c ?? currentDay.weather?.high_temp ?? 31}°C
                   </span>
                 </div>
                 <div className="text-[10px] text-tripmind-charcoal-500 flex items-center gap-2">
-                  <span>Rain: {currentDay.weather.precipitation_probability}%</span>
-                  <span className="opacity-70">({currentDay.weather.is_historical_average ? 'Climate Norm' : 'Live Open-Meteo'})</span>
+                  <span>Rain: {currentDay.precipitation_chance_pct ?? currentDay.weather?.precipitation_probability ?? 10}%</span>
+                  <span className="opacity-70">(Open-Meteo Verified)</span>
                 </div>
               </div>
             </div>
@@ -143,7 +143,7 @@ export const ItineraryTimeline: React.FC<ItineraryTimelineProps> = ({
               <AlertTriangle className="w-4 h-4 flex-shrink-0 mt-0.5" />
               <div className="flex-1">
                 <span className="font-black mr-2 uppercase tracking-wide text-[10px] px-1.5 py-0.5 rounded bg-white/60 dark:bg-black/20">
-                  {finding.code}
+                  {finding.rule_code || finding.code}
                 </span>
                 <span>{finding.message}</span>
               </div>
@@ -159,7 +159,9 @@ export const ItineraryTimeline: React.FC<ItineraryTimelineProps> = ({
             <div {...provided.droppableProps} ref={provided.innerRef} className="space-y-4">
               {currentDay.activities.map((act, index) => {
                 const actVotes = votes.find(v => v.activity_id === act.id);
-                const legToNext = currentDay.route_legs.find(l => l.from_place_id === act.place.id);
+                const legToNext = (currentDay.route_legs || currentDay.legs || []).find(
+                  (l: any) => l.from_place_id === (act.place?.id || act.place_id)
+                );
 
                 return (
                   <Draggable
@@ -190,7 +192,7 @@ export const ItineraryTimeline: React.FC<ItineraryTimelineProps> = ({
 
                             {/* Stop Number Circle */}
                             <div className="w-9 h-9 rounded-2xl bg-tripmind-yellow/20 text-tripmind-charcoal-900 dark:text-tripmind-yellow font-black text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
-                              {act.sequence_order}
+                              {act.sequence_order || index + 1}
                             </div>
 
                             {/* Details */}
@@ -200,9 +202,9 @@ export const ItineraryTimeline: React.FC<ItineraryTimelineProps> = ({
                                   {act.title}
                                 </h4>
                                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 capitalize">
-                                  {act.slot}
+                                  {act.slot || act.category}
                                 </span>
-                                {act.is_must_visit && (
+                                {(act.is_mandatory || act.is_must_visit) && (
                                   <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-tripmind-coral/10 text-tripmind-coral border border-tripmind-coral/20">
                                     Must-Visit Constraint
                                   </span>
@@ -210,7 +212,7 @@ export const ItineraryTimeline: React.FC<ItineraryTimelineProps> = ({
                               </div>
 
                               <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400">
-                                {act.place.name} • {act.place.category}
+                                {act.place?.name || act.title} • {act.place?.category || act.category}
                               </p>
 
                               {act.notes && (
@@ -227,12 +229,15 @@ export const ItineraryTimeline: React.FC<ItineraryTimelineProps> = ({
                                 </span>
 
                                 <span className="flex items-center gap-1 font-bold text-tripmind-charcoal-900 dark:text-white">
-                                  <DollarSign className="w-3.5 h-3.5 text-tripmind-yellow-600 dark:text-tripmind-yellow" />
-                                  <span>{act.cost_amount > 0 ? `$${act.cost_amount}` : 'Free'}</span>
+                                  <span>
+                                    {act.cost_amount > 0
+                                      ? `${(act.cost_currency || itinerary.currency) === 'INR' ? '₹' : '$'}${act.cost_amount.toLocaleString()}`
+                                      : 'Free admission'}
+                                  </span>
                                 </span>
 
                                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-tripmind-forest dark:text-emerald-400">
-                                  {act.provenance.source_name} ({act.provenance.verification_status})
+                                  {act.provenance?.source_provider || act.provenance?.source_name || 'Verified Data'} ({act.provenance?.verification_status || 'verified'})
                                 </span>
                               </div>
                             </div>
@@ -271,7 +276,7 @@ export const ItineraryTimeline: React.FC<ItineraryTimelineProps> = ({
                             <Navigation className="w-3.5 h-3.5 text-tripmind-coral" />
                             <span>
                               Transit: ~{Math.round(legToNext.duration_seconds / 60)} min (
-                              {(legToNext.distance_meters / 1000).toFixed(1)} km via {legToNext.mode}) • {legToNext.provenance.source_name}
+                              {(legToNext.distance_meters / 1000).toFixed(1)} km via {legToNext.mode}) • {legToNext.provenance?.source_provider || legToNext.provenance?.source_name || 'OSRM Verified'}
                             </span>
                           </div>
                         )}

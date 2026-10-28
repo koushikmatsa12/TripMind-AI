@@ -64,7 +64,7 @@ class ItineraryActivity(BaseSchema):
     end_time: str = Field(..., description="HH:MM format, e.g. '11:30'")
     duration_minutes: int = Field(..., ge=5)
     cost_amount: float = Field(default=0.0, ge=0.0)
-    cost_currency: str = "USD"
+    cost_currency: str = "INR"
     price_status: PriceStatus = PriceStatus.ESTIMATED
     is_mandatory: bool = False
     is_weather_sensitive: bool = False
@@ -96,7 +96,7 @@ class ItineraryResponse(BaseSchema):
     title: str
     summary: str
     total_cost: float
-    currency: str = "USD"
+    currency: str = "INR"
     days: List[DayPlan] = Field(default_factory=list)
     validation_findings: List[ValidationFinding] = Field(default_factory=list)
     is_feasible: bool = True

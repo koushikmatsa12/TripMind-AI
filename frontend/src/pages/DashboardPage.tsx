@@ -101,7 +101,9 @@ export const DashboardPage: React.FC = () => {
           </div>
           <div>
             <span className="text-tripmind-charcoal-700 dark:text-tripmind-charcoal-400 font-bold">Budget Tracked</span>
-            <div className="text-2xl font-black mt-0.5">${totalBudgetManaged.toLocaleString()}</div>
+            <div className="text-2xl font-black mt-0.5">
+              {trips.some(t => t.currency === 'INR') ? '₹' : '$'}{totalBudgetManaged.toLocaleString()}
+            </div>
           </div>
           <div>
             <span className="text-tripmind-charcoal-700 dark:text-tripmind-charcoal-400 font-bold">Engine Status</span>
@@ -191,7 +193,7 @@ export const DashboardPage: React.FC = () => {
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider text-tripmind-charcoal-400">Budget Cap</span>
                   <div className="text-sm font-black text-tripmind-charcoal-900 dark:text-white">
-                    ${trip.total_budget?.toLocaleString()} <span className="text-[10px] font-normal text-tripmind-charcoal-400">{trip.currency}</span>
+                    {trip.currency === 'INR' ? '₹' : '$'}{trip.total_budget?.toLocaleString()} <span className="text-[10px] font-normal text-tripmind-charcoal-400">{trip.currency}</span>
                   </div>
                 </div>
 

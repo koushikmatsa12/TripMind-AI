@@ -65,26 +65,26 @@ def sample_trip_create():
     start_d = date.today() + timedelta(days=5)
     end_d = start_d + timedelta(days=2)
     return TripCreate(
-        title="Paris Cultural Getaway",
-        description="A 3-day exploration of Parisian historic sites and museums",
-        origin=LocationRef(name="London", lat=51.5074, lng=-0.1278, country="United Kingdom"),
+        title="Royal Jaipur Cultural Heritage Tour",
+        description="A 3-day exploration of Pink City palaces, historic forts, and artisan bazaars",
+        origin=LocationRef(name="New Delhi", lat=28.6139, lng=77.2090, country="India"),
         destinations=[
-            LocationRef(name="Paris", lat=48.8566, lng=2.3522, country="France")
+            LocationRef(name="Jaipur", lat=26.9124, lng=75.7873, country="India")
         ],
         start_date=start_d,
         end_date=end_d,
         travelers_count=2,
         adults_count=2,
         children_count=0,
-        total_budget=1500.0,
-        currency="USD",
+        total_budget=35000.0,
+        currency="INR",
         accommodation_type=AccommodationType.HOTEL,
         travel_style=["culture", "sightseeing"],
-        interests=["history", "art"],
+        interests=["history", "art", "monuments"],
         preferred_transport=["walking", "transit"],
         pace=PaceLevel.MODERATE,
         must_visit_places=[
-            MustVisitConstraint(name="Louvre Museum", priority=5)
+            MustVisitConstraint(name="Amber Palace", priority=5)
         ],
         excluded_places=[]
     )

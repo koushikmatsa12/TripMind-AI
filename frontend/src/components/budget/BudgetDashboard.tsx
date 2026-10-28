@@ -34,9 +34,11 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
   expenses,
   onAddExpense,
   onDeleteExpense,
-  currency = 'USD',
+  currency = 'INR',
 }) => {
   const [showAddForm, setShowAddForm] = useState(false);
+  const activeCurrency = budget?.currency || currency;
+  const currSymbol = activeCurrency === 'INR' ? '₹' : activeCurrency === 'EUR' ? '€' : activeCurrency === 'GBP' ? '£' : '$';
   const [formData, setFormData] = useState({
     title: '',
     category: 'food',
@@ -104,7 +106,7 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
             Target Budget Ceiling
           </span>
           <div className="text-2xl font-black text-tripmind-charcoal-900 dark:text-white mt-1">
-            ${budget.total_budget?.toLocaleString()}{' '}
+            {currSymbol}{budget.total_budget?.toLocaleString()}{' '}
             <span className="text-xs font-normal text-tripmind-charcoal-400">{budget.currency}</span>
           </div>
           <span className="text-[11px] font-bold text-tripmind-forest dark:text-emerald-400 flex items-center gap-1 mt-2">
@@ -118,7 +120,7 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
             Planned Total Estimate
           </span>
           <div className="text-2xl font-black text-tripmind-charcoal-900 dark:text-white mt-1">
-            ${budget.total_estimated_cost?.toLocaleString()}{' '}
+            {currSymbol}{budget.total_estimated_cost?.toLocaleString()}{' '}
             <span className="text-xs font-normal text-tripmind-charcoal-400">{budget.currency}</span>
           </div>
           <span className="text-[11px] font-semibold text-tripmind-charcoal-500 mt-2 block">
@@ -131,7 +133,7 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
             Logged Actual Expenses
           </span>
           <div className={`text-2xl font-black mt-1 ${isOverBudget ? 'text-tripmind-coral' : 'text-tripmind-charcoal-900 dark:text-white'}`}>
-            ${totalActual.toLocaleString()}{' '}
+            {currSymbol}{totalActual.toLocaleString()}{' '}
             <span className="text-xs font-normal text-tripmind-charcoal-400">{budget.currency}</span>
           </div>
           <span className="text-[11px] font-semibold text-tripmind-charcoal-500 mt-2 block">
@@ -171,7 +173,7 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
                   ))}
                 </Pie>
                 <Tooltip
-                  formatter={(val: any) => [`$${val.toLocaleString()}`, 'Estimated']}
+                  formatter={(val: any) => [`${currSymbol}${val.toLocaleString()}`, 'Estimated']}
                   contentStyle={{
                     backgroundColor: '#22272E',
                     borderColor: '#343E4B',
@@ -202,7 +204,7 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
                   </span>
                 </div>
                 <span className="font-black text-tripmind-charcoal-900 dark:text-white">
-                  ${item.amount.toLocaleString()}
+                  {currSymbol}{item.amount.toLocaleString()}
                 </span>
               </div>
             ))}
@@ -328,7 +330,7 @@ export const BudgetDashboard: React.FC<BudgetDashboardProps> = ({
 
                   <div className="flex items-center gap-3">
                     <span className="font-black text-sm text-tripmind-charcoal-900 dark:text-white">
-                      ${exp.amount?.toFixed(2)}
+                      {currSymbol}{exp.amount?.toFixed(2)}
                     </span>
                     <button
                       onClick={() => onDeleteExpense(exp.id)}

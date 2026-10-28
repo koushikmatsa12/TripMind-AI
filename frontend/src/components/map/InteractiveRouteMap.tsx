@@ -25,8 +25,8 @@ export const InteractiveRouteMap: React.FC<InteractiveRouteMapProps> = ({
     if (!mapContainer.current) return;
 
     // Center coordinates
-    const defaultLat = centerLat ?? destinations[0]?.lat ?? (day?.activities[0]?.place.lat ?? 48.8566);
-    const defaultLng = centerLng ?? destinations[0]?.lng ?? (day?.activities[0]?.place.lng ?? 2.3522);
+    const defaultLat = centerLat ?? destinations[0]?.lat ?? (day?.activities[0]?.location?.lat ?? day?.activities[0]?.place?.lat ?? 26.9124);
+    const defaultLng = centerLng ?? destinations[0]?.lng ?? (day?.activities[0]?.location?.lng ?? day?.activities[0]?.place?.lng ?? 75.7873);
 
     const map = new maplibregl.Map({
       container: mapContainer.current,
@@ -96,26 +96,34 @@ export const InteractiveRouteMap: React.FC<InteractiveRouteMapProps> = ({
           'w-7 h-7 rounded-full bg-tripmind-yellow text-tripmind-charcoal-950 font-black text-xs flex items-center justify-center border-2 border-tripmind-charcoal-900 shadow-warm-md hover:scale-110 transition-transform cursor-pointer';
         el.innerText = `${act.sequence_order || idx + 1}`;
 
+        const actLng = act.location?.lng ?? act.place?.lng ?? 0;
+        const actLat = act.location?.lat ?? act.place?.lat ?? 0;
+        const slotText = (act.slot || act.category || 'Sightseeing').toUpperCase();
+        const placeName = act.place?.name || act.title;
+
         const popupContent = `
           <div style="font-family: 'Plus Jakarta Sans', sans-serif; padding: 4px;">
             <strong style="font-size: 13px; color: #22272E; display: block;">${act.title}</strong>
-            <span style="font-size: 11px; color: #E65353; font-weight: bold;">${act.slot.toUpperCase()} • ${act.start_time} - ${act.end_time}</span>
-            <p style="font-size: 11px; color: #586069; margin: 4px 0 0 0;">${act.place.name}</p>
+            <span style="font-size: 11px; color: #E65353; font-weight: bold;">${slotText} • ${act.start_time} - ${act.end_time}</span>
+            <p style="font-size: 11px; color: #586069; margin: 4px 0 0 0;">${placeName}</p>
           </div>
         `;
 
         const m = new maplibregl.Marker({ element: el })
-          .setLngLat([act.place.lng, act.place.lat])
+          .setLngLat([actLng, actLat])
           .setPopup(new maplibregl.Popup({ offset: 16 }).setHTML(popupContent))
           .addTo(map);
 
         markersRef.current.push(m);
-        bounds.extend([act.place.lng, act.place.lat]);
+        bounds.extend([actLng, actLat]);
         hasPoints = true;
       });
 
       // 3. Connect Stops with OSRM Polylines
-      const coordinates = day.activities.map(a => [a.place.lng, a.place.lat]);
+      const coordinates = day.activities.map(a => [
+        a.location?.lng ?? a.place?.lng ?? 0,
+        a.location?.lat ?? a.place?.lat ?? 0,
+      ]);
 
       const sourceId = 'route-source';
       const layerId = 'route-layer';

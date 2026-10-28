@@ -213,3 +213,4 @@ export const AtmosphericCloud: React.FC<{ className?: string; opacity?: number }
     </svg>
   );
 };
+

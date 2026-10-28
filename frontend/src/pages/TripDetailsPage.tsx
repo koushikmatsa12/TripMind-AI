@@ -18,6 +18,7 @@ import {
   FileText,
   AlertTriangle,
   ArrowRight,
+  Briefcase,
 } from 'lucide-react';
 import { api } from '../services/api';
 import {
@@ -37,6 +38,8 @@ import { InteractiveRouteMap } from '../components/map/InteractiveRouteMap';
 import { BudgetDashboard } from '../components/budget/BudgetDashboard';
 import { GroupWorkspace } from '../components/group/GroupWorkspace';
 import { AgentActivityMonitor } from '../components/agents/AgentActivityMonitor';
+import { PackingListWidget } from '../components/packing/PackingListWidget';
+import { HeritageGuideWidget } from '../components/heritage/HeritageGuideWidget';
 
 export const TripDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -54,7 +57,7 @@ export const TripDetailsPage: React.FC = () => {
   const [agentEvents, setAgentEvents] = useState<AgentEvent[]>([]);
 
   const [activeTab, setActiveTab] = useState<
-    'itinerary' | 'map' | 'budget' | 'collaborate' | 'agents'
+    'itinerary' | 'map' | 'budget' | 'packing' | 'heritage' | 'collaborate' | 'agents'
   >('itinerary');
   const [selectedDayNumber, setSelectedDayNumber] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
@@ -342,6 +345,8 @@ export const TripDetailsPage: React.FC = () => {
           { id: 'itinerary', label: 'Day-by-Day Timeline', icon: Calendar },
           { id: 'map', label: 'Interactive Route Map', icon: MapPin },
           { id: 'budget', label: 'Budget Intelligence', icon: DollarSign },
+          { id: 'packing', label: 'Smart Packing List', icon: Briefcase },
+          { id: 'heritage', label: 'Cultural & Local Guide', icon: Sparkles },
           { id: 'collaborate', label: 'Group Workspace', icon: Users },
           { id: 'agents', label: 'Agent Activity & Trace', icon: Cpu },
         ].map(tab => {
@@ -426,11 +431,21 @@ export const TripDetailsPage: React.FC = () => {
           expenses={expenses}
           onAddExpense={handleAddExpense}
           onDeleteExpense={handleDeleteExpense}
-          currency={trip.currency || 'USD'}
+          currency={trip.currency || 'INR'}
         />
       )}
 
-      {/* TAB 4: GROUP WORKSPACE */}
+      {/* TAB 4: SMART PACKING CHECKLIST */}
+      {activeTab === 'packing' && (
+        <PackingListWidget tripId={trip.id} isReadOnly={false} />
+      )}
+
+      {/* TAB 5: CULTURAL & LOCAL HERITAGE GUIDE */}
+      {activeTab === 'heritage' && (
+        <HeritageGuideWidget tripId={trip.id} />
+      )}
+
+      {/* TAB 6: GROUP WORKSPACE */}
       {activeTab === 'collaborate' && (
         <GroupWorkspace
           tripId={trip.id}

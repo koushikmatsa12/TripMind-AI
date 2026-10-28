@@ -20,17 +20,18 @@ class AccommodationAgent:
         travelers = state.trip.travelers_count
         rooms_needed = max(1, (travelers + 1) // 2)
 
-        # Baseline benchmark pricing by accommodation type
+        # Baseline benchmark pricing by accommodation type & currency
+        is_inr = state.trip.currency.upper() == "INR"
         rates_by_type = {
-            "hostel": 35.0,
-            "hotel": 110.0,
-            "apartment": 130.0,
-            "boutique": 180.0,
-            "resort": 260.0,
-            "any": 110.0
+            "hostel": 850.0 if is_inr else 35.0,
+            "hotel": 2800.0 if is_inr else 110.0,
+            "apartment": 3600.0 if is_inr else 130.0,
+            "boutique": 5500.0 if is_inr else 180.0,
+            "resort": 11000.0 if is_inr else 260.0,
+            "any": 2800.0 if is_inr else 110.0
         }
         accomm_type = state.trip.accommodation_type.value.lower()
-        base_rate = rates_by_type.get(accomm_type, 110.0)
+        base_rate = rates_by_type.get(accomm_type, 2800.0 if is_inr else 110.0)
         
         # Scale for rooms
         nightly_total = base_rate * rooms_needed
@@ -60,7 +61,7 @@ class AccommodationAgent:
                 lat=dest.lat,
                 lng=dest.lng,
                 booking_search_url=booking_url,
-                provenance_note=f"Indicative benchmark: ${nightly_total:.0f}/night for {rooms_needed} room(s). Live verification available on booking partner."
+                provenance_note=f"Indicative benchmark: {state.trip.currency} {nightly_total:.0f}/night for {rooms_needed} room(s). Live verification available on booking partner."
             ),
             AccommodationOption(
                 name=f"Budget Alternative Lodging in {dest.name}",

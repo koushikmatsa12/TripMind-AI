@@ -26,19 +26,24 @@ class TransportAgent:
         transit_url = f"https://www.rome2rio.com/map/{q_orig}/{q_dest}"
         google_transit_url = f"https://www.google.com/maps/dir/{q_orig}/{q_dest}"
 
+        is_inr = state.trip.currency.upper() == "INR"
+        transit_unit = 120.0 if is_inr else 10.0
+        taxi_unit = 450.0 if is_inr else 30.0
+        rental_unit = 2200.0 if is_inr else 45.0
+
         options = [
             TransportOption(
-                mode="Public Transit / Metro Pass",
-                estimated_daily_cost=round(10.0 * travelers, 1),
-                total_estimated_cost=round(10.0 * travelers * days, 1),
+                mode="Public Transit / Metro Pass" if not is_inr else "City Metro & Auto-Rickshaw Pass",
+                estimated_daily_cost=round(transit_unit * travelers, 1),
+                total_estimated_cost=round(transit_unit * travelers * days, 1),
                 currency=state.trip.currency,
                 summary=f"City multi-day transit pass for {travelers} traveler(s)",
                 booking_or_info_url=transit_url
             ),
             TransportOption(
-                mode="Rideshare / On-Demand Taxi",
-                estimated_daily_cost=round(30.0, 1),
-                total_estimated_cost=round(30.0 * days, 1),
+                mode="Rideshare / On-Demand Taxi" if not is_inr else "Prepaid Taxi / App Cab (Ola/Uber)",
+                estimated_daily_cost=round(taxi_unit, 1),
+                total_estimated_cost=round(taxi_unit * days, 1),
                 currency=state.trip.currency,
                 summary="Convenient point-to-point urban transport",
                 booking_or_info_url=google_transit_url
@@ -47,7 +52,7 @@ class TransportAgent:
 
         # If user included driving in preferred transport
         if "driving" in [m.lower() for m in state.trip.preferred_transport]:
-            rental_cost = 45.0 * days
+            rental_cost = rental_unit * days
             options.append(TransportOption(
                 mode="Rental Car",
                 estimated_daily_cost=45.0,

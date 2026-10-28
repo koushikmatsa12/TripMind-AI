@@ -58,7 +58,7 @@ class TripCreate(BaseSchema):
     adults_count: int = Field(default=1, ge=1, le=50)
     children_count: int = Field(default=0, ge=0, le=20)
     total_budget: float = Field(..., gt=0.0)
-    currency: str = Field(default="USD")
+    currency: str = Field(default="INR")
     accommodation_type: AccommodationType = Field(default=AccommodationType.HOTEL)
     travel_style: List[str] = Field(default_factory=lambda: ["culture", "sightseeing"])
     interests: List[str] = Field(default_factory=lambda: ["history", "food", "nature"])

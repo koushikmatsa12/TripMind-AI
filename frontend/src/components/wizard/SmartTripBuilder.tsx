@@ -33,22 +33,22 @@ export const SmartTripBuilder: React.FC = () => {
   // Step 1: Basics
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [originName, setOriginName] = useState('London');
+  const [originName, setOriginName] = useState('New Delhi');
   const [origin, setOrigin] = useState<LocationRef>({
-    name: 'London',
-    display_name: 'London, Greater London, England, United Kingdom',
-    lat: 51.5074,
-    lng: -0.1278,
-    country: 'United Kingdom',
+    name: 'New Delhi',
+    display_name: 'New Delhi, Delhi, India',
+    lat: 28.6139,
+    lng: 77.2090,
+    country: 'India',
   });
-  const [destName, setDestName] = useState('Paris');
+  const [destName, setDestName] = useState('Jaipur');
   const [destinations, setDestinations] = useState<LocationRef[]>([
     {
-      name: 'Paris',
-      display_name: 'Paris, Île-de-France, France',
-      lat: 48.8566,
-      lng: 2.3522,
-      country: 'France',
+      name: 'Jaipur',
+      display_name: 'Jaipur, Rajasthan, India',
+      lat: 26.9124,
+      lng: 75.7873,
+      country: 'India',
     },
   ]);
   const [startDate, setStartDate] = useState(() => {
@@ -87,14 +87,14 @@ export const SmartTripBuilder: React.FC = () => {
   const [travelersCount, setTravelersCount] = useState(2);
   const [adultsCount, setAdultsCount] = useState(2);
   const [childrenCount, setChildrenCount] = useState(0);
-  const [totalBudget, setTotalBudget] = useState(1500);
-  const [currency, setCurrency] = useState('USD');
+  const [totalBudget, setTotalBudget] = useState(35000);
+  const [currency, setCurrency] = useState('INR');
   const [accommodationType, setAccommodationType] = useState('hotel');
 
   // Step 3: Style & Pace
   const [pace, setPace] = useState('moderate');
   const [travelStyles, setTravelStyles] = useState<string[]>(['culture', 'sightseeing']);
-  const [interests, setInterests] = useState<string[]>(['history', 'food', 'museums']);
+  const [interests, setInterests] = useState<string[]>(['history', 'food', 'monuments']);
 
   // Step 4: Dietary, Accessibility, Transport
   const [dietary, setDietary] = useState<string[]>([]);
@@ -104,7 +104,7 @@ export const SmartTripBuilder: React.FC = () => {
   // Step 5: Must-Visits & Exclusions
   const [mustVisitInput, setMustVisitInput] = useState('');
   const [mustVisits, setMustVisits] = useState<MustVisitConstraint[]>([
-    { name: 'Louvre Museum', priority: 5 },
+    { name: 'Amber Palace', priority: 5 },
   ]);
   const [excludedInput, setExcludedInput] = useState('');
   const [excludedPlaces, setExcludedPlaces] = useState<string[]>([]);
@@ -479,16 +479,21 @@ export const SmartTripBuilder: React.FC = () => {
                     Total Estimated Budget
                   </span>
                   <div className="text-2xl font-black text-tripmind-charcoal-900 dark:text-white mt-0.5">
-                    ${totalBudget.toLocaleString()} <span className="text-xs font-semibold text-tripmind-charcoal-400">{currency}</span>
+                    {currency === 'INR' ? '₹' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$'}
+                    {totalBudget.toLocaleString()} <span className="text-xs font-semibold text-tripmind-charcoal-400">{currency}</span>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
-                  {['USD', 'EUR', 'GBP', 'JPY'].map(curr => (
+                  {['INR', 'USD', 'EUR', 'GBP'].map(curr => (
                     <button
                       key={curr}
                       type="button"
-                      onClick={() => setCurrency(curr)}
+                      onClick={() => {
+                        setCurrency(curr);
+                        if (curr === 'INR' && totalBudget < 5000) setTotalBudget(35000);
+                        if (curr !== 'INR' && totalBudget > 20000) setTotalBudget(1500);
+                      }}
                       className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
                         currency === curr
                           ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950'
@@ -503,18 +508,28 @@ export const SmartTripBuilder: React.FC = () => {
 
               <input
                 type="range"
-                min="300"
-                max="10000"
-                step="100"
+                min={currency === 'INR' ? 5000 : 300}
+                max={currency === 'INR' ? 200000 : 10000}
+                step={currency === 'INR' ? 1000 : 100}
                 value={totalBudget}
                 onChange={e => setTotalBudget(Number(e.target.value))}
                 className="w-full accent-tripmind-yellow cursor-pointer"
               />
 
               <div className="flex items-center justify-between text-[11px] font-bold text-tripmind-charcoal-500">
-                <span>$300 (Backpacker)</span>
-                <span>$2,500 (Comfortable)</span>
-                <span>$10,000+ (Luxury)</span>
+                {currency === 'INR' ? (
+                  <>
+                    <span>₹5,000 (Budget Explorer)</span>
+                    <span>₹35,000 (Comfortable)</span>
+                    <span>₹2,00,000+ (Heritage Luxury)</span>
+                  </>
+                ) : (
+                  <>
+                    <span>$300 (Backpacker)</span>
+                    <span>$2,500 (Comfortable)</span>
+                    <span>$10,000+ (Luxury)</span>
+                  </>
+                )}
               </div>
             </div>
 
@@ -785,7 +800,7 @@ export const SmartTripBuilder: React.FC = () => {
               <div className="flex gap-2">
                 <input
                   type="text"
-                  placeholder="e.g. Louvre Museum, Eiffel Tower, Colosseum"
+                  placeholder="e.g. Amber Palace, Taj Mahal, Qutub Minar, Kashi Vishwanath"
                   value={mustVisitInput}
                   onChange={e => setMustVisitInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), addMustVisit())}
@@ -798,6 +813,25 @@ export const SmartTripBuilder: React.FC = () => {
                 >
                   Add
                 </button>
+              </div>
+
+              {/* Quick suggestions */}
+              <div className="flex flex-wrap items-center gap-1.5 mt-2">
+                <span className="text-[10px] font-bold text-tripmind-charcoal-400">Popular:</span>
+                {['Amber Palace', 'Hawa Mahal', 'Taj Mahal', 'Kashi Vishwanath', 'Basilica of Bom Jesus', 'Fort Kochi'].map(s => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => {
+                      if (!mustVisits.some(m => m.name.toLowerCase() === s.toLowerCase())) {
+                        setMustVisits([...mustVisits, { name: s, priority: 5 }]);
+                      }
+                    }}
+                    className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-tripmind-ivory-200 dark:bg-tripmind-charcoal-700 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 hover:bg-tripmind-yellow/30 transition-colors"
+                  >
+                    + {s}
+                  </button>
+                ))}
               </div>
 
               {/* Tag Pills */}

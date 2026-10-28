@@ -14,7 +14,7 @@ async def test_trip_crud_lifecycle(async_client: AsyncClient, auth_headers: dict
     assert resp.status_code == 201
     created = resp.json()["data"]
     trip_id = created["id"]
-    assert created["title"] == "Paris Cultural Getaway"
+    assert created["title"] == sample_trip_create.title
     assert created["duration_days"] == 3
     assert created["status"] == "draft"
     assert created["invitation_token"] is not None

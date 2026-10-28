@@ -21,10 +21,10 @@ async def test_budget_and_expenses_lifecycle(
     expense_payload = {
         "category": "food",
         "amount": 42.50,
-        "currency": "USD",
+        "currency": sample_trip_create.currency,
         "date": str(date.today()),
-        "title": "Bistro Dinner in Saint-Germain",
-        "notes": "Dinner with wine"
+        "title": "Rajasthani Dinner at LMB",
+        "notes": "Dinner with sweets"
     }
     exp_resp = await async_client.post(f"/api/v1/budget/{trip_id}/expenses", json=expense_payload, headers=auth_headers)
     assert exp_resp.status_code == 201
@@ -42,7 +42,7 @@ async def test_budget_and_expenses_lifecycle(
     assert b_resp.status_code == 200
     b_data = b_resp.json()["data"]
     assert b_data["actual_spending_total"] == 42.50
-    assert b_data["actual_remaining_budget"] == round(1500.0 - 42.50, 2)
+    assert b_data["actual_remaining_budget"] == round(sample_trip_create.total_budget - 42.50, 2)
 
     # 5. Delete expense
     del_resp = await async_client.delete(f"/api/v1/budget/{trip_id}/expenses/{exp_id}", headers=auth_headers)

@@ -27,13 +27,14 @@ async def test_full_itinerary_generation_pipeline(
     assert len(itin_data["days"]) == 3
     assert itin_data["total_cost"] > 0
 
-    # Ensure Louvre Museum (the mandatory constraint) is scheduled in activities
+    # Ensure mandatory must-visit constraint is scheduled in activities
+    must_visit_term = sample_trip_create.must_visit_places[0].name.lower().split()[0]
     all_activity_titles = [
         act["title"].lower()
         for d in itin_data["days"]
         for act in d["activities"]
     ]
-    assert any("louvre" in t for t in all_activity_titles)
+    assert any(must_visit_term in t for t in all_activity_titles)
 
     # 3. Check agent run history & events
     run_resp = await async_client.get(f"/api/v1/agents/{trip_id}/latest-run", headers=auth_headers)
@@ -54,7 +55,8 @@ async def test_full_itinerary_generation_pipeline(
     budget_resp = await async_client.get(f"/api/v1/budget/{trip_id}", headers=auth_headers)
     assert budget_resp.status_code == 200
     b_data = budget_resp.json()["data"]
-    assert b_data["total_budget"] == 1500.0
+    assert b_data["total_budget"] == sample_trip_create.total_budget
+    assert b_data["currency"] == sample_trip_create.currency
     assert b_data["total_estimated_cost"] > 0
     assert "accommodation" in b_data["categories"]
     assert "activities" in b_data["categories"]

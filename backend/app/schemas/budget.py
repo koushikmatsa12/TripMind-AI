@@ -37,7 +37,7 @@ class BudgetAnalysis(BaseSchema):
     cost_per_day: float
     remaining_budget: float
     utilization_percentage: float
-    currency: str = "USD"
+    currency: str = "INR"
     categories: Dict[str, CategoryEstimate]
     potential_savings: float = 0.0
     actual_spending_total: float = 0.0
@@ -48,7 +48,7 @@ class BudgetAnalysis(BaseSchema):
 class ExpenseCreate(BaseSchema):
     category: BudgetCategory
     amount: float = Field(..., gt=0.0)
-    currency: str = "USD"
+    currency: str = "INR"
     date: date
     title: str = Field(..., min_length=1, max_length=100)
     notes: Optional[str] = None

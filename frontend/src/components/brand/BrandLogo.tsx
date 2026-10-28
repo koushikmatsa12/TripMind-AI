@@ -89,3 +89,4 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
     </Link>
   );
 };
+

@@ -10,6 +10,7 @@ from app.api.v1.agents import router as agents_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.budget import router as budget_router
 from app.api.v1.groups import router as groups_router
+from app.api.v1.guides import router as guides_router
 from app.api.v1.health import router as health_router
 from app.api.v1.itineraries import router as itineraries_router
 from app.api.v1.places import router as places_router
@@ -86,6 +87,7 @@ app.include_router(places_router, prefix=api_v1_prefix)
 app.include_router(budget_router, prefix=api_v1_prefix)
 app.include_router(groups_router, prefix=api_v1_prefix)
 app.include_router(agents_router, prefix=api_v1_prefix)
+app.include_router(guides_router, prefix=api_v1_prefix)
 
 
 @app.get("/")

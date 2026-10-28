@@ -19,6 +19,7 @@ class BudgetAgent:
         days = max(1, (state.trip.end_date - state.trip.start_date).days + 1)
         travelers = max(1, state.trip.travelers_count)
         total_budget = state.trip.total_budget
+        is_inr = state.trip.currency.upper() == "INR"
 
         # 1. Activities cost sum from scheduled days
         activity_cost = 0.0
@@ -33,19 +34,22 @@ class BudgetAgent:
         else:
             # Fallback benchmark
             nights = max(1, days - 1)
-            accommodation_cost = 110.0 * nights * max(1, (travelers + 1) // 2)
+            base_nightly = 2800.0 if is_inr else 110.0
+            accommodation_cost = base_nightly * nights * max(1, (travelers + 1) // 2)
 
         # 3. Transport cost (intercity + local)
-        local_transport_cost = 10.0 * days * travelers
-        intercity_transport_cost = 40.0 * travelers  # Indicative transit/train/fuel benchmark
+        local_unit = 150.0 if is_inr else 10.0
+        intercity_unit = 1200.0 if is_inr else 40.0
+        local_transport_cost = local_unit * days * travelers
+        intercity_transport_cost = intercity_unit * travelers  # Indicative transit/train/fuel benchmark
 
         # 4. Food benchmark (per person per day)
-        food_per_person_day = 35.0
+        food_per_person_day = 850.0 if is_inr else 35.0
         food_cost = food_per_person_day * days * travelers
 
         # 5. Miscellaneous & shopping benchmark
-        misc_cost = 15.0 * days
-        shopping_cost = 20.0 * travelers
+        misc_cost = (250.0 if is_inr else 15.0) * days
+        shopping_cost = (1500.0 if is_inr else 20.0) * travelers
 
         # 6. Contingency (5% of calculated baseline)
         subtotal = (
@@ -141,12 +145,13 @@ class BudgetAgent:
         state.budget_analysis = analysis
         duration_ms = (time.time() - t0) * 1000.0
 
+        curr_sym = "₹" if is_inr else "$"
         event = AgentEvent(
             id=event_id,
             run_id=state.run_id,
             agent_type=AgentType.BUDGET,
             status=AgentStatus.COMPLETED,
-            message=f"Calculated budget: total estimated ${total_estimated:,.2f} of ${total_budget:,.2f} ({util_pct}% utilization). Over-budget: {over_budget}.",
+            message=f"Calculated budget: total estimated {curr_sym}{total_estimated:,.2f} of {curr_sym}{total_budget:,.2f} ({util_pct}% utilization). Over-budget: {over_budget}.",
             data_sources=["Deterministic Arithmetic Engine", "Hospitality Rates", "Transit Tariffs"],
             duration_ms=round(duration_ms, 1)
         )

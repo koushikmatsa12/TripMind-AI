@@ -69,6 +69,7 @@ export interface Trip {
 
 export interface ProvenanceRecord {
   source_provider: string;
+  source_name?: string;
   source_url?: string;
   retrieval_timestamp: string;
   verification_status: 'verified' | 'retrieved' | 'estimated' | 'user_provided' | 'unavailable';
@@ -90,6 +91,10 @@ export interface ItineraryActivity {
   cost_currency: string;
   price_status: 'verified' | 'retrieved' | 'estimated' | 'user_provided' | 'unavailable';
   is_mandatory: boolean;
+  is_must_visit?: boolean;
+  sequence_order?: number;
+  slot?: string;
+  place?: { id?: string; name: string; category?: string; lat?: number; lng?: number };
   is_weather_sensitive: boolean;
   indoor_alternative_available: boolean;
   source_url?: string;
@@ -115,16 +120,27 @@ export interface DayPlan {
   temperature_high_c?: number;
   temperature_low_c?: number;
   precipitation_chance_pct?: number;
+  weather?: {
+    summary?: string;
+    temperature_c?: number;
+    high_temp?: number;
+    low_temp?: number;
+    precipitation_probability?: number;
+    is_historical_average?: boolean;
+  };
   activities: ItineraryActivity[];
   legs: RouteLeg[];
+  route_legs?: any[];
   estimated_day_cost: number;
   total_travel_time_seconds: number;
   total_travel_distance_meters: number;
+  total_distance_meters?: number;
 }
 
 export interface ValidationFinding {
   severity: 'critical' | 'warning' | 'info';
   rule_code: string;
+  code?: string;
   message: string;
   day_number?: number;
   activity_id?: string;
@@ -239,4 +255,71 @@ export interface AgentRun {
   retry_count: number;
   is_feasible: boolean;
 }
+
+export interface PackingItem {
+  id: string;
+  name: string;
+  category: 'clothing' | 'weather_gear' | 'toiletries_health' | 'documents_tech' | 'specialty';
+  is_packed: boolean;
+  is_essential: boolean;
+  recommended_qty: number;
+  notes?: string;
+  reason?: string;
+}
+
+export interface PackingListResponse {
+  trip_id: string;
+  destination: string;
+  season_or_weather: string;
+  total_items: number;
+  packed_items: number;
+  categories: Record<string, PackingItem[]>;
+  custom_tips: string[];
+  created_at: string;
+  updated_at: string;
+}
+
+export interface CulturalEtiquetteRule {
+  category: string;
+  title: string;
+  description: string;
+  is_strict: boolean;
+  tip?: string;
+}
+
+export interface CulinaryHighlight {
+  name: string;
+  type: string;
+  description: string;
+  recommended_locality?: string;
+  dietary: string;
+  safety_tip?: string;
+}
+
+export interface TransitGuidance {
+  mode: string;
+  tip: string;
+  payment_method: string;
+  safety_note?: string;
+}
+
+export interface UsefulPhrase {
+  phrase: string;
+  meaning: string;
+  pronunciation?: string;
+  usage?: string;
+}
+
+export interface HeritageGuideResponse {
+  trip_id: string;
+  destination: string;
+  overview: string;
+  etiquette_rules: CulturalEtiquetteRule[];
+  culinary_highlights: CulinaryHighlight[];
+  transit_guidance: TransitGuidance[];
+  useful_phrases: UsefulPhrase[];
+  emergency_contacts: Record<string, string>;
+  created_at: string;
+}
+
 
