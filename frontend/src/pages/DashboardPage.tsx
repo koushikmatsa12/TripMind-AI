@@ -13,6 +13,7 @@ import {
   ArrowRight,
   ShieldCheck,
   ChevronRight,
+  Search,
 } from 'lucide-react';
 import { api } from '../services/api';
 import { Trip } from '../types';
@@ -24,6 +25,7 @@ export const DashboardPage: React.FC = () => {
   const [trips, setTrips] = useState<Trip[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const fetchTrips = async () => {
     setIsLoading(true);
@@ -53,8 +55,12 @@ export const DashboardPage: React.FC = () => {
   };
 
   const filteredTrips = trips.filter(t => {
-    if (statusFilter === 'all') return true;
-    return t.status === statusFilter;
+    const matchesStatus = statusFilter === 'all' || t.status === statusFilter;
+    const matchesQuery = !searchQuery || 
+      t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      t.destinations.some(d => d.name.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      t.origin.name.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesStatus && matchesQuery;
   });
 
   const totalBudgetManaged = trips.reduce((acc, t) => acc + (t.total_budget || 0), 0);
@@ -115,22 +121,36 @@ export const DashboardPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Filter Tabs & Header */}
+      {/* Filter Tabs & Search Header */}
       <div className="flex items-center justify-between gap-4 flex-wrap">
-        <div className="flex items-center gap-1 p-1 rounded-full bg-tripmind-ivory dark:bg-tripmind-charcoal-800 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-xs font-bold">
-          {['all', 'upcoming', 'active', 'draft', 'completed'].map(status => (
-            <button
-              key={status}
-              onClick={() => setStatusFilter(status)}
-              className={`px-4 py-1.5 rounded-full capitalize transition-all ${
-                statusFilter === status
-                  ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 shadow-sm'
-                  : 'text-tripmind-charcoal-600 dark:text-tripmind-charcoal-400 hover:text-tripmind-charcoal-900 dark:hover:text-white'
-              }`}
-            >
-              {status}
-            </button>
-          ))}
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-1 p-1 rounded-full bg-tripmind-ivory dark:bg-tripmind-charcoal-800 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-xs font-bold">
+            {['all', 'upcoming', 'active', 'draft', 'completed'].map(status => (
+              <button
+                key={status}
+                onClick={() => setStatusFilter(status)}
+                className={`px-4 py-1.5 rounded-full capitalize transition-all ${
+                  statusFilter === status
+                    ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 shadow-sm'
+                    : 'text-tripmind-charcoal-600 dark:text-tripmind-charcoal-400 hover:text-tripmind-charcoal-900 dark:hover:text-white'
+                }`}
+              >
+                {status}
+              </button>
+            ))}
+          </div>
+
+          {/* Quick Search Input */}
+          <div className="relative">
+            <Search className="w-3.5 h-3.5 text-tripmind-charcoal-400 absolute left-3 top-2.5" />
+            <input
+              type="text"
+              placeholder="Filter by city or trip..."
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              className="pl-8 pr-3 py-1.5 rounded-full border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-white dark:bg-tripmind-charcoal-900 text-xs font-medium text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-tripmind-yellow w-48 sm:w-56"
+            />
+          </div>
         </div>
 
         <span className="text-xs text-tripmind-charcoal-400 font-semibold">

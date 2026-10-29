@@ -70,7 +70,11 @@ export default {
         'warm-lg': '0 16px 36px -6px rgba(34, 39, 46, 0.12), 0 4px 12px -2px rgba(34, 39, 46, 0.06)',
         'warm-xl': '0 24px 48px -12px rgba(34, 39, 46, 0.18)',
         'gold-glow': '0 10px 30px -5px rgba(245, 190, 56, 0.4)',
+        'coral-glow': '0 10px 25px -5px rgba(230, 83, 83, 0.35)',
         'card-dark': '0 10px 30px -10px rgba(0, 0, 0, 0.5)',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
     },
   },

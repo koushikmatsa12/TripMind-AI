@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { HotAirBalloon, AtmosphericCloud } from '../components/illustrations/HotAirBalloonHero';
+import { InteractiveTripStudio } from '../components/landing/InteractiveTripStudio';
 
 interface DestinationCard {
   id: string;
@@ -500,6 +501,13 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* =========================================================================
+          SECTION D.2: INTERACTIVE LIVE TRIP SIMULATION STUDIO
+          ========================================================================= */}
+      <section id="studio" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <InteractiveTripStudio />
+      </section>
+
+      {/* =========================================================================
           SECTION E: MULTI-AGENT INTELLIGENCE — REAL AGENT RESPONSIBILITIES
           ========================================================================= */}
       <section id="agents" className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -637,7 +645,7 @@ export const LandingPage: React.FC = () => {
       {/* =========================================================================
           SECTION F: CALL TO ACTION — "Your Next Great Story Starts Here."
           ========================================================================= */}
-      <section className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section id="studio" className="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div className="relative rounded-3xl overflow-hidden bg-tripmind-yellow dark:bg-tripmind-charcoal-900 border border-tripmind-yellow-600/20 dark:border-tripmind-charcoal-700 p-8 sm:p-16 text-center shadow-warm-xl">
           {/* Subtle Background Balloon Accent */}
           <div className="absolute -right-16 -bottom-16 w-64 opacity-20 pointer-events-none">

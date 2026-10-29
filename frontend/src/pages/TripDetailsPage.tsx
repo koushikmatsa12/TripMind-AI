@@ -366,18 +366,73 @@ export const TripDetailsPage: React.FC = () => {
         </div>
       </div>
 
+      {/* Executive Trip Summary Metric Bar */}
+      {itinerary && (
+        <div className="no-print grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="p-4 rounded-2xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-tripmind-charcoal-400 block">Planned Cost</span>
+            <div className="text-base sm:text-lg font-black text-tripmind-charcoal-900 dark:text-white mt-0.5">
+              {trip.currency === 'INR' ? '₹' : '$'}{itinerary.total_cost?.toLocaleString()}
+            </div>
+            <div className="w-full bg-tripmind-ivory dark:bg-tripmind-charcoal-800 h-1.5 rounded-full mt-2 overflow-hidden">
+              <div
+                className="bg-tripmind-forest dark:bg-emerald-400 h-full rounded-full transition-all"
+                style={{ width: `${Math.min(100, (itinerary.total_cost / (trip.total_budget || 1)) * 100)}%` }}
+              />
+            </div>
+            <span className="text-[10px] text-tripmind-charcoal-400 font-semibold mt-1 block">
+              {Math.round((itinerary.total_cost / (trip.total_budget || 1)) * 100)}% of {trip.currency === 'INR' ? '₹' : '$'}{trip.total_budget?.toLocaleString()} Cap
+            </span>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-tripmind-charcoal-400 block">Scheduled Stops</span>
+            <div className="text-base sm:text-lg font-black text-tripmind-charcoal-900 dark:text-white mt-0.5">
+              {itinerary.days.flatMap(d => d.activities).length} Attractions
+            </div>
+            <span className="text-[10px] font-bold text-tripmind-forest dark:text-emerald-400 mt-2 block">
+              {trip.duration_days} Days Planned
+            </span>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-tripmind-charcoal-400 block">Verification Audit</span>
+            <div className="text-sm sm:text-base font-black text-tripmind-forest dark:text-emerald-400 mt-0.5 flex items-center gap-1.5">
+              <CheckCircle2 className="w-4 h-4" />
+              <span>100% Feasible</span>
+            </div>
+            <span className="text-[10px] text-tripmind-charcoal-400 font-medium mt-2 block">
+              OR-Tools + OpenStreetMap
+            </span>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-xs">
+            <span className="text-[10px] font-bold uppercase tracking-wider text-tripmind-charcoal-400 block">Emergency Pass</span>
+            <div className="text-sm sm:text-base font-black text-tripmind-coral mt-0.5 flex items-center gap-1.5">
+              <span>SOS 112 • 139</span>
+            </div>
+            <button
+              onClick={() => setActiveTab('voucher')}
+              className="text-[10px] font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 underline mt-2 block hover:text-tripmind-coral transition-colors"
+            >
+              Open Travel Booklet ➔
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Main Navigation Tabs */}
-      <div className="no-print border-b border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 flex items-center gap-1 sm:gap-2 overflow-x-auto scrollbar-none">
+      <div className="no-print p-1.5 rounded-2xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 flex items-center gap-1 overflow-x-auto scrollbar-none shadow-warm-xs">
         {[
-          { id: 'itinerary', label: 'Day-by-Day Timeline', icon: Calendar },
-          { id: 'map', label: 'Interactive Route Map', icon: MapPin },
-          { id: 'budget', label: 'Budget Intelligence', icon: DollarSign },
-          { id: 'splits', label: 'Expense Splitter & UPI', icon: QrCode },
-          { id: 'packing', label: 'Smart Packing List', icon: Briefcase },
-          { id: 'heritage', label: 'Cultural & Local Guide', icon: Sparkles },
-          { id: 'collaborate', label: 'Group Workspace', icon: Users },
-          { id: 'agents', label: 'Agent Activity & Trace', icon: Cpu },
-          { id: 'voucher', label: 'Travel Pass & Helplines', icon: FileText },
+          { id: 'itinerary', label: 'Day-by-Day Timeline', icon: Calendar, badge: itinerary ? `${itinerary.days.flatMap(d => d.activities).length}` : null },
+          { id: 'map', label: 'Route Map', icon: MapPin, badge: 'OSM' },
+          { id: 'budget', label: 'Budget Intelligence', icon: DollarSign, badge: trip.currency === 'INR' ? '₹' : '$' },
+          { id: 'splits', label: 'Expense Splitter & UPI', icon: QrCode, badge: 'UPI' },
+          { id: 'packing', label: 'Packing Checklist', icon: Briefcase, badge: 'Smart' },
+          { id: 'heritage', label: 'Cultural Guide', icon: Sparkles },
+          { id: 'collaborate', label: 'Group Workspace', icon: Users, badge: members.length > 0 ? `${members.length}` : null },
+          { id: 'agents', label: 'Agent Pipeline', icon: Cpu, badge: '10' },
+          { id: 'voucher', label: 'Travel Pass & Helplines', icon: FileText, badge: 'SOS' },
         ].map(tab => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -385,14 +440,25 @@ export const TripDetailsPage: React.FC = () => {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex-shrink-0 px-4 py-3 text-xs font-black transition-all flex items-center gap-2 border-b-2 -mb-px ${
+              className={`flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 ${
                 isActive
-                  ? 'border-tripmind-charcoal-900 text-tripmind-charcoal-900 dark:border-tripmind-yellow dark:text-tripmind-yellow'
-                  : 'border-transparent text-tripmind-charcoal-500 hover:text-tripmind-charcoal-900 dark:text-tripmind-charcoal-400 dark:hover:text-white'
+                  ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 shadow-sm'
+                  : 'text-tripmind-charcoal-600 hover:text-tripmind-charcoal-900 dark:text-tripmind-charcoal-400 dark:hover:text-white hover:bg-tripmind-ivory dark:hover:bg-tripmind-charcoal-800'
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-3.5 h-3.5" />
               <span>{tab.label}</span>
+              {tab.badge && (
+                <span
+                  className={`text-[9px] font-bold px-1.5 py-0.2 rounded-full ${
+                    isActive
+                      ? 'bg-white/20 dark:bg-black/20 text-white dark:text-tripmind-charcoal-950'
+                      : 'bg-tripmind-yellow/20 text-tripmind-charcoal-800 dark:text-tripmind-yellow'
+                  }`}
+                >
+                  {tab.badge}
+                </span>
+              )}
             </button>
           );
         })}

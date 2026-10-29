@@ -46,3 +46,4 @@ class SettlementRecordRequest(BaseSchema):
     from_user_id: str
     to_user_id: str
     amount: float
+

@@ -39,3 +39,4 @@ class TravelVoucherData(BaseSchema):
     heat_safety_advisory: Optional[str] = None
     cultural_etiquette_highlights: List[str] = Field(default_factory=list)
     plain_text_whatsapp_summary: str
+

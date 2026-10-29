@@ -82,3 +82,4 @@ async def record_settlement(
 
     await db.recorded_settlements.insert_one(record)
     return APIResponse(data=True, message="Settlement recorded successfully")
+

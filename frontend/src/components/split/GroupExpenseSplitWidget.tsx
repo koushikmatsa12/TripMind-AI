@@ -328,3 +328,4 @@ export const GroupExpenseSplitWidget: React.FC<GroupExpenseSplitWidgetProps> = (
     </div>
   );
 };
+

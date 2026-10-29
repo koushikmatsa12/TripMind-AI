@@ -175,3 +175,4 @@ export const WeatherAdvisoryWidget: React.FC<WeatherAdvisoryWidgetProps> = ({ tr
     </div>
   );
 };
+

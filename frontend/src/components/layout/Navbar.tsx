@@ -47,12 +47,19 @@ export const Navbar: React.FC = () => {
         />
 
         {/* Desktop Centered Links */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className="hidden lg:flex items-center gap-7">
           <button
             onClick={() => scrollToSection('destinations')}
             className="text-sm font-semibold tracking-wide text-tripmind-charcoal-800 dark:text-tripmind-charcoal-100 hover:text-tripmind-coral transition-colors"
           >
-            Explore Destinations
+            Destinations
+          </button>
+          <button
+            onClick={() => scrollToSection('studio')}
+            className="text-sm font-semibold tracking-wide text-tripmind-charcoal-800 dark:text-tripmind-charcoal-100 hover:text-tripmind-coral transition-colors flex items-center gap-1"
+          >
+            <span>Live Studio</span>
+            <span className="w-1.5 h-1.5 rounded-full bg-tripmind-coral animate-pulse" />
           </button>
           <button
             onClick={() => scrollToSection('how-it-works')}
@@ -168,7 +175,14 @@ export const Navbar: React.FC = () => {
               onClick={() => scrollToSection('destinations')}
               className="text-left py-2 text-sm font-bold text-tripmind-charcoal-900 dark:text-white"
             >
-              Explore Destinations
+              Destinations
+            </button>
+            <button
+              onClick={() => scrollToSection('studio')}
+              className="text-left py-2 text-sm font-bold text-tripmind-coral dark:text-tripmind-yellow flex items-center gap-1.5"
+            >
+              <span>Live Studio</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-tripmind-coral animate-pulse" />
             </button>
             <button
               onClick={() => scrollToSection('how-it-works')}

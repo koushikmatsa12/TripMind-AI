@@ -27,3 +27,4 @@ class TripWeatherAdvisoryResponse(BaseSchema):
     days_advisories: List[DaySafetyAdvisory]
     general_recommendations: List[str] = Field(default_factory=list)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+

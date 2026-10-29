@@ -92,3 +92,4 @@ class WeatherSafetyAgent:
             days_advisories=day_advisories,
             general_recommendations=general_recs
         )
+

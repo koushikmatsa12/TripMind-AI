@@ -317,3 +317,4 @@ export const TravelVoucherPass: React.FC<TravelVoucherPassProps> = ({ tripId, on
     </div>
   );
 };
+
