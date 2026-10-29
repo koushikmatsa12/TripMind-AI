@@ -19,6 +19,9 @@ import {
   AlertTriangle,
   ArrowRight,
   Briefcase,
+  Download,
+  QrCode,
+  Sun,
 } from 'lucide-react';
 import { api } from '../services/api';
 import {
@@ -40,6 +43,9 @@ import { GroupWorkspace } from '../components/group/GroupWorkspace';
 import { AgentActivityMonitor } from '../components/agents/AgentActivityMonitor';
 import { PackingListWidget } from '../components/packing/PackingListWidget';
 import { HeritageGuideWidget } from '../components/heritage/HeritageGuideWidget';
+import { GroupExpenseSplitWidget } from '../components/split/GroupExpenseSplitWidget';
+import { WeatherAdvisoryWidget } from '../components/weather/WeatherAdvisoryWidget';
+import { TravelVoucherPass } from '../components/voucher/TravelVoucherPass';
 
 export const TripDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -57,7 +63,7 @@ export const TripDetailsPage: React.FC = () => {
   const [agentEvents, setAgentEvents] = useState<AgentEvent[]>([]);
 
   const [activeTab, setActiveTab] = useState<
-    'itinerary' | 'map' | 'budget' | 'packing' | 'heritage' | 'collaborate' | 'agents'
+    'itinerary' | 'map' | 'budget' | 'splits' | 'packing' | 'heritage' | 'collaborate' | 'agents' | 'voucher'
   >('itinerary');
   const [selectedDayNumber, setSelectedDayNumber] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
@@ -312,7 +318,7 @@ export const TripDetailsPage: React.FC = () => {
 
             <span className="flex items-center gap-1 font-bold text-tripmind-charcoal-900 dark:text-white">
               <DollarSign className="w-3.5 h-3.5 text-tripmind-yellow-600 dark:text-tripmind-yellow" />
-              <span>${trip.total_budget?.toLocaleString()} Budget Cap</span>
+              <span>{trip.currency === 'INR' ? '₹' : '$'}{trip.total_budget?.toLocaleString()} Budget Cap</span>
             </span>
           </div>
         </div>
@@ -329,6 +335,15 @@ export const TripDetailsPage: React.FC = () => {
           </button>
 
           <button
+            onClick={() => setActiveTab('voucher')}
+            className="px-4 py-2.5 rounded-full border border-tripmind-charcoal-900 dark:border-tripmind-yellow bg-tripmind-yellow text-tripmind-charcoal-950 font-black text-xs hover:scale-105 active:scale-95 flex items-center gap-1.5 transition-all shadow-warm-xs"
+            title="View and print official travel pass & emergency contacts"
+          >
+            <FileText className="w-3.5 h-3.5 text-tripmind-coral" />
+            <span>Travel Pass & Helplines</span>
+          </button>
+
+          <button
             onClick={handlePrint}
             className="px-4 py-2.5 rounded-full border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-white dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 font-bold text-xs hover:bg-tripmind-ivory dark:hover:bg-tripmind-charcoal-700 flex items-center gap-1.5 transition-colors"
             title="Print or export as PDF"
@@ -336,6 +351,18 @@ export const TripDetailsPage: React.FC = () => {
             <Printer className="w-3.5 h-3.5" />
             <span>Print / PDF</span>
           </button>
+
+          {itinerary && (
+            <a
+              href={api.getCalendarIcsUrl(trip.id)}
+              download={`${trip.title.replace(/\s+/g, '_')}_itinerary.ics`}
+              className="px-4 py-2.5 rounded-full border border-tripmind-yellow-400 dark:border-tripmind-yellow-600 bg-tripmind-yellow-50 dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-900 dark:text-white font-black text-xs hover:bg-tripmind-yellow/20 flex items-center gap-1.5 transition-colors"
+              title="Download iCalendar (.ics) for Google/Apple Calendar"
+            >
+              <Download className="w-3.5 h-3.5 text-tripmind-coral" />
+              <span>Sync Calendar (.ics)</span>
+            </a>
+          )}
         </div>
       </div>
 
@@ -345,10 +372,12 @@ export const TripDetailsPage: React.FC = () => {
           { id: 'itinerary', label: 'Day-by-Day Timeline', icon: Calendar },
           { id: 'map', label: 'Interactive Route Map', icon: MapPin },
           { id: 'budget', label: 'Budget Intelligence', icon: DollarSign },
+          { id: 'splits', label: 'Expense Splitter & UPI', icon: QrCode },
           { id: 'packing', label: 'Smart Packing List', icon: Briefcase },
           { id: 'heritage', label: 'Cultural & Local Guide', icon: Sparkles },
           { id: 'collaborate', label: 'Group Workspace', icon: Users },
           { id: 'agents', label: 'Agent Activity & Trace', icon: Cpu },
+          { id: 'voucher', label: 'Travel Pass & Helplines', icon: FileText },
         ].map(tab => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -373,15 +402,20 @@ export const TripDetailsPage: React.FC = () => {
       {activeTab === 'itinerary' && (
         <div className="space-y-6">
           {itinerary ? (
-            <ItineraryTimeline
-              itinerary={itinerary}
-              selectedDayNumber={selectedDayNumber}
-              onSelectDay={setSelectedDayNumber}
-              onReorderDay={handleReorderDay}
-              onEditActivity={handleOpenEditActivity}
-              onVote={handleVote}
-              votes={votes}
-            />
+            <>
+              {/* Live Weather & Climate Safety Advisory */}
+              <WeatherAdvisoryWidget tripId={trip.id} />
+
+              <ItineraryTimeline
+                itinerary={itinerary}
+                selectedDayNumber={selectedDayNumber}
+                onSelectDay={setSelectedDayNumber}
+                onReorderDay={handleReorderDay}
+                onEditActivity={handleOpenEditActivity}
+                onVote={handleVote}
+                votes={votes}
+              />
+            </>
           ) : (
             <div className="p-12 text-center rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 space-y-4">
               <div className="w-12 h-12 rounded-2xl bg-tripmind-yellow/20 text-tripmind-charcoal-900 dark:text-tripmind-yellow flex items-center justify-center mx-auto">
@@ -435,17 +469,22 @@ export const TripDetailsPage: React.FC = () => {
         />
       )}
 
-      {/* TAB 4: SMART PACKING CHECKLIST */}
+      {/* TAB 4: EXPENSE SPLITTER & UPI SETTLEMENTS */}
+      {activeTab === 'splits' && (
+        <GroupExpenseSplitWidget tripId={trip.id} isReadOnly={false} />
+      )}
+
+      {/* TAB 5: SMART PACKING CHECKLIST */}
       {activeTab === 'packing' && (
         <PackingListWidget tripId={trip.id} isReadOnly={false} />
       )}
 
-      {/* TAB 5: CULTURAL & LOCAL HERITAGE GUIDE */}
+      {/* TAB 6: CULTURAL & LOCAL HERITAGE GUIDE */}
       {activeTab === 'heritage' && (
         <HeritageGuideWidget tripId={trip.id} />
       )}
 
-      {/* TAB 6: GROUP WORKSPACE */}
+      {/* TAB 7: GROUP WORKSPACE */}
       {activeTab === 'collaborate' && (
         <GroupWorkspace
           tripId={trip.id}
@@ -457,7 +496,7 @@ export const TripDetailsPage: React.FC = () => {
         />
       )}
 
-      {/* TAB 5: AGENT ACTIVITY MONITOR */}
+      {/* TAB 8: AGENT ACTIVITY MONITOR */}
       {activeTab === 'agents' && (
         <AgentActivityMonitor
           run={latestRun}
@@ -465,6 +504,11 @@ export const TripDetailsPage: React.FC = () => {
           onTriggerRun={handleGenerateItinerary}
           isRunning={isGenerating}
         />
+      )}
+
+      {/* TAB 9: TRAVEL PASS & EMERGENCY HELPLINES */}
+      {activeTab === 'voucher' && (
+        <TravelVoucherPass tripId={trip.id} />
       )}
 
       {/* EDIT ACTIVITY MODAL */}

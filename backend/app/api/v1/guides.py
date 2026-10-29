@@ -1,4 +1,4 @@
-"""Travel Guides API: Smart Packing Lists & Cultural Heritage Guides."""
+"""Travel Guides API: Smart Packing Lists, Cultural Heritage Guides, and Weather Safety Advisories."""
 from datetime import datetime, timezone
 from typing import Any
 from fastapi import APIRouter, Depends, Path, status
@@ -6,6 +6,7 @@ from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from app.agents.heritage_guide import HeritageGuideAgent
 from app.agents.packing_agent import PackingAgent
+from app.agents.weather_safety_agent import WeatherSafetyAgent
 from app.api.deps import check_trip_access, require_trip_editor
 from app.core.database import get_database
 from app.core.errors import EntityNotFoundException
@@ -17,11 +18,13 @@ from app.schemas.packing import (
     PackingListResponse
 )
 from app.schemas.trip import TripCreate
+from app.schemas.weather_safety import TripWeatherAdvisoryResponse
 
 router = APIRouter(prefix="/trips/{trip_id}", tags=["Travel Guides"])
 
 packing_agent = PackingAgent()
 heritage_agent = HeritageGuideAgent()
+weather_safety_agent = WeatherSafetyAgent()
 
 
 @router.get("/packing-list", response_model=APIResponse[PackingListResponse])
@@ -105,3 +108,17 @@ async def get_heritage_and_local_guide(
     trip_spec = TripCreate(**trip)
     guide = heritage_agent.generate(trip_id=trip_id, trip_spec=trip_spec)
     return APIResponse(data=guide)
+
+
+@router.get("/weather-advisory", response_model=APIResponse[TripWeatherAdvisoryResponse])
+async def get_weather_and_safety_advisory(
+    trip_and_role: tuple[dict, TripRole] = Depends(check_trip_access),
+    db: AsyncIOMotorDatabase = Depends(get_database)
+):
+    """Evaluate heat index, UV exposure windows, hydration targets, and schedule optimization recommendations."""
+    trip, _ = trip_and_role
+    trip_id = str(trip["_id"])
+
+    trip_spec = TripCreate(**trip)
+    advisory = weather_safety_agent.evaluate(trip_id=trip_id, trip_spec=trip_spec)
+    return APIResponse(data=advisory)

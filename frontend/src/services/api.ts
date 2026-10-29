@@ -12,6 +12,9 @@ import {
   User,
   PackingListResponse,
   HeritageGuideResponse,
+  GroupSplitLedger,
+  TripWeatherAdvisoryResponse,
+  TravelVoucherData,
 } from '../types';
 
 const BASE_URL = '/api/v1';
@@ -240,6 +243,32 @@ class ApiClient {
 
   async getHeritageGuide(tripId: string): Promise<HeritageGuideResponse> {
     return this.request<HeritageGuideResponse>(`/trips/${tripId}/heritage-guide`);
+  }
+
+  // Weather & Safety Advisory
+  async getWeatherAdvisory(tripId: string): Promise<TripWeatherAdvisoryResponse> {
+    return this.request<TripWeatherAdvisoryResponse>(`/trips/${tripId}/weather-advisory`);
+  }
+
+  // Expense Splitting & Settlements
+  async getGroupSplits(tripId: string): Promise<GroupSplitLedger> {
+    return this.request<GroupSplitLedger>(`/trips/${tripId}/splits`);
+  }
+
+  async recordSettlement(tripId: string, fromUserId: string, toUserId: string, amount: number): Promise<boolean> {
+    return this.request<boolean>(`/trips/${tripId}/splits/record-settlement`, {
+      method: 'POST',
+      body: JSON.stringify({ from_user_id: fromUserId, to_user_id: toUserId, amount }),
+    });
+  }
+
+  // Calendar & Travel Voucher Export
+  getCalendarIcsUrl(tripId: string): string {
+    return `${BASE_URL}/trips/${tripId}/export/calendar.ics`;
+  }
+
+  async getTravelVoucher(tripId: string): Promise<TravelVoucherData> {
+    return this.request<TravelVoucherData>(`/trips/${tripId}/export/voucher`);
   }
 
   // Agents

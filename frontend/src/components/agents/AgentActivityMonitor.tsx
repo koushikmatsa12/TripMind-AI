@@ -13,6 +13,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AgentEvent, AgentRun, ValidationFinding } from '../../types';
+import { AgentPipelineFlow } from './AgentPipelineFlow';
 
 interface AgentActivityMonitorProps {
   run?: AgentRun | null;
@@ -29,6 +30,9 @@ export const AgentActivityMonitor: React.FC<AgentActivityMonitorProps> = ({
 }) => {
   return (
     <div className="space-y-6">
+      {/* Interactive Topology Visualizer */}
+      <AgentPipelineFlow />
+
       {/* Execution Run Summary Card */}
       {run ? (
         <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm flex flex-col md:flex-row md:items-center justify-between gap-4">

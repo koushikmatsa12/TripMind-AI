@@ -322,4 +322,93 @@ export interface HeritageGuideResponse {
   created_at: string;
 }
 
+export interface MemberBalance {
+  user_id: string;
+  user_name: string;
+  total_paid: number;
+  total_owed: number;
+  net_balance: number;
+}
 
+export interface DebtSettlement {
+  from_user_id: string;
+  from_user_name: string;
+  to_user_id: string;
+  to_user_name: string;
+  amount: number;
+  currency: string;
+  upi_payee_vpa?: string;
+  upi_link?: string;
+  is_settled: boolean;
+  settled_at?: string;
+}
+
+export interface GroupSplitLedger {
+  trip_id: string;
+  currency: string;
+  total_group_spending: number;
+  member_balances: Record<string, MemberBalance>;
+  settlements: DebtSettlement[];
+  computed_at: string;
+}
+
+export interface DaySafetyAdvisory {
+  day_number: number;
+  date: string;
+  heat_index_c: number;
+  uv_level: string;
+  peak_uv_window: string;
+  recommended_outdoor_windows: string[];
+  indoor_recommendation?: string;
+  precipitation_risk: string;
+  hydration_liters: number;
+  advisory_notes: string[];
+}
+
+export interface TripWeatherAdvisoryResponse {
+  trip_id: string;
+  destination: string;
+  season_summary: string;
+  comfort_score: number;
+  days_advisories: DaySafetyAdvisory[];
+  general_recommendations: string[];
+  created_at: string;
+}
+
+
+export interface EmergencyHelpline {
+  service: string;
+  number: string;
+  coverage: string;
+  description: string;
+}
+
+export interface VoucherStop {
+  day_number: number;
+  start_time: string;
+  end_time: string;
+  title: string;
+  category: string;
+  cost_inr: number;
+  location_name: string;
+  notes?: string;
+}
+
+export interface TravelVoucherData {
+  voucher_code: string;
+  trip_id: string;
+  title: string;
+  origin: string;
+  destinations: string[];
+  start_date: string;
+  end_date: string;
+  duration_days: number;
+  travelers_count: number;
+  total_budget_inr: number;
+  total_planned_cost_inr: number;
+  stops: VoucherStop[];
+  emergency_helplines: EmergencyHelpline[];
+  heat_safety_advisory?: string;
+  cultural_etiquette_highlights: string[];
+  plain_text_whatsapp_summary: string;
+}
