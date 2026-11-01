@@ -22,6 +22,7 @@ import {
   Download,
   QrCode,
   Sun,
+  Building2,
 } from 'lucide-react';
 import { api } from '../services/api';
 import {
@@ -46,6 +47,7 @@ import { HeritageGuideWidget } from '../components/heritage/HeritageGuideWidget'
 import { GroupExpenseSplitWidget } from '../components/split/GroupExpenseSplitWidget';
 import { WeatherAdvisoryWidget } from '../components/weather/WeatherAdvisoryWidget';
 import { TravelVoucherPass } from '../components/voucher/TravelVoucherPass';
+import { StayAndTransitWidget } from '../components/travel/StayAndTransitWidget';
 
 export const TripDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -63,7 +65,7 @@ export const TripDetailsPage: React.FC = () => {
   const [agentEvents, setAgentEvents] = useState<AgentEvent[]>([]);
 
   const [activeTab, setActiveTab] = useState<
-    'itinerary' | 'map' | 'budget' | 'splits' | 'packing' | 'heritage' | 'collaborate' | 'agents' | 'voucher'
+    'itinerary' | 'map' | 'stay_transit' | 'budget' | 'splits' | 'packing' | 'heritage' | 'collaborate' | 'agents' | 'voucher'
   >('itinerary');
   const [selectedDayNumber, setSelectedDayNumber] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
@@ -426,6 +428,7 @@ export const TripDetailsPage: React.FC = () => {
         {[
           { id: 'itinerary', label: 'Day-by-Day Timeline', icon: Calendar, badge: itinerary ? `${itinerary.days.flatMap(d => d.activities).length}` : null },
           { id: 'map', label: 'Route Map', icon: MapPin, badge: 'OSM' },
+          { id: 'stay_transit', label: 'Stay & Travel', icon: Building2, badge: 'IRCTC / Hotels' },
           { id: 'budget', label: 'Budget Intelligence', icon: DollarSign, badge: trip.currency === 'INR' ? '₹' : '$' },
           { id: 'splits', label: 'Expense Splitter & UPI', icon: QrCode, badge: 'UPI' },
           { id: 'packing', label: 'Packing Checklist', icon: Briefcase, badge: 'Smart' },
@@ -524,7 +527,16 @@ export const TripDetailsPage: React.FC = () => {
         </div>
       )}
 
-      {/* TAB 3: BUDGET INTELLIGENCE */}
+      {/* TAB 3: STAY & TRANSIT (HOTELS & TRAVEL) */}
+      {activeTab === 'stay_transit' && (
+        <StayAndTransitWidget
+          trip={trip}
+          accommodationOptions={itinerary?.accommodation_options || []}
+          transportOptions={itinerary?.transport_options || []}
+        />
+      )}
+
+      {/* TAB 4: BUDGET INTELLIGENCE */}
       {activeTab === 'budget' && (
         <BudgetDashboard
           budget={budget}

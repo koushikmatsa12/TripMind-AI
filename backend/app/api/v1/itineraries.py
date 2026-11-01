@@ -64,6 +64,8 @@ async def generate_itinerary(
         "total_cost": round(total_cost, 2),
         "currency": trip_spec.currency,
         "days": [d.model_dump(mode="json") for d in state.days],
+        "accommodation_options": [a.model_dump(mode="json") for a in state.accommodation_options],
+        "transport_options": [t.model_dump(mode="json") for t in state.transport_options],
         "validation_findings": [f.model_dump(mode="json") for f in state.validation_findings],
         "is_feasible": state.is_feasible,
         "created_at": now,

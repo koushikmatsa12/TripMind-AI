@@ -147,6 +147,28 @@ export interface ValidationFinding {
   details?: Record<string, any>;
 }
 
+export interface AccommodationOption {
+  name: string;
+  category: string;
+  estimated_nightly_rate: number;
+  total_estimated_cost: number;
+  currency: string;
+  address: string;
+  lat: number;
+  lng: number;
+  booking_search_url: string;
+  provenance_note: string;
+}
+
+export interface TransportOption {
+  mode: string;
+  estimated_daily_cost: number;
+  total_estimated_cost: number;
+  currency: string;
+  summary: string;
+  booking_or_info_url: string;
+}
+
 export interface Itinerary {
   id: string;
   trip_id: string;
@@ -156,6 +178,8 @@ export interface Itinerary {
   total_cost: number;
   currency: string;
   days: DayPlan[];
+  accommodation_options?: AccommodationOption[];
+  transport_options?: TransportOption[];
   validation_findings: ValidationFinding[];
   is_feasible: boolean;
   created_at: string;

@@ -53,6 +53,28 @@ class RouteLeg(BaseSchema):
     provenance: Optional[ProvenanceRecord] = None
 
 
+class AccommodationOptionSchema(BaseSchema):
+    name: str
+    category: str = "hotel"
+    estimated_nightly_rate: float
+    total_estimated_cost: float
+    currency: str = "INR"
+    address: str
+    lat: float
+    lng: float
+    booking_search_url: str
+    provenance_note: str
+
+
+class TransportOptionSchema(BaseSchema):
+    mode: str
+    estimated_daily_cost: float
+    total_estimated_cost: float
+    currency: str = "INR"
+    summary: str
+    booking_or_info_url: str
+
+
 class ItineraryActivity(BaseSchema):
     id: str = Field(..., description="Unique activity UUID")
     place_id: Optional[str] = None
@@ -98,6 +120,8 @@ class ItineraryResponse(BaseSchema):
     total_cost: float
     currency: str = "INR"
     days: List[DayPlan] = Field(default_factory=list)
+    accommodation_options: List[AccommodationOptionSchema] = Field(default_factory=list)
+    transport_options: List[TransportOptionSchema] = Field(default_factory=list)
     validation_findings: List[ValidationFinding] = Field(default_factory=list)
     is_feasible: bool = True
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))

@@ -21,6 +21,7 @@ export default {
             600: '#DF9F1C',
             700: '#B87B11',
             800: '#8A580C',
+
             900: '#5C3806',
           },
           charcoal: {
