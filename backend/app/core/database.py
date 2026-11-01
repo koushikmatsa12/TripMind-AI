@@ -27,8 +27,8 @@ class DatabaseManager:
             logger.info("Connecting to MongoDB at %s ...", settings.MONGODB_URI)
             self.client = AsyncIOMotorClient(
                 settings.MONGODB_URI,
-                serverSelectionTimeoutMS=2500,
-                connectTimeoutMS=2500,
+                serverSelectionTimeoutMS=5000,
+                connectTimeoutMS=5000,
                 uuidRepresentation="standard"
             )
             # Verify connectivity via ping
