@@ -49,6 +49,41 @@
   }
 }
 
+@keyframes balloon-sway {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  30% {
+    transform: translateY(-12px) rotate(0.8deg);
+  }
+  70% {
+    transform: translateY(-5px) rotate(-0.6deg);
+  }
+}
+
+@keyframes balloon-sway-mini {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  40% {
+    transform: translateY(-9px) rotate(-1.2deg);
+  }
+  80% {
+    transform: translateY(-3px) rotate(0.8deg);
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.08);
+  }
+}
+
 @keyframes cloud-drift {
   0% {
     transform: translateX(0px);
@@ -61,6 +96,48 @@
   }
 }
 
+@keyframes cloud-drift-slow {
+  0% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(24px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes cloud-drift-reverse {
+  0% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-18px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes badge-tilt {
+  0%, 100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(-1deg) translateY(-3px);
+  }
+}
+
 .animate-float {
   animation: subtle-float 6s ease-in-out infinite;
 }
@@ -69,8 +146,48 @@
   animation: subtle-float 7s ease-in-out 2s infinite;
 }
 
+.animate-balloon {
+  animation: balloon-sway 7s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-balloon-mini {
+  animation: balloon-sway-mini 5.5s ease-in-out 1s infinite;
+  transform-origin: bottom center;
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 4.5s ease-in-out infinite;
+}
+
 .animate-cloud {
   animation: cloud-drift 14s ease-in-out infinite;
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift-slow 18s ease-in-out infinite;
+}
+
+.animate-cloud-reverse {
+  animation: cloud-drift-reverse 15s ease-in-out infinite;
+}
+
+.animate-badge-tilt {
+  animation: badge-tilt 3.5s ease-in-out infinite;
+}
+
+.shimmer-button {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(255, 248, 230, 1) 40%,
+    rgba(255, 255, 255, 1) 80%
+  );
+  background-size: 200% auto;
+}
+
+.shimmer-button:hover {
+  animation: shimmer-sweep 2s linear infinite;
 }
 
 /* Reduced motion preference */

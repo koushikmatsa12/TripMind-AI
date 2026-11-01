@@ -157,69 +157,56 @@ export const LandingPage: React.FC = () => {
           HERO SECTION — ART-DIRECTED GOLDEN CANVAS MATCHING THE REFERENCE COMPOSITION
           ========================================================================= */}
       <section className="relative overflow-hidden bg-tripmind-yellow dark:bg-tripmind-charcoal-950 pt-6 pb-20 sm:pb-32 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
-        {/* Atmospheric Floating Clouds */}
-        <AtmosphericCloud className="absolute top-12 -left-16 w-80 sm:w-96 text-white animate-cloud" opacity={0.7} />
-        <AtmosphericCloud className="absolute top-36 -right-20 w-80 sm:w-96 text-white animate-cloud" opacity={0.65} />
-        <AtmosphericCloud className="absolute bottom-16 left-1/4 w-72 text-white" opacity={0.4} />
+        {/* Atmospheric Floating Clouds with Varied Drift Speeds */}
+        <AtmosphericCloud className="absolute top-12 -left-16 w-80 sm:w-96 text-white animate-cloud-slow pointer-events-none" opacity={0.75} />
+        <AtmosphericCloud className="absolute top-36 -right-20 w-80 sm:w-96 text-white animate-cloud-reverse pointer-events-none" opacity={0.7} />
+        <AtmosphericCloud className="absolute bottom-16 left-1/4 w-72 text-white animate-cloud pointer-events-none" opacity={0.45} />
 
         <div className="max-w-7xl mx-auto relative z-10">
           {/* Main Hero Visual Stage */}
           <div className="relative min-h-[580px] sm:min-h-[660px] lg:min-h-[720px] flex flex-col items-center justify-between">
             
-            {/* Top Center: Majestic Golden Hot Air Balloon */}
+            {/* Top Center: Majestic Golden Hot Air Balloon (Floating & Interactive) */}
             <div className="w-full flex justify-center -mt-4 sm:-mt-8">
-              <div className="relative w-64 sm:w-80 lg:w-96 animate-float">
-                <HotAirBalloon variant="golden" className="w-full h-auto drop-shadow-2xl" />
+              <div className="relative w-64 sm:w-80 lg:w-96 animate-balloon group transition-transform duration-700 ease-out hover:scale-105 cursor-pointer">
+                <HotAirBalloon variant="golden" className="w-full h-auto drop-shadow-2xl transition-transform duration-700 ease-out group-hover:rotate-1" />
                 
-                {/* Subtle Glow Behind Balloon */}
-                <div className="absolute inset-0 bg-amber-200/30 rounded-full blur-3xl -z-10" />
+                {/* Radiant Ambient Pulse Glow Behind Balloon */}
+                <div className="absolute inset-0 bg-amber-200/40 dark:bg-amber-400/20 rounded-full blur-3xl -z-10 animate-glow-pulse" />
               </div>
             </div>
 
-            {/* Floating Left Tech Partner Badge (Reference matching) */}
-            <div className="hidden md:flex absolute top-32 lg:top-48 left-2 lg:left-12 flex-col items-center justify-center p-4 rounded-full w-36 h-36 border border-tripmind-charcoal-900/15 dark:border-white/20 bg-white/40 dark:bg-tripmind-charcoal-900/60 backdrop-blur-md shadow-warm-md animate-float-delayed">
-              <span className="text-[10px] font-black tracking-widest uppercase text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 text-center">
-                OpenStreetMap
-              </span>
-              <span className="text-[9px] font-bold tracking-wider uppercase text-tripmind-coral mt-0.5">
-                VERIFIED TECH
-              </span>
-              <div className="w-4 h-0.5 bg-tripmind-coral/40 my-1 rounded-full" />
-              <span className="text-[8px] font-medium tracking-tight text-tripmind-charcoal-600 dark:text-tripmind-charcoal-400 text-center">
-                OSRM & Open-Meteo
-              </span>
-            </div>
-
-            {/* Floating Right Review & Feasibility Card (Reference matching) */}
-            <div className="hidden md:flex absolute top-20 lg:top-28 right-4 lg:right-16 flex-col items-center gap-3 animate-float">
+            {/* Floating Right Review & Feasibility Card */}
+            <div className="hidden md:flex absolute top-20 lg:top-28 right-4 lg:right-16 flex-col items-center gap-3 animate-balloon-mini">
               {/* Mini Emerald Balloon */}
-              <div className="w-20 lg:w-24">
+              <div className="w-20 lg:w-24 group transition-transform duration-500 hover:scale-110">
                 <HotAirBalloon variant="emerald" className="w-full h-auto drop-shadow-lg" />
               </div>
 
-              {/* Translucent Rating Card */}
-              <div className="px-5 py-3 rounded-2xl bg-white/75 dark:bg-tripmind-charcoal-900/85 backdrop-blur-md border border-tripmind-charcoal-900/10 dark:border-white/10 shadow-warm-md flex flex-col items-center text-center">
-                <span className="text-[11px] font-bold text-tripmind-charcoal-600 dark:text-tripmind-charcoal-300">
+              {/* Translucent Frosted Glass Rating Card */}
+              <div className="px-5 py-3 rounded-2xl bg-white/80 dark:bg-tripmind-charcoal-900/85 backdrop-blur-xl border border-white/60 dark:border-white/10 shadow-warm-lg hover:shadow-warm-xl transition-all duration-300 flex flex-col items-center text-center group cursor-default hover:-translate-y-1">
+                <span className="text-[10px] font-bold uppercase tracking-widest text-tripmind-charcoal-600 dark:text-tripmind-charcoal-300">
                   User review
                 </span>
-                <div className="flex items-center gap-1.5 mt-1 bg-white/90 dark:bg-tripmind-charcoal-800 px-3 py-1 rounded-full shadow-sm">
-                  <Star className="w-3.5 h-3.5 fill-tripmind-coral text-tripmind-coral" />
+                <div className="flex items-center gap-1.5 mt-1 bg-white/95 dark:bg-tripmind-charcoal-800 px-3.5 py-1 rounded-full shadow-sm border border-tripmind-ivory-300/40 dark:border-tripmind-charcoal-700">
+                  <Star className="w-3.5 h-3.5 fill-tripmind-coral text-tripmind-coral animate-pulse" />
                   <span className="text-xs font-black text-tripmind-charcoal-900 dark:text-white">4.9</span>
                 </div>
-                <span className="text-[9px] font-semibold text-tripmind-forest dark:text-emerald-400 mt-1">
-                  100% Verified Routes
-                </span>
+                <div className="flex items-center gap-1 mt-1 text-[9px] font-bold text-tripmind-forest dark:text-emerald-400">
+                  <Sparkles className="w-2.5 h-2.5" />
+                  <span>100% Verified Routes</span>
+                </div>
               </div>
             </div>
 
             {/* Center Massive Headline with Intentional Overlap */}
             <div className="relative text-center mt-2 sm:mt-4 z-20 max-w-4xl px-2">
-              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-white drop-shadow-sm select-none leading-[0.95] sm:leading-[0.92]">
+              <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-white drop-shadow-[0_4px_12px_rgba(0,0,0,0.12)] select-none leading-[0.95] sm:leading-[0.92]">
                 Your Next
                 <br />
                 <span className="relative inline-block mt-1 sm:mt-2">
-                  {/* Red Square "Plan" / "AI" Tag (Reference element) */}
-                  <span className="absolute -top-6 sm:-top-8 -left-8 sm:-left-12 px-2.5 py-1.5 rounded-lg bg-tripmind-coral text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-md rotate-[-4deg]">
+                  {/* Red Square "Plan" Tag with animated subtle tilt & bounce */}
+                  <span className="absolute -top-6 sm:-top-8 -left-8 sm:-left-12 px-2.5 py-1.5 rounded-lg bg-tripmind-coral text-white font-black text-xs sm:text-sm tracking-wider uppercase shadow-lg animate-badge-tilt hover:scale-115 active:scale-95 transition-transform cursor-pointer">
                     Plan
                   </span>
                   Adventure
@@ -235,19 +222,21 @@ export const LandingPage: React.FC = () => {
             <div className="w-full mt-8 sm:mt-12 flex flex-col sm:flex-row items-center justify-between gap-6 relative z-20 pt-4">
               {/* Left spacer for desktop symmetry */}
               <div className="hidden sm:block w-48 text-left">
-                <span className="text-[11px] font-bold text-tripmind-charcoal-800/80 dark:text-tripmind-charcoal-300 uppercase tracking-widest">
-                  12 AI Agents • Real Data
+                <span className="text-[11px] font-bold text-tripmind-charcoal-800/80 dark:text-tripmind-charcoal-300 uppercase tracking-widest flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-tripmind-forest dark:bg-emerald-400 animate-ping inline-block" />
+                  <span>12 AI Agents • Real Data</span>
                 </span>
               </div>
 
-              {/* Central White Pill CTA */}
+              {/* Central White Pill CTA with animated luxury shimmer */}
               <div className="flex flex-col sm:flex-row items-center gap-3">
                 <Link
                   to="/trips/new"
-                  className="px-8 sm:px-10 py-4 rounded-full bg-white text-tripmind-charcoal-900 font-black text-sm tracking-wide shadow-warm-lg hover:shadow-warm-xl hover:scale-105 active:scale-95 transition-all duration-200 flex items-center gap-2 group"
+                  className="shimmer-button px-8 sm:px-10 py-4 rounded-full text-tripmind-charcoal-900 font-black text-sm tracking-wide shadow-gold-glow hover:shadow-warm-xl hover:-translate-y-1 active:translate-y-0 transition-all duration-300 flex items-center gap-2 group border border-white/60"
                 >
+                  <Sparkles className="w-4 h-4 text-tripmind-yellow-600 transition-transform group-hover:rotate-12" />
                   <span>Start Exploring</span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1.5 transition-transform" />
                 </Link>
 
                 <button
@@ -255,7 +244,7 @@ export const LandingPage: React.FC = () => {
                     const el = document.getElementById('destinations');
                     el?.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="px-6 py-3.5 rounded-full border border-tripmind-charcoal-900/20 text-tripmind-charcoal-900 dark:text-white font-bold text-xs hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                  className="px-6 py-3.5 rounded-full border border-tripmind-charcoal-900/30 text-tripmind-charcoal-900 dark:text-white font-bold text-xs hover:bg-black/5 dark:hover:bg-white/10 hover:-translate-y-0.5 active:translate-y-0 transition-all backdrop-blur-xs"
                 >
                   Explore Destinations
                 </button>
@@ -342,7 +331,7 @@ export const LandingPage: React.FC = () => {
             return (
               <div
                 key={dest.id}
-                className={`group relative rounded-3xl overflow-hidden bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm hover:shadow-warm-lg transition-all duration-300 flex flex-col ${
+                className={`group relative rounded-3xl overflow-hidden bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 ease-out flex flex-col ${
                   isFeatured ? 'md:col-span-2 lg:col-span-1' : ''
                 }`}
               >
@@ -351,15 +340,15 @@ export const LandingPage: React.FC = () => {
                   <img
                     src={dest.imageUrl}
                     alt={`${dest.name}, ${dest.country}`}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
                     loading="lazy"
                   />
                   {/* Subtle Gradient Scrim */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent transition-opacity duration-300 group-hover:from-black/85" />
 
                   {/* Top Badges */}
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                    <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-tripmind-charcoal-900/90 backdrop-blur-md text-tripmind-charcoal-900 dark:text-white text-[11px] font-black uppercase tracking-wider shadow-sm">
+                    <span className="px-3 py-1 rounded-full bg-white/95 dark:bg-tripmind-charcoal-900/90 backdrop-blur-md text-tripmind-charcoal-900 dark:text-white text-[11px] font-black uppercase tracking-wider shadow-sm group-hover:scale-105 transition-transform">
                       {dest.tag}
                     </span>
                     <span className="px-2.5 py-1 rounded-full bg-tripmind-yellow text-tripmind-charcoal-950 text-[10px] font-bold shadow-sm">
@@ -369,7 +358,7 @@ export const LandingPage: React.FC = () => {
 
                   {/* Bottom Text Over Photo */}
                   <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <h3 className="text-2xl font-black tracking-tight">{dest.name}</h3>
+                    <h3 className="text-2xl font-black tracking-tight group-hover:translate-x-0.5 transition-transform duration-300">{dest.name}</h3>
                     <p className="text-xs text-white/80 font-medium">{dest.region}, {dest.country}</p>
                   </div>
                 </div>
@@ -393,10 +382,10 @@ export const LandingPage: React.FC = () => {
 
                     <button
                       onClick={() => handlePlanDestination(dest)}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 text-xs font-black tracking-wide hover:scale-105 transition-transform"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 text-xs font-black tracking-wide shadow-warm-xs hover:shadow-warm-sm hover:scale-105 active:scale-95 transition-all duration-200"
                     >
                       <span>Plan Trip</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </button>
                   </div>
                 </div>
