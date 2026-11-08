@@ -33,17 +33,17 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-200 ${
+      className={`sticky top-0 z-50 transition-all duration-300 ${
         isLandingPage
-          ? 'bg-tripmind-yellow/95 dark:bg-tripmind-charcoal-950/95 backdrop-blur-md border-b border-tripmind-yellow-600/20 dark:border-tripmind-charcoal-800'
-          : 'bg-tripmind-ivory/90 dark:bg-tripmind-charcoal-900/90 backdrop-blur-md border-b border-tripmind-ivory-300 dark:border-tripmind-charcoal-800'
+          ? 'bg-white/85 dark:bg-tripmind-obsidian-950/85 backdrop-blur-xl border-b border-tripmind-charcoal-900/10 dark:border-white/10 shadow-warm-xs'
+          : 'bg-white/90 dark:bg-tripmind-charcoal-900/90 backdrop-blur-xl border-b border-tripmind-ivory-300 dark:border-tripmind-charcoal-800'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand Logo */}
         <BrandLogo
           size="md"
-          variant={isLandingPage ? 'light-on-yellow' : 'full'}
+          variant="full"
         />
 
         {/* Desktop Centered Links */}
@@ -139,7 +139,7 @@ export const Navbar: React.FC = () => {
               </Link>
               <Link
                 to="/trips/new"
-                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full border-2 border-tripmind-charcoal-900 dark:border-tripmind-charcoal-100 text-tripmind-charcoal-900 dark:text-tripmind-charcoal-100 text-xs font-black tracking-wide hover:bg-tripmind-charcoal-900 hover:text-white dark:hover:bg-white dark:hover:text-tripmind-charcoal-900 transition-all"
+                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-gold dark:text-tripmind-obsidian-950 text-xs font-black tracking-wide shadow-warm-sm hover:shadow-gold-glow hover:scale-[1.03] active:scale-[0.98] transition-all"
               >
                 <span>Plan Your Trip</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

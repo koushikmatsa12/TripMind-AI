@@ -4,23 +4,23 @@
 
 @layer base {
   :root {
-    --bg-canvas: #FAF6EC;
-    --text-primary: #22272E;
-    --text-muted: #586069;
+    --bg-canvas: #FAF8F5;
+    --text-primary: #12161C;
+    --text-muted: #55606E;
     --card-surface: #FFFFFF;
-    --card-border: #EAE0C9;
-    --accent-gold: #F5BE38;
+    --card-border: #E8E2D8;
+    --accent-gold: #D4AF37;
     --accent-coral: #E65353;
-    --accent-forest: #456B4E;
+    --accent-forest: #3E6446;
   }
 
   .dark {
-    --bg-canvas: #181C21;
-    --text-primary: #F6F8FA;
-    --text-muted: #959DA5;
-    --card-surface: #252B32;
-    --card-border: #2F363D;
-    --accent-gold: #F5BE38;
+    --bg-canvas: #0B0E14;
+    --text-primary: #F4F6F8;
+    --text-muted: #8E99A6;
+    --card-surface: #141922;
+    --card-border: #222B38;
+    --accent-gold: #E5B869;
     --accent-coral: #E65353;
     --accent-forest: #5C8C67;
   }
@@ -188,6 +188,47 @@
 
 .shimmer-button:hover {
   animation: shimmer-sweep 2s linear infinite;
+}
+
+/* Modern Luxury Nomad Design Tokens */
+.gold-gradient-text {
+  background: linear-gradient(135deg, #F6E8BE 0%, #D4AF37 50%, #B89225 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-gradient-text-light {
+  background: linear-gradient(135deg, #8A580C 0%, #D4AF37 60%, #DF9F1C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.glass-nomad {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.dark .glass-nomad {
+  background: rgba(15, 20, 28, 0.82);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.dark .glass-pill {
+  background: rgba(22, 27, 34, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Reduced motion preference */

@@ -25,10 +25,12 @@ class DatabaseManager:
 
         try:
             logger.info("Connecting to MongoDB at %s ...", settings.MONGODB_URI)
+            import certifi
             self.client = AsyncIOMotorClient(
                 settings.MONGODB_URI,
                 serverSelectionTimeoutMS=5000,
                 connectTimeoutMS=5000,
+                tlsCAFile=certifi.where(),
                 uuidRepresentation="standard"
             )
             # Verify connectivity via ping
