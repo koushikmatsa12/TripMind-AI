@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   Compass,
   MapPin,
@@ -69,7 +69,7 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
     budgetPerDay: 1800,
     currency: 'INR',
     coordinates: { lat: 25.3176, lng: 82.9739 },
-    imageUrl: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1000&q=80',
+    imageUrl: '/images/varanasi-ghats.jpg',
     highlightPill: 'River Ghat Routes',
   },
   {
@@ -161,6 +161,17 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
 export const LandingPage: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.replace('#', '');
+      const el = document.getElementById(targetId);
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 100);
+      }
+    }
+  }, [location.hash]);
 
   // Hero Quick Trip Search State
   const [heroOrigin, setHeroOrigin] = useState('New Delhi');
@@ -211,20 +222,25 @@ export const LandingPage: React.FC = () => {
         {/* Cinematic Backdrop Image with Refined Multi-Stop Dark Vignette */}
         <div className="absolute inset-0 z-0 select-none pointer-events-none">
           <img
-            src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=2400&q=85"
+            src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1800&q=80"
             alt="Royal Heritage Landscape"
-            className="w-full h-full object-cover object-center scale-105 transition-transform duration-1000 ease-out"
+            className="w-full h-full object-cover object-center scale-105 opacity-75 transition-transform duration-1000 ease-out"
           />
           {/* Multi-layered luxury obsidian gradient scrim */}
-          <div className="absolute inset-0 bg-gradient-to-t from-tripmind-obsidian-950 via-tripmind-obsidian-950/80 to-tripmind-obsidian-950/85" />
-          <div className="absolute inset-0 bg-radial-gradient from-transparent via-tripmind-obsidian-950/60 to-tripmind-obsidian-950" />
+          <div className="absolute inset-0 bg-gradient-to-t from-tripmind-obsidian-950/95 via-tripmind-obsidian-950/55 to-tripmind-obsidian-950/70" />
+          <div
+            className="absolute inset-0 pointer-events-none"
+            style={{
+              background: 'radial-gradient(circle at center, transparent 20%, rgba(7, 10, 14, 0.72) 95%)',
+            }}
+          />
           {/* Subtle gold ambient glow */}
           <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-tripmind-gold/15 rounded-full blur-[140px] pointer-events-none" />
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10 w-full text-center space-y-10">
           {/* Pre-Header Luxury Concierge Pill */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-pill text-white/90 shadow-glass-sm animate-fade-in-up">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-pill text-white/90 shadow-glass">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-[11px] font-bold tracking-widest uppercase text-tripmind-gold-300">
               Autonomous Multi-Agent Travel Intelligence
@@ -334,7 +350,7 @@ export const LandingPage: React.FC = () => {
                       className="w-full bg-transparent text-xs font-bold text-tripmind-charcoal-900 dark:text-white focus:outline-none cursor-pointer"
                     >
                       <option value={20000} className="text-black">₹20,000 INR</option>
-                      <option value={35000} className="text-black">₹35,000 INR (Recommended)</option>
+                      <option value={35000} className="text-black">₹35,000 INR (Standard)</option>
                       <option value={50000} className="text-black">₹50,000 INR</option>
                       <option value={75000} className="text-black">₹75,000 INR (Luxury)</option>
                     </select>

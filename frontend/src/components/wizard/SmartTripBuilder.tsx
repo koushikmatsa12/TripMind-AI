@@ -24,6 +24,26 @@ import {
 import { api } from '../../services/api';
 import { LocationRef, MustVisitConstraint } from '../../types';
 
+const ORIGIN_COORDS: Record<string, LocationRef> = {
+  'New Delhi': { name: 'New Delhi', display_name: 'New Delhi, Delhi, India', lat: 28.6139, lng: 77.2090, country: 'India' },
+  Mumbai: { name: 'Mumbai', display_name: 'Mumbai, Maharashtra, India', lat: 19.0760, lng: 72.8777, country: 'India' },
+  Bengaluru: { name: 'Bengaluru', display_name: 'Bengaluru, Karnataka, India', lat: 12.9716, lng: 77.5946, country: 'India' },
+  Kolkata: { name: 'Kolkata', display_name: 'Kolkata, West Bengal, India', lat: 22.5726, lng: 88.3639, country: 'India' },
+  Chennai: { name: 'Chennai', display_name: 'Chennai, Tamil Nadu, India', lat: 13.0827, lng: 80.2707, country: 'India' },
+  Hyderabad: { name: 'Hyderabad', display_name: 'Hyderabad, Telangana, India', lat: 17.3850, lng: 78.4867, country: 'India' },
+};
+
+const DESTINATION_DEFAULT_MUST_VISITS: Record<string, MustVisitConstraint[]> = {
+  jaipur: [{ name: 'Amber Palace', priority: 5 }],
+  varanasi: [{ name: 'Kashi Vishwanath', priority: 5 }],
+  goa: [{ name: 'Basilica of Bom Jesus', priority: 5 }],
+  agra: [{ name: 'Taj Mahal', priority: 5 }],
+  delhi: [{ name: 'Qutub Minar', priority: 5 }],
+  kerala: [{ name: 'Fort Kochi', priority: 5 }],
+  udaipur: [{ name: 'City Palace Udaipur', priority: 5 }],
+  ladakh: [{ name: 'Pangong Tso', priority: 5 }],
+};
+
 export const SmartTripBuilder: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -64,10 +84,30 @@ export const SmartTripBuilder: React.FC = () => {
 
   // Pre-fill from query params if clicked from Landing Page
   useEffect(() => {
+    const qOrigin = searchParams.get('origin');
     const qDest = searchParams.get('dest_name');
     const qLat = searchParams.get('lat');
     const qLng = searchParams.get('lng');
     const qCountry = searchParams.get('country');
+    const qDays = searchParams.get('days');
+    const qTravelers = searchParams.get('travelers');
+    const qBudget = searchParams.get('budget');
+    const qCurrency = searchParams.get('currency');
+
+    if (qOrigin) {
+      const matchedOrigin = ORIGIN_COORDS[qOrigin];
+      setOriginName(qOrigin);
+      setOrigin(
+        matchedOrigin || {
+          name: qOrigin,
+          display_name: `${qOrigin}, India`,
+          lat: 28.6139,
+          lng: 77.2090,
+          country: 'India',
+        }
+      );
+    }
+
     if (qDest && qLat && qLng) {
       setDestName(qDest);
       setDestinations([
@@ -80,6 +120,38 @@ export const SmartTripBuilder: React.FC = () => {
         },
       ]);
       setTitle(`${qDest} Exploration`);
+
+      const lower = qDest.toLowerCase();
+      const matchedKey = Object.keys(DESTINATION_DEFAULT_MUST_VISITS).find(k => lower.includes(k));
+      setMustVisits(matchedKey ? DESTINATION_DEFAULT_MUST_VISITS[matchedKey] : []);
+    }
+
+    if (qDays) {
+      const numDays = Math.max(1, parseInt(qDays, 10) || 3);
+      const s = new Date();
+      s.setDate(s.getDate() + 14);
+      const e = new Date(s);
+      e.setDate(s.getDate() + numDays - 1);
+      setStartDate(s.toISOString().split('T')[0]);
+      setEndDate(e.toISOString().split('T')[0]);
+    }
+
+    if (qTravelers) {
+      const count = Math.max(1, parseInt(qTravelers, 10) || 2);
+      setTravelersCount(count);
+      setAdultsCount(count);
+      setChildrenCount(0);
+    }
+
+    if (qBudget) {
+      const parsedBudget = parseFloat(qBudget);
+      if (!Number.isNaN(parsedBudget) && parsedBudget > 0) {
+        setTotalBudget(parsedBudget);
+      }
+    }
+
+    if (qCurrency) {
+      setCurrency(qCurrency);
     }
   }, [searchParams]);
 
@@ -916,7 +988,10 @@ export const SmartTripBuilder: React.FC = () => {
                 </div>
                 <div>
                   <span className="text-tripmind-charcoal-400 block text-[10px]">Budget Ceiling</span>
-                  <span className="font-bold text-tripmind-charcoal-900 dark:text-white">${totalBudget.toLocaleString()}</span>
+                  <span className="font-bold text-tripmind-charcoal-900 dark:text-white">
+                    {currency === 'INR' ? '₹' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$'}
+                    {totalBudget.toLocaleString()} {currency}
+                  </span>
                 </div>
               </div>
             </div>

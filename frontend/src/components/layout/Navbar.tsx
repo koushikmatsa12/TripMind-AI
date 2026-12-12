@@ -169,7 +169,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="sm:hidden border-t border-tripmind-yellow-600/20 dark:border-tripmind-charcoal-800 bg-tripmind-yellow dark:bg-tripmind-charcoal-950 px-4 pt-4 pb-6 space-y-4">
+        <div className="sm:hidden border-t border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 bg-white/95 dark:bg-tripmind-obsidian-950/95 backdrop-blur-xl px-4 pt-4 pb-6 space-y-4">
           <div className="flex flex-col gap-2">
             <button
               onClick={() => scrollToSection('destinations')}
