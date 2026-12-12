@@ -3,22 +3,16 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   Search,
-  MapPin,
   Compass,
-  Calendar,
-  Users,
-  IndianRupee,
   Heart,
   Train,
   CloudSun,
   ShieldCheck,
   Wallet,
-  Sparkles,
   Palmtree,
   Mountain,
   Landmark,
   Utensils,
-  CheckCircle2,
   FileDown,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -32,7 +26,6 @@ interface DestinationCard {
   category: 'cultural' | 'romantic' | 'nature' | 'culinary';
   tag: string;
   recommendedDays: string;
-  transitBadge: string;
   description: string;
   budgetPerDay: number;
   currency: string;
@@ -48,9 +41,8 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
     region: 'Rajasthan',
     category: 'cultural',
     tag: 'Heritage & Forts',
-    recommendedDays: '3–4 Days',
-    transitBadge: 'Vande Bharat · NH48',
-    description: 'Amber Palace ramparts, Hawa Mahal, Jantar Mantar observatory, and authentic Johari Bazaar walks.',
+    recommendedDays: '3–4 days',
+    description: 'Amber Palace ramparts, Hawa Mahal & Johari Bazaar',
     budgetPerDay: 2800,
     currency: 'INR',
     coordinates: { lat: 26.9124, lng: 75.7873 },
@@ -58,14 +50,13 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
   },
   {
     id: 'varanasi',
-    name: 'Varanasi (Kashi)',
+    name: 'Varanasi',
     country: 'India',
     region: 'Uttar Pradesh',
     category: 'cultural',
-    tag: 'Spiritual & Ghats',
-    recommendedDays: '2–3 Days',
-    transitBadge: 'Vande Bharat · River Boats',
-    description: 'Evening Ganga Aarti at Dashashwamedh Ghat, sunrise boat rides, Kashi Vishwanath corridor, and Sarnath.',
+    tag: 'Spiritual Ghats',
+    recommendedDays: '2–3 days',
+    description: 'Dashashwamedh Ganga Aarti & sunrise river boats',
     budgetPerDay: 1800,
     currency: 'INR',
     coordinates: { lat: 25.3176, lng: 82.9739 },
@@ -78,9 +69,8 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
     region: 'Konkan Coast',
     category: 'romantic',
     tag: 'Beaches & Coast',
-    recommendedDays: '4–5 Days',
-    transitBadge: 'Konkan Rail · Coastal Drive',
-    description: 'Fontainhas Latin Quarter, Old Goa basilicas, quiet south beaches, and waterfront Konkan dining.',
+    recommendedDays: '4–5 days',
+    description: 'Fontainhas lanes, southern coves & coastal dining',
     budgetPerDay: 3200,
     currency: 'INR',
     coordinates: { lat: 15.2993, lng: 74.124 },
@@ -92,10 +82,9 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
     country: 'India',
     region: 'Kerala',
     category: 'nature',
-    tag: 'Backwaters & Tea Hills',
-    recommendedDays: '4–6 Days',
-    transitBadge: 'Houseboats · Hill Routes',
-    description: 'Emerald tea plantations in misty Munnar followed by tranquil palm-lined Vembanad backwater cruises.',
+    tag: 'Backwaters & Tea',
+    recommendedDays: '4–6 days',
+    description: 'Misty tea estates & palm-lined Vembanad cruises',
     budgetPerDay: 3500,
     currency: 'INR',
     coordinates: { lat: 9.4981, lng: 76.3388 },
@@ -103,14 +92,13 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
   },
   {
     id: 'agra',
-    name: 'Agra & Taj Circuit',
+    name: 'Agra',
     country: 'India',
     region: 'Uttar Pradesh',
     category: 'cultural',
-    tag: 'Mughal Architecture',
-    recommendedDays: '2–3 Days',
-    transitBadge: 'Gatimaan Express · 100 min',
-    description: 'Sunrise entry at the Taj Mahal, red sandstone Agra Fort, Mehtab Bagh gardens, and Fatehpur Sikri.',
+    tag: 'Mughal Heritage',
+    recommendedDays: '2–3 days',
+    description: 'Sunrise Taj Mahal, Agra Fort & Fatehpur Sikri',
     budgetPerDay: 2500,
     currency: 'INR',
     coordinates: { lat: 27.1751, lng: 78.0421 },
@@ -122,10 +110,9 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
     country: 'India',
     region: 'NCR',
     category: 'culinary',
-    tag: 'Food & Heritage',
-    recommendedDays: '3 Days',
-    transitBadge: 'Delhi Metro · Smart Pass',
-    description: 'Humayun’s Tomb, Qutub Minar, Lodhi Art District, and evening street food trails through Chandni Chowk.',
+    tag: 'Food & Monuments',
+    recommendedDays: '3 days',
+    description: 'Humayun’s Tomb, Qutub Minar & Chandni Chowk eats',
     budgetPerDay: 2200,
     currency: 'INR',
     coordinates: { lat: 28.6139, lng: 77.209 },
@@ -138,9 +125,8 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
     region: 'Rajasthan',
     category: 'romantic',
     tag: 'City of Lakes',
-    recommendedDays: '3–4 Days',
-    transitBadge: 'Mewar Express · Lake Boats',
-    description: 'Lake Pichola sunset cruises, marble courtyards of City Palace, Jagdish Temple, and rooftop thalis.',
+    recommendedDays: '3–4 days',
+    description: 'Lake Pichola sunset boats & City Palace courtyards',
     budgetPerDay: 3100,
     currency: 'INR',
     coordinates: { lat: 24.5854, lng: 73.7125 },
@@ -153,9 +139,8 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
     region: 'Himalayas',
     category: 'nature',
     tag: 'Mountains & Passes',
-    recommendedDays: '6–7 Days',
-    transitBadge: 'Acclimatization Paced',
-    description: 'High-altitude turquoise waters of Pangong Tso, Nubra Valley dunes, and cliffside Buddhist monasteries.',
+    recommendedDays: '6–7 days',
+    description: 'Pangong Tso glacial lake, Nubra & high passes',
     budgetPerDay: 4200,
     currency: 'INR',
     coordinates: { lat: 34.1526, lng: 77.5771 },
@@ -168,8 +153,7 @@ export const LandingPage: React.FC = () => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  // Booking Bar State
-  const [tripMode, setTripMode] = useState<'custom' | 'weekend' | 'grand'>('custom');
+  // Floating Pill Search State
   const [heroOrigin, setHeroOrigin] = useState('New Delhi');
   const [heroDestinationIndex, setHeroDestinationIndex] = useState(0);
   const [heroDays, setHeroDays] = useState(3);
@@ -235,529 +219,409 @@ export const LandingPage: React.FC = () => {
     );
   };
 
-  const handleModeSwitch = (mode: 'custom' | 'weekend' | 'grand') => {
-    setTripMode(mode);
-    if (mode === 'weekend') {
-      setHeroDays(3);
-      setHeroBudget(25000);
-    } else if (mode === 'grand') {
-      setHeroDays(7);
-      setHeroBudget(60000);
-    } else {
-      setHeroDays(5);
-      setHeroBudget(35000);
-    }
-  };
-
   return (
-    <div className="w-full bg-[#F5F7FA] dark:bg-[#0B1120] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="w-full bg-white dark:bg-[#0F0F10] text-[#222222] dark:text-[#F4F4F5] transition-colors duration-200">
       {/* =========================================================================
-          HERO SCENIC TRAVEL BANNER + ELEVATED SEARCH DOCK
+          HERO — MODERN AIRBNB × MINDTRIP GALLERY
           ========================================================================= */}
-      <section className="relative">
-        {/* Scenic Hero Backdrop */}
-        <div className="relative h-[460px] sm:h-[520px] overflow-hidden bg-[#0A2540]">
-          <img
-            src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=85"
-            alt="Explore Incredible India"
-            className="absolute inset-0 w-full h-full object-cover object-center opacity-85"
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0A2540]/75 via-[#0A2540]/45 to-[#0A2540]/90" />
+      <section className="pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div className="text-center max-w-3xl mx-auto space-y-4">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] text-[#222222] dark:text-white leading-[1.05]">
+            Where to next in India?
+          </h1>
+          <p className="text-base sm:text-lg text-[#717171] dark:text-zinc-400 max-w-2xl mx-auto">
+            Personalized multi-day trips with real map routes, Indian Railways &amp; stay links, weather windows, and shared ₹ INR budgets.
+          </p>
+        </div>
 
-          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex flex-col justify-center pb-14 sm:pb-16">
-            <div className="max-w-3xl space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-xs font-semibold">
-                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                <span>Smart Indian Trip Planner · INR (₹) Native</span>
-              </div>
+        {/* Signature Floating Pill Search Bar */}
+        <div className="mt-8 max-w-4xl mx-auto">
+          <form
+            onSubmit={handleLaunchHeroSearch}
+            className="rounded-3xl sm:rounded-full bg-white dark:bg-zinc-900 border border-[#DDDDDD] dark:border-zinc-700 shadow-[0_6px_24px_rgba(0,0,0,0.08)] p-2 sm:pl-6 sm:pr-2 sm:py-2 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-0"
+          >
+            {/* From */}
+            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors">
+              <label className="block text-[11px] font-bold text-[#222222] dark:text-zinc-200">
+                From
+              </label>
+              <select
+                value={heroOrigin}
+                onChange={e => setHeroOrigin(e.target.value)}
+                className="w-full bg-transparent text-xs text-[#717171] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
+              >
+                <option value="New Delhi" className="text-black">New Delhi</option>
+                <option value="Mumbai" className="text-black">Mumbai</option>
+                <option value="Bengaluru" className="text-black">Bengaluru</option>
+                <option value="Kolkata" className="text-black">Kolkata</option>
+                <option value="Chennai" className="text-black">Chennai</option>
+                <option value="Hyderabad" className="text-black">Hyderabad</option>
+              </select>
+            </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.08]">
-                Plan Your Next Indian Journey, End to End.
-              </h1>
+            <div className="hidden sm:block w-[1px] h-8 bg-[#EBEBEB] dark:bg-zinc-700" />
 
-              <p className="text-sm sm:text-lg text-slate-100/90 max-w-2xl leading-relaxed">
-                Build realistic day-by-day itineraries with verified monuments, Indian Railways &amp; hotel comparisons, live heat advisories, and instant group UPI expense splitting.
-              </p>
+            {/* Destination */}
+            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors">
+              <label className="block text-[11px] font-bold text-[#222222] dark:text-zinc-200">
+                Destination
+              </label>
+              <select
+                value={heroDestinationIndex}
+                onChange={e => setHeroDestinationIndex(Number(e.target.value))}
+                className="w-full bg-transparent text-xs text-[#717171] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
+              >
+                {CURATED_DESTINATIONS.map((dest, i) => (
+                  <option key={dest.id} value={i} className="text-black">
+                    {dest.name}
+                  </option>
+                ))}
+              </select>
+            </div>
 
-              {/* Quick Trust Strip */}
-              <div className="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-sky-100">
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Real OpenStreetMap Places
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Zero Backtracking Routes
-                </span>
-                <span className="flex items-center gap-1.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                  Offline Pass &amp; Calendar Sync
-                </span>
+            <div className="hidden sm:block w-[1px] h-8 bg-[#EBEBEB] dark:bg-zinc-700" />
+
+            {/* Duration & Guests */}
+            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors">
+              <label className="block text-[11px] font-bold text-[#222222] dark:text-zinc-200">
+                Days &amp; Guests
+              </label>
+              <select
+                value={`${heroDays}-${heroTravelers}`}
+                onChange={e => {
+                  const [d, t] = e.target.value.split('-').map(Number);
+                  setHeroDays(d);
+                  setHeroTravelers(t);
+                }}
+                className="w-full bg-transparent text-xs text-[#717171] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
+              >
+                <option value="3-2" className="text-black">3 days · 2 guests</option>
+                <option value="3-1" className="text-black">3 days · Solo</option>
+                <option value="5-2" className="text-black">5 days · 2 guests</option>
+                <option value="5-4" className="text-black">5 days · 4 guests</option>
+                <option value="7-2" className="text-black">7 days · 2 guests</option>
+              </select>
+            </div>
+
+            <div className="hidden sm:block w-[1px] h-8 bg-[#EBEBEB] dark:bg-zinc-700" />
+
+            {/* Budget */}
+            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors">
+              <label className="block text-[11px] font-bold text-[#222222] dark:text-zinc-200">
+                Budget
+              </label>
+              <select
+                value={heroBudget}
+                onChange={e => setHeroBudget(Number(e.target.value))}
+                className="w-full bg-transparent text-xs text-[#717171] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
+              >
+                <option value={20000} className="text-black">₹20,000 INR</option>
+                <option value={35000} className="text-black">₹35,000 INR</option>
+                <option value={50000} className="text-black">₹50,000 INR</option>
+                <option value={75000} className="text-black">₹75,000+ INR</option>
+              </select>
+            </div>
+
+            {/* Coral Plan CTA Pill */}
+            <button
+              type="submit"
+              className="px-6 py-3.5 rounded-full bg-[#FF385C] hover:bg-[#E00B41] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shrink-0"
+            >
+              <Search className="w-4 h-4" />
+              <span>Plan trip</span>
+            </button>
+          </form>
+        </div>
+
+        {/* Lush Asymmetric Photo Showcase Mosaic */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-3 h-auto md:h-[430px]">
+          {/* Primary Wide Frame */}
+          <div
+            onClick={() => handlePlanDestination(CURATED_DESTINATIONS[0])}
+            className="md:col-span-7 relative rounded-2xl md:rounded-l-3xl md:rounded-r-xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group h-64 md:h-full"
+          >
+            <img
+              src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1400&q=85"
+              alt="Amber Palace, Jaipur"
+              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent flex items-end p-6">
+              <div className="text-white">
+                <p className="text-xs font-medium text-white/85">Rajasthan · 3 days · ~₹2,800/day</p>
+                <h2 className="text-2xl font-bold tracking-tight">Jaipur Royal Circuit</h2>
               </div>
             </div>
           </div>
-        </div>
 
-        {/* Elevated White Travel Search Dock */}
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 -mt-20 sm:-mt-24">
-          <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
-            {/* Booking Mode Tabs */}
-            <div className="px-4 sm:px-6 pt-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 overflow-x-auto bg-slate-50/80 dark:bg-slate-900">
-              {[
-                { id: 'custom', label: 'Plan Full Trip' },
-                { id: 'weekend', label: 'Weekend Getaway (3 Days)' },
-                { id: 'grand', label: 'Grand India Tour (7 Days)' },
-              ].map(tab => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => handleModeSwitch(tab.id as any)}
-                  className={`px-4 py-2.5 text-xs font-bold whitespace-nowrap border-b-2 transition-colors ${
-                    tripMode === tab.id
-                      ? 'border-[#0F4C81] text-[#0F4C81] dark:border-sky-400 dark:text-sky-400'
-                      : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+          {/* Right Stacked Photo Pair */}
+          <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 md:grid-rows-2 gap-3 h-44 md:h-full">
+            <div
+              onClick={() => handlePlanDestination(CURATED_DESTINATIONS[3])}
+              className="relative rounded-2xl md:rounded-tr-3xl md:rounded-tl-xl md:rounded-b-xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85"
+                alt="Kerala Backwaters"
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent flex items-end p-4 sm:p-5">
+                <div className="text-white">
+                  <p className="text-[11px] font-medium text-white/85">Kerala · 5 days</p>
+                  <h3 className="text-base sm:text-lg font-bold">Munnar &amp; Alleppey</h3>
+                </div>
+              </div>
             </div>
 
-            {/* Search Inputs Form */}
-            <form onSubmit={handleLaunchHeroSearch} className="p-4 sm:p-6">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-stretch">
-                {/* Origin */}
-                <div className="lg:col-span-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-[#0F4C81]/50 transition-colors">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Leaving From
-                  </label>
-                  <div className="flex items-center gap-2 mt-1">
-                    <MapPin className="w-4 h-4 text-[#0F4C81] dark:text-sky-400 shrink-0" />
-                    <select
-                      value={heroOrigin}
-                      onChange={e => setHeroOrigin(e.target.value)}
-                      className="w-full bg-transparent text-sm font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer"
-                    >
-                      <option value="New Delhi" className="text-black">New Delhi (DEL)</option>
-                      <option value="Mumbai" className="text-black">Mumbai (BOM)</option>
-                      <option value="Bengaluru" className="text-black">Bengaluru (BLR)</option>
-                      <option value="Kolkata" className="text-black">Kolkata (CCU)</option>
-                      <option value="Chennai" className="text-black">Chennai (MAA)</option>
-                      <option value="Hyderabad" className="text-black">Hyderabad (HYD)</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Destination */}
-                <div className="lg:col-span-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-[#0F4C81]/50 transition-colors">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Going To
-                  </label>
-                  <div className="flex items-center gap-2 mt-1">
-                    <Compass className="w-4 h-4 text-orange-500 shrink-0" />
-                    <select
-                      value={heroDestinationIndex}
-                      onChange={e => setHeroDestinationIndex(Number(e.target.value))}
-                      className="w-full bg-transparent text-sm font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer"
-                    >
-                      {CURATED_DESTINATIONS.map((dest, i) => (
-                        <option key={dest.id} value={i} className="text-black">
-                          {dest.name} ({dest.region})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                {/* Duration & Travelers */}
-                <div className="lg:col-span-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-[#0F4C81]/50 transition-colors">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Trip &amp; Guests
-                  </label>
-                  <div className="flex items-center gap-2 mt-1">
-                    <Users className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-                    <select
-                      value={`${heroDays}-${heroTravelers}`}
-                      onChange={e => {
-                        const [d, t] = e.target.value.split('-').map(Number);
-                        setHeroDays(d);
-                        setHeroTravelers(t);
-                      }}
-                      className="w-full bg-transparent text-sm font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer"
-                    >
-                      <option value="3-2" className="text-black">3D · 2 Guests</option>
-                      <option value="3-1" className="text-black">3D · Solo</option>
-                      <option value="5-2" className="text-black">5D · 2 Guests</option>
-                      <option value="5-4" className="text-black">5D · 4 Family</option>
-                      <option value="7-2" className="text-black">7D · 2 Guests</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* Budget */}
-                <div className="lg:col-span-2 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-[#0F4C81]/50 transition-colors">
-                  <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    Budget (INR)
-                  </label>
-                  <div className="flex items-center gap-1.5 mt-1">
-                    <IndianRupee className="w-4 h-4 text-amber-500 shrink-0" />
-                    <select
-                      value={heroBudget}
-                      onChange={e => setHeroBudget(Number(e.target.value))}
-                      className="w-full bg-transparent text-sm font-bold text-slate-900 dark:text-white focus:outline-none cursor-pointer"
-                    >
-                      <option value={20000} className="text-black">₹20,000</option>
-                      <option value={35000} className="text-black">₹35,000</option>
-                      <option value={50000} className="text-black">₹50,000</option>
-                      <option value={75000} className="text-black">₹75,000+</option>
-                    </select>
-                  </div>
-                </div>
-
-                {/* CTA Button */}
-                <div className="lg:col-span-2 flex">
-                  <button
-                    type="submit"
-                    className="w-full py-3.5 px-5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-extrabold text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 group"
-                  >
-                    <span>Plan Trip</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </button>
+            <div
+              onClick={() => handlePlanDestination(CURATED_DESTINATIONS[2])}
+              className="relative rounded-2xl md:rounded-br-3xl md:rounded-bl-xl md:rounded-t-xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=85"
+                alt="Goa Coastline"
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent flex items-end p-4 sm:p-5">
+                <div className="text-white">
+                  <p className="text-[11px] font-medium text-white/85">Konkan Coast · 4 days</p>
+                  <h3 className="text-base sm:text-lg font-bold">Goa Beaches &amp; Latin Quarter</h3>
                 </div>
               </div>
-
-              {/* Popular Quick Picks */}
-              <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-semibold text-slate-500 dark:text-slate-400">Trending Routes:</span>
-                  {[
-                    { idx: 0, label: 'Jaipur', price: '₹2,800/day' },
-                    { idx: 1, label: 'Varanasi', price: '₹1,800/day' },
-                    { idx: 2, label: 'Goa', price: '₹3,200/day' },
-                    { idx: 3, label: 'Kerala', price: '₹3,500/day' },
-                    { idx: 7, label: 'Ladakh', price: '₹4,200/day' },
-                  ].map(chip => (
-                    <button
-                      key={chip.label}
-                      type="button"
-                      onClick={() => setHeroDestinationIndex(chip.idx)}
-                      className={`px-3 py-1 rounded-full font-semibold transition-colors ${
-                        heroDestinationIndex === chip.idx
-                          ? 'bg-[#0F4C81] text-white dark:bg-sky-500 dark:text-slate-950'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
-                      }`}
-                    >
-                      {chip.label} · <span className="opacity-75 font-normal">{chip.price}</span>
-                    </button>
-                  ))}
-                </div>
-
-                <span className="text-slate-500 dark:text-slate-400 font-medium">
-                  Estimated: <strong className="text-slate-900 dark:text-white">~₹{selectedHeroDest.budgetPerDay.toLocaleString()}/day</strong> in {selectedHeroDest.name}
-                </span>
-              </div>
-            </form>
+            </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 1: EXPLORE DESTINATIONS BY TRAVEL VIBE
+          SECTION 1: AIRBNB-STYLE ICON CATEGORY STRIP + PHOTO-FIRST CARDS
           ========================================================================= */}
-      <section id="destinations" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
-          <div>
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] dark:text-sky-400">
-              Curated Indian Destinations
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1">
-              Find Your Next Getaway
-            </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 max-w-xl">
-              Explore top circuits across India with realistic daily rupee budgets, transit connectivity, and heart-to-save wishlisting.
-            </p>
+      <section id="destinations" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        {/* Category Icon Strip + Search */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#EBEBEB] dark:border-zinc-800 pb-4 mb-10">
+          <div className="flex items-center gap-7 overflow-x-auto pb-1">
+            {[
+              { id: 'all', label: 'All trips', icon: Compass },
+              { id: 'cultural', label: 'Heritage', icon: Landmark },
+              { id: 'romantic', label: 'Beaches & lakes', icon: Palmtree },
+              { id: 'nature', label: 'Mountains & tea', icon: Mountain },
+              { id: 'culinary', label: 'Food trails', icon: Utensils },
+              { id: 'saved', label: `Saved (${savedIds.length})`, icon: Heart },
+            ].map(cat => {
+              const Icon = cat.icon;
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`flex flex-col items-center gap-1.5 pb-2.5 -mb-[17px] whitespace-nowrap transition-colors ${
+                    active
+                      ? 'text-[#222222] dark:text-white border-b-2 border-[#222222] dark:border-white'
+                      : 'text-[#717171] dark:text-zinc-400 hover:text-[#222222] dark:hover:text-white'
+                  }`}
+                >
+                  <Icon className="w-5 h-5" />
+                  <span className="text-xs font-semibold">{cat.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           <div className="relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+            <Search className="w-4 h-4 text-[#717171] absolute left-3.5 top-2.5" />
             <input
               type="text"
-              placeholder="Search Jaipur, Goa, Kerala..."
+              placeholder="Search destinations..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full sm:w-64 pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
+              className="w-full md:w-60 pl-10 pr-4 py-2 rounded-full border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-900 text-xs font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white focus:border-[#222222]"
             />
           </div>
         </div>
 
-        {/* Vibe Category Pills */}
-        <div className="flex items-center gap-2.5 overflow-x-auto pb-4 mb-6">
-          {[
-            { id: 'all', label: 'All Trips', icon: Compass },
-            { id: 'cultural', label: 'Heritage & Forts', icon: Landmark },
-            { id: 'romantic', label: 'Beaches & Lakes', icon: Palmtree },
-            { id: 'nature', label: 'Hills & Backwaters', icon: Mountain },
-            { id: 'culinary', label: 'Food & Markets', icon: Utensils },
-            { id: 'saved', label: `Saved (${savedIds.length})`, icon: Heart },
-          ].map(cat => {
-            const Icon = cat.icon;
-            const active = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap transition-all border ${
-                  active
-                    ? 'bg-[#0F4C81] text-white border-[#0F4C81] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500 shadow-sm'
-                    : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-[#0F4C81]/50'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5" />
-                <span>{cat.label}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Destinations Cards Grid */}
+        {/* Clean Photo-First Destination Cards (Zero Box Clutter) */}
         {filteredDestinations.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
             {filteredDestinations.map(dest => {
               const isSaved = savedIds.includes(dest.id);
               return (
                 <div
                   key={dest.id}
                   onClick={() => handlePlanDestination(dest)}
-                  className="group rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between"
+                  className="group cursor-pointer space-y-3"
                 >
-                  <div>
-                    {/* Photo */}
-                    <div className="relative h-52 overflow-hidden bg-slate-200 dark:bg-slate-800">
-                      <img
-                        src={dest.imageUrl}
-                        alt={`${dest.name}, ${dest.region}`}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  {/* Full-Bleed Rounded Image */}
+                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-800">
+                    <img
+                      src={dest.imageUrl}
+                      alt={`${dest.name}, ${dest.region}`}
+                      className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                    />
+                    <button
+                      type="button"
+                      onClick={e => toggleSaveDestination(e, dest.id)}
+                      aria-label={`Save ${dest.name}`}
+                      className="absolute top-3 right-3 p-2 rounded-full bg-black/20 hover:bg-black/40 backdrop-blur-sm transition-colors"
+                    >
+                      <Heart
+                        className={`w-4 h-4 ${
+                          isSaved ? 'fill-[#FF385C] text-[#FF385C]' : 'text-white'
+                        }`}
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/20" />
-
-                      {/* Duration & Heart Wishlist */}
-                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
-                        <span className="px-2.5 py-1 rounded-lg bg-white/95 dark:bg-slate-900/90 text-slate-900 dark:text-white text-[11px] font-bold shadow-sm">
-                          {dest.recommendedDays}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={e => toggleSaveDestination(e, dest.id)}
-                          aria-label={`Save ${dest.name}`}
-                          className="p-2 rounded-full bg-white/90 dark:bg-slate-900/80 hover:scale-110 transition-transform shadow-sm"
-                        >
-                          <Heart
-                            className={`w-4 h-4 ${
-                              isSaved
-                                ? 'fill-rose-500 text-rose-500'
-                                : 'text-slate-700 dark:text-slate-200'
-                            }`}
-                          />
-                        </button>
-                      </div>
-
-                      {/* Destination Name Over Image */}
-                      <div className="absolute bottom-3 left-3 right-3 text-white">
-                        <h3 className="text-lg font-extrabold leading-tight">{dest.name}</h3>
-                        <p className="text-[11px] text-slate-200 font-medium">{dest.region} · {dest.tag}</p>
-                      </div>
-                    </div>
-
-                    {/* Card Details */}
-                    <div className="p-4 space-y-2.5">
-                      <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#0F4C81] dark:text-sky-400">
-                        <Train className="w-3.5 h-3.5" />
-                        <span>{dest.transitBadge}</span>
-                      </div>
-                      <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-3">
-                        {dest.description}
-                      </p>
-                    </div>
+                    </button>
                   </div>
 
-                  {/* Card Footer Price + CTA */}
-                  <div className="px-4 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                    <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
-                        Est. Per Day
-                      </span>
-                      <span className="text-sm font-extrabold text-slate-900 dark:text-white">
-                        ₹{dest.budgetPerDay.toLocaleString()}
+                  {/* Clean Editorial Typography Below Image */}
+                  <div className="space-y-0.5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <h3 className="font-semibold text-[15px] text-[#222222] dark:text-white group-hover:underline">
+                        {dest.name}, {dest.region}
+                      </h3>
+                      <span className="text-xs text-[#717171] dark:text-zinc-400 shrink-0">
+                        {dest.recommendedDays}
                       </span>
                     </div>
-
-                    <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#0F4C81] group-hover:bg-[#EA580C] text-white text-xs font-bold transition-colors">
-                      <span>Plan</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
+                    <p className="text-xs text-[#717171] dark:text-zinc-400 line-clamp-1">
+                      {dest.description}
+                    </p>
+                    <p className="pt-1 text-sm text-[#222222] dark:text-zinc-100">
+                      <span className="font-semibold">₹{dest.budgetPerDay.toLocaleString()}</span>{' '}
+                      <span className="text-[#717171] dark:text-zinc-400 text-xs">day est.</span>
+                    </p>
                   </div>
                 </div>
               );
             })}
           </div>
         ) : (
-          <div className="p-12 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
-            <Compass className="w-8 h-8 text-slate-400 mx-auto" />
-            <h3 className="text-base font-bold text-slate-900 dark:text-white">No matching destinations</h3>
-            <p className="text-xs text-slate-500">
+          <div className="py-16 text-center space-y-3">
+            <Compass className="w-8 h-8 text-[#717171] mx-auto" />
+            <h3 className="text-base font-semibold text-[#222222] dark:text-white">No destinations found</h3>
+            <p className="text-xs text-[#717171]">
               {selectedCategory === 'saved'
-                ? 'Click the heart icon on any destination card to save trips to your wishlist.'
-                : 'Try clearing your search filter to see all Indian destinations.'}
+                ? 'Tap the heart icon on any destination to save it to your wishlist.'
+                : 'Try another search keyword or reset filters.'}
             </p>
             <button
               onClick={() => {
                 setSelectedCategory('all');
                 setSearchQuery('');
               }}
-              className="px-4 py-2 rounded-lg bg-[#0F4C81] text-white text-xs font-bold"
+              className="px-5 py-2 rounded-full bg-[#222222] text-white text-xs font-semibold"
             >
-              Show All Destinations
+              Show all destinations
             </button>
           </div>
         )}
       </section>
 
       {/* =========================================================================
-          SECTION 2: INTERACTIVE TRIP PLANNER PREVIEW
+          SECTION 2: INTERACTIVE TRIP PREVIEW
           ========================================================================= */}
       <section id="studio" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <InteractiveTripStudio />
       </section>
 
       {/* =========================================================================
-          SECTION 3: HOW PLANNING WORKS (PRACTICAL TRAVELER FLOW)
+          SECTION 3: HOW IT WORKS (CLEAN 4-COLUMN GALLERY STRIP)
           ========================================================================= */}
-      <section id="how-it-works" className="py-16 sm:py-20 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800">
+      <section id="how-it-works" className="py-16 sm:py-20 bg-[#F7F7F7] dark:bg-zinc-950 border-y border-[#EBEBEB] dark:border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] dark:text-sky-400">
-              Effortless Trip Architecture
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1.5">
-              From Idea to Boarding Pass in 4 Steps
+          <div className="max-w-xl mb-12 space-y-2">
+            <span className="text-xs font-semibold text-[#FF385C]">How it works</span>
+            <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#222222] dark:text-white">
+              Thoughtful trips in minutes
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-              Every schedule is built around realistic road times, Indian transit options, weather windows, and shared budgets.
+            <p className="text-sm text-[#717171] dark:text-zinc-400">
+              Built around realistic driving times, verified sights, Indian train options, and shared rupee budgets.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
-                step: '01',
-                title: 'Set Route & Budget',
-                desc: 'Pick departure city, Indian destinations, travel dates, group size, and your firm INR spending cap.',
-                icon: Calendar,
-                accent: 'bg-sky-50 text-[#0F4C81] dark:bg-sky-950/60 dark:text-sky-400',
+                num: '01',
+                title: 'Share your preferences',
+                desc: 'Pick origin, destinations, dates, traveler count, and your ₹ INR budget cap.',
               },
               {
-                step: '02',
-                title: 'Smart Route Sequencing',
-                desc: 'Attractions are fetched from OpenStreetMap and ordered geographically so you spend time exploring, not in traffic.',
-                icon: Compass,
-                accent: 'bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400',
+                num: '02',
+                title: 'Sequence stops smartly',
+                desc: 'Nearby landmarks are grouped together using OpenStreetMap & OSRM road times.',
               },
               {
-                step: '03',
-                title: 'Compare Stays & Trains',
-                desc: 'View Vande Bharat & Shatabdi options, RedBus links, and 3 lodging tiers with direct provider checks.',
-                icon: Train,
-                accent: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400',
+                num: '03',
+                title: 'Check trains & stays',
+                desc: 'Compare Vande Bharat trains, RedBus coaches, and hotel tiers with transparent partner links.',
               },
               {
-                step: '04',
-                title: 'Travel Together & Offline',
-                desc: 'Split group expenses with instant UPI links, sync to Google Calendar (.ics), and carry your emergency travel pass.',
-                icon: Wallet,
-                accent: 'bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-400',
+                num: '04',
+                title: 'Split & travel offline',
+                desc: 'Settle group bills via UPI links, sync .ics calendars, and carry your travel pass.',
               },
-            ].map(item => {
-              const Icon = item.icon;
-              return (
-                <div
-                  key={item.step}
-                  className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${item.accent}`}>
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span className="text-2xl font-extrabold text-slate-300 dark:text-slate-600">
-                      {item.step}
-                    </span>
-                  </div>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">{item.desc}</p>
-                </div>
-              );
-            })}
+            ].map(step => (
+              <div key={step.num} className="space-y-2.5">
+                <span className="text-sm font-bold text-[#FF385C]">{step.num}</span>
+                <h3 className="text-base font-bold text-[#222222] dark:text-white">{step.title}</h3>
+                <p className="text-xs text-[#717171] dark:text-zinc-400 leading-relaxed">{step.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SECTION 4: TRAVELER FEATURES SUITE
+          SECTION 4: TRAVELER FEATURES
           ========================================================================= */}
       <section id="agents" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="max-w-2xl mb-10">
-          <span className="text-xs font-extrabold uppercase tracking-wider text-[#0F4C81] dark:text-sky-400">
-            Built for Indian Travel
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mt-1.5">
-            Everything You Need in One Trip Workspace
+        <div className="max-w-xl mb-12 space-y-2">
+          <span className="text-xs font-semibold text-[#FF385C]">Included in every trip</span>
+          <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#222222] dark:text-white">
+            Designed for the whole journey
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
           {[
             {
-              title: 'Live Heat & Monsoon Radar',
-              desc: 'Daily temperature & UV alerts suggest morning/evening outdoor windows and air-conditioned afternoon museums.',
+              title: 'Heat & monsoon pacing',
+              desc: 'Daily temperature & UV alerts suggest morning/evening outdoor windows and indoor afternoon stops.',
               icon: CloudSun,
             },
             {
-              title: 'Group Expense & UPI Splitter',
-              desc: 'Log shared cab, hotel, and dining bills in ₹ INR and settle balances via one-tap UPI payment links.',
+              title: 'Group UPI expense splitter',
+              desc: 'Track shared hotels, meals, and cabs in ₹ INR and settle balances cleanly via UPI.',
               icon: Wallet,
             },
             {
-              title: 'Indian Railways & Bus Links',
-              desc: 'Instant comparisons for Vande Bharat, Shatabdi trains, AC Volvo buses, and city metro passes without fake bookings.',
+              title: 'Indian Railways & RedBus links',
+              desc: 'Compare Vande Bharat trains, AC coaches, and local metro passes without fake bookings.',
               icon: Train,
             },
             {
-              title: 'Verified Heritage & Etiquette',
-              desc: 'Temple dress codes, monument photography rules, and authentic regional dishes curated for every Indian city.',
+              title: 'Heritage & etiquette notes',
+              desc: 'Temple dress guidelines, local customs, and authentic regional dishes per city.',
               icon: Landmark,
             },
             {
-              title: 'Climate-Smart Packing Checklist',
-              desc: 'Interactive packing list tailored to desert sun, coastal humidity, or Himalayan mountain passes.',
+              title: 'Weather-aware packing list',
+              desc: 'Interactive packing checklist tailored for desert heat, coastal rain, or mountain passes.',
               icon: ShieldCheck,
             },
             {
-              title: 'Offline Travel Pass & Calendar Sync',
-              desc: 'Export an RFC 5545 .ics calendar feed, printable PDF booklet, WhatsApp summary, and statutory helplines (112/139).',
+              title: 'Offline travel pass & calendar',
+              desc: 'Download an .ics calendar file, printable PDF booklet, WhatsApp pass, and statutory helplines.',
               icon: FileDown,
             },
           ].map(feat => {
             const Icon = feat.icon;
             return (
-              <div
-                key={feat.title}
-                className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-shadow flex items-start gap-4"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#0F4C81]/10 dark:bg-sky-500/15 text-[#0F4C81] dark:text-sky-400 flex items-center justify-center shrink-0">
+              <div key={feat.title} className="flex items-start gap-4">
+                <div className="w-10 h-10 rounded-full bg-[#F7F7F7] dark:bg-zinc-800 border border-[#EBEBEB] dark:border-zinc-700 text-[#222222] dark:text-zinc-200 flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">{feat.title}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">{feat.desc}</p>
+                  <h3 className="text-sm font-bold text-[#222222] dark:text-white">{feat.title}</h3>
+                  <p className="text-xs text-[#717171] dark:text-zinc-400 mt-1 leading-relaxed">{feat.desc}</p>
                 </div>
               </div>
             );
@@ -766,45 +630,35 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 5: FINAL SCENIC TRIP CTA
+          SECTION 5: CLOSING CALL TO ACTION
           ========================================================================= */}
       <section className="pb-20 pt-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="relative rounded-3xl overflow-hidden bg-[#0A2540] text-white p-8 sm:p-14 shadow-xl">
-          <img
-            src="https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=80"
-            alt="Udaipur Lake Palace"
-            className="absolute inset-0 w-full h-full object-cover opacity-30"
-          />
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="max-w-2xl space-y-3">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-amber-400">
-                Start Your Journey
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
-                Ready to Plan Your Next Great Indian Trip?
-              </h2>
-              <p className="text-sm text-slate-200 leading-relaxed">
-                Pick your destinations, set your ₹ INR budget cap, and generate a complete, customizable travel workspace in seconds.
-              </p>
-            </div>
+        <div className="rounded-3xl bg-[#222222] dark:bg-zinc-900 text-white p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="max-w-xl space-y-2.5">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em]">
+              Ready to plan your next trip?
+            </h2>
+            <p className="text-sm text-zinc-300 leading-relaxed">
+              Choose your destinations, set your ₹ INR budget, and get a complete itinerary ready to customize.
+            </p>
+          </div>
 
-            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <Link
+              to="/trips/new"
+              className="px-7 py-3.5 rounded-full bg-[#FF385C] hover:bg-[#E00B41] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+            >
+              <span>Start a trip</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            {!user && (
               <Link
-                to="/trips/new"
-                className="px-7 py-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-extrabold text-sm shadow-lg transition-all flex items-center justify-center gap-2"
+                to="/register"
+                className="px-6 py-3.5 rounded-full border border-white/25 hover:bg-white/10 text-white font-semibold text-sm transition-colors text-center"
               >
-                <span>Start Planning Now</span>
-                <ArrowRight className="w-4 h-4" />
+                Sign up free
               </Link>
-              {!user && (
-                <Link
-                  to="/register"
-                  className="px-6 py-4 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white font-bold text-sm transition-all text-center"
-                >
-                  Create Free Account
-                </Link>
-              )}
-            </div>
+            )}
           </div>
         </div>
       </section>

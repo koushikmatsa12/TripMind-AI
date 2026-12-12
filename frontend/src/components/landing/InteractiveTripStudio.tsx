@@ -286,23 +286,22 @@ export const InteractiveTripStudio: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-lg overflow-hidden">
-      {/* Travel Planner Preview Header */}
-      <div className="p-6 sm:p-8 bg-gradient-to-r from-[#0A2540] to-[#0F4C81] text-white flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div className="rounded-3xl bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-800 shadow-[0_8px_30px_rgba(0,0,0,0.04)] overflow-hidden">
+      {/* Minimal Header Bar */}
+      <div className="px-6 sm:px-10 py-8 border-b border-[#EBEBEB] dark:border-zinc-800 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-sky-200 uppercase tracking-wider">
-            <Route className="w-4 h-4 text-amber-400" />
-            <span>Interactive Itinerary Preview</span>
-          </div>
-          <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Explore a Real Day-by-Day Plan
+          <span className="text-xs font-semibold text-[#FF385C]">
+            Sample itineraries
+          </span>
+          <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#222222] dark:text-white">
+            See a full day-by-day plan
           </h3>
-          <p className="text-xs sm:text-sm text-sky-100/85 max-w-xl">
-            Switch destinations and days to inspect travel times, monument entry fees in ₹, and heat-safe afternoon breaks.
+          <p className="text-sm text-[#717171] dark:text-zinc-400 max-w-xl">
+            Switch trips and days to explore curated Indian stops, driving times, and ₹ INR entry costs.
           </p>
         </div>
 
-        {/* Circuit Selector */}
+        {/* Clean Pill Switcher */}
         <div className="flex items-center gap-2 flex-wrap">
           {PRESETS.map(preset => {
             const isSelected = selectedPreset.id === preset.id;
@@ -313,103 +312,85 @@ export const InteractiveTripStudio: React.FC = () => {
                   setSelectedPreset(preset);
                   setActiveDayIndex(0);
                 }}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
                   isSelected
-                    ? 'bg-amber-400 text-slate-950 shadow-sm'
-                    : 'bg-white/15 text-white hover:bg-white/25'
+                    ? 'bg-[#222222] text-white border-[#222222] dark:bg-white dark:text-zinc-900 dark:border-white'
+                    : 'bg-white dark:bg-zinc-800 text-[#222222] dark:text-zinc-300 border-[#DDDDDD] dark:border-zinc-700 hover:border-[#222222]'
                 }`}
               >
-                <span>{preset.destination}</span>
-                <span className="opacity-75 font-medium">({preset.duration.split(' ')[0]}D)</span>
+                {preset.destination} · {preset.duration.split(' ')[0]}d
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Main Split Travel Workspace */}
+      {/* Two-Column Itinerary Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left Trip Overview Card (4 Cols) */}
-        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 p-6 space-y-6 bg-slate-50/70 dark:bg-slate-900/50">
-          <div className="rounded-xl overflow-hidden relative shadow-sm">
+        {/* Left Trip Card (4 Cols) */}
+        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#EBEBEB] dark:border-zinc-800 p-6 sm:p-8 space-y-6">
+          <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-[#F7F7F7] dark:bg-zinc-800">
             <img
               src={selectedPreset.heroImage}
               alt={selectedPreset.name}
-              className="w-full h-48 object-cover"
+              className="w-full h-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent flex flex-col justify-end p-4 text-white">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-amber-300">
-                {selectedPreset.origin} → {selectedPreset.destination}
-              </span>
-              <h4 className="text-lg font-extrabold">{selectedPreset.name}</h4>
-              <p className="text-xs text-slate-200">
-                {selectedPreset.state}, India · {selectedPreset.duration}
-              </p>
-            </div>
           </div>
 
-          <div className="space-y-3">
-            <div className="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
-              <div>
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Estimated Trip Cost</span>
-                <div className="text-base font-extrabold text-slate-900 dark:text-white">
-                  ₹{selectedPreset.plannedCost.toLocaleString()}{' '}
-                  <span className="text-xs font-normal text-slate-400">/ ₹{selectedPreset.budgetCap.toLocaleString()}</span>
-                </div>
-              </div>
-              <span className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
-                Under Budget
+          <div className="space-y-1">
+            <p className="text-xs font-semibold text-[#717171] dark:text-zinc-400">
+              {selectedPreset.origin} → {selectedPreset.destination} · {selectedPreset.duration}
+            </p>
+            <h4 className="text-xl font-bold text-[#222222] dark:text-white">
+              {selectedPreset.name}
+            </h4>
+          </div>
+
+          <div className="divide-y divide-[#EBEBEB] dark:divide-zinc-800 border-y border-[#EBEBEB] dark:border-zinc-800 text-xs">
+            <div className="py-3 flex items-center justify-between">
+              <span className="text-[#717171] dark:text-zinc-400">Estimated total</span>
+              <span className="font-bold text-[#222222] dark:text-white">
+                ₹{selectedPreset.plannedCost.toLocaleString()}{' '}
+                <span className="font-normal text-[#717171]">/ ₹{selectedPreset.budgetCap.toLocaleString()}</span>
               </span>
             </div>
-
-            <div className="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
-              <div>
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Weather Comfort</span>
-                <div className="text-sm font-bold text-slate-900 dark:text-white">
-                  {selectedPreset.comfortScore}/100 Comfort Score
-                </div>
-              </div>
-              <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">
-                Midday Shade
+            <div className="py-3 flex items-center justify-between">
+              <span className="text-[#717171] dark:text-zinc-400">Weather pacing</span>
+              <span className="font-semibold text-[#008A05] dark:text-emerald-400">
+                {selectedPreset.comfortScore}/100 comfort
               </span>
             </div>
-
-            <div className="p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
-              <div>
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Transit Routing</span>
-                <div className="text-sm font-bold text-slate-900 dark:text-white">
-                  Minimal Backtracking
-                </div>
-              </div>
-              <span className="text-xs font-semibold text-[#0F4C81] dark:text-sky-400">
-                OSRM Verified
+            <div className="py-3 flex items-center justify-between">
+              <span className="text-[#717171] dark:text-zinc-400">Routing</span>
+              <span className="font-semibold text-[#222222] dark:text-zinc-200">
+                Minimal backtracking
               </span>
             </div>
           </div>
 
           <button
             onClick={handleCustomizeTrip}
-            className="w-full py-3.5 px-5 rounded-xl bg-[#0F4C81] hover:bg-[#0B3A63] dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 font-bold text-xs shadow-sm transition-all flex items-center justify-center gap-2 group"
+            className="w-full py-3.5 px-5 rounded-full bg-[#FF385C] hover:bg-[#E00B41] text-white font-semibold text-xs transition-colors flex items-center justify-center gap-2 group"
           >
-            <span>Customize This Trip</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <span>Customize this trip</span>
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </button>
         </div>
 
-        {/* Right Timeline Workspace (8 Cols) */}
-        <div className="lg:col-span-8 p-6 sm:p-8 space-y-6">
-          <div className="flex items-center justify-between flex-wrap gap-3">
-            <div className="flex items-center gap-2">
+        {/* Right Day-by-Day Timeline (8 Cols) */}
+        <div className="lg:col-span-8 p-6 sm:p-10 space-y-6">
+          <div className="flex items-center justify-between border-b border-[#EBEBEB] dark:border-zinc-800 pb-3 flex-wrap gap-3">
+            <div className="flex items-center gap-6">
               {selectedPreset.days.map((day, idx) => {
                 const isActive = idx === activeDayIndex;
                 return (
                   <button
                     key={day.dayNumber}
                     onClick={() => setActiveDayIndex(idx)}
-                    className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
+                    className={`pb-3 -mb-[13px] text-sm font-semibold transition-colors ${
                       isActive
-                        ? 'bg-[#0F4C81] text-white dark:bg-sky-500 dark:text-slate-950 shadow-sm'
-                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                        ? 'text-[#222222] dark:text-white border-b-2 border-[#222222] dark:border-white'
+                        : 'text-[#717171] dark:text-zinc-400 hover:text-[#222222] dark:hover:text-white'
                     }`}
                   >
                     Day {day.dayNumber}
@@ -418,58 +399,54 @@ export const InteractiveTripStudio: React.FC = () => {
               })}
             </div>
 
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 text-xs font-semibold text-amber-800 dark:text-amber-300">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#717171] dark:text-zinc-400">
               <Sun className="w-4 h-4 text-amber-500" />
               <span>{currentDay.weather} · {currentDay.lowTemp}°–{currentDay.highTemp}°C</span>
             </div>
           </div>
 
-          <div className="p-4 rounded-xl bg-sky-50/70 dark:bg-slate-800/70 border border-sky-100 dark:border-slate-700">
-            <h5 className="font-bold text-base text-slate-900 dark:text-white">
+          <div>
+            <h5 className="text-lg font-bold text-[#222222] dark:text-white">
               {currentDay.theme}
             </h5>
-            <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 flex items-center gap-1.5">
-              <Route className="w-3.5 h-3.5 text-[#0F4C81] dark:text-sky-400" />
-              <span>{currentDay.transitSummary}</span>
+            <p className="text-xs text-[#717171] dark:text-zinc-400 mt-1">
+              {currentDay.transitSummary}
             </p>
           </div>
 
-          <div className="space-y-3">
+          <div className="divide-y divide-[#EBEBEB] dark:divide-zinc-800 border-t border-[#EBEBEB] dark:border-zinc-800">
             {currentDay.stops.map((stop, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 hover:border-[#0F4C81]/40 dark:hover:border-sky-500/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                className="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
-                <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#0F4C81]/10 dark:bg-sky-500/20 text-[#0F4C81] dark:text-sky-300 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
+                <div className="flex items-start gap-4">
+                  <div className="w-7 h-7 rounded-full bg-[#F7F7F7] dark:bg-zinc-800 border border-[#EBEBEB] dark:border-zinc-700 text-[#222222] dark:text-zinc-200 font-bold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">
                     {idx + 1}
                   </div>
-                  <div className="space-y-1">
+                  <div className="space-y-0.5">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h6 className="font-bold text-sm text-slate-900 dark:text-white">
+                      <h6 className="font-semibold text-sm text-[#222222] dark:text-white">
                         {stop.title}
                       </h6>
-                      <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold uppercase">
-                        {stop.category}
+                      <span className="text-[11px] font-medium text-[#717171] dark:text-zinc-400">
+                        · {stop.category}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                      <MapPin className="w-3 h-3 text-orange-500 shrink-0" />
-                      <span>{stop.location}</span>
+                    <p className="text-xs text-[#717171] dark:text-zinc-400">
+                      {stop.location}
                     </p>
-                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-2">
-                      <Clock className="w-3 h-3" />
-                      <span>{stop.time}</span>
+                    <p className="text-[11px] text-[#717171] dark:text-zinc-500 flex items-center gap-2 pt-0.5">
+                      <span className="font-mono">{stop.time}</span>
                       <span>·</span>
-                      <span className="text-emerald-700 dark:text-emerald-400">{stop.tag}</span>
+                      <span>{stop.tag}</span>
                     </p>
                   </div>
                 </div>
 
-                <div className="sm:text-right flex-shrink-0">
-                  <span className="text-[10px] font-semibold text-slate-400 uppercase block">Entry / Est.</span>
-                  <span className="text-sm font-extrabold text-slate-900 dark:text-white">
-                    {stop.costInr > 0 ? `₹${stop.costInr.toLocaleString()}` : 'Free Entry'}
+                <div className="sm:text-right flex-shrink-0 pl-11 sm:pl-0">
+                  <span className="text-sm font-semibold text-[#222222] dark:text-white">
+                    {stop.costInr > 0 ? `₹${stop.costInr.toLocaleString()}` : 'Free'}
                   </span>
                 </div>
               </div>

@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Lock, Mail, User, ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { BrandLogo } from '../components/brand/BrandLogo';
 
 export const RegisterPage: React.FC = () => {
   const { register } = useAuth();
@@ -35,48 +34,36 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[84vh] bg-[#F5F7FA] dark:bg-[#0B1120] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl">
-        {/* Left Scenic Travel Panel */}
-        <div className="hidden lg:flex lg:col-span-5 relative flex-col justify-between p-8 bg-[#0A2540] text-white">
+    <div className="min-h-[82vh] bg-white dark:bg-[#0F0F10] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
+      <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-[#EBEBEB] dark:border-zinc-800 shadow-[0_12px_40px_rgba(0,0,0,0.06)] bg-white dark:bg-zinc-900">
+        {/* Left Travel Photo Frame */}
+        <div className="hidden lg:block lg:col-span-5 relative bg-zinc-900">
           <img
             src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85"
             alt="Kerala Backwaters"
-            className="absolute inset-0 w-full h-full object-cover opacity-55"
+            className="absolute inset-0 w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0A2540] via-[#0A2540]/40 to-[#0A2540]/60" />
-
-          <div className="relative z-10">
-            <BrandLogo size="md" variant="light" />
-          </div>
-
-          <div className="relative z-10 space-y-3">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-semibold text-amber-300">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Free Travel Workspace</span>
-            </div>
-            <h2 className="text-2xl font-extrabold leading-snug">
-              Build collaborative Indian itineraries with your travel crew.
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-8 text-white">
+            <p className="text-xs font-medium text-white/80">Alleppey, Kerala</p>
+            <h2 className="text-xl font-bold mt-1 leading-snug">
+              Build collaborative journeys with friends and keep every rupee organized.
             </h2>
-            <p className="text-xs text-slate-200 leading-relaxed">
-              Save multiple trips, vote on stops with friends, track shared ₹ INR expenses, and export offline travel passes.
-            </p>
           </div>
         </div>
 
-        {/* Right Sign-Up Form */}
+        {/* Right Form */}
         <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center space-y-6">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#222222] dark:text-white">
               Create your account
             </h1>
-            <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
-              Start planning personalized trips across India in under a minute.
+            <p className="mt-1.5 text-sm text-[#717171] dark:text-zinc-400">
+              Start planning personalized Indian trips in seconds.
             </p>
           </div>
 
           {errorMsg && (
-            <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-semibold">
+            <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-medium">
               {errorMsg}
             </div>
           )}
@@ -84,95 +71,83 @@ export const RegisterPage: React.FC = () => {
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                  Full Name
+                <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-300 mb-1.5">
+                  Full name
                 </label>
-                <div className="relative">
-                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-                  <input
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={e => setFullName(e.target.value)}
-                    placeholder="Raj Sharma"
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
-                  />
-                </div>
+                <input
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={e => setFullName(e.target.value)}
+                  placeholder="Raj Sharma"
+                  className="w-full px-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm text-[#222222] dark:text-white focus:outline-none focus:border-[#222222] dark:focus:border-white"
+                />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-300 mb-1.5">
                   Username
                 </label>
-                <div className="relative">
-                  <span className="text-xs text-slate-400 absolute left-3.5 top-3.5 font-bold">@</span>
-                  <input
-                    type="text"
-                    required
-                    value={username}
-                    onChange={e => setUsername(e.target.value)}
-                    placeholder="rajsharma"
-                    className="w-full pl-9 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                Email Address
-              </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
                 <input
-                  type="email"
+                  type="text"
                   required
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  placeholder="raj@example.in"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
+                  value={username}
+                  onChange={e => setUsername(e.target.value)}
+                  placeholder="rajsharma"
+                  className="w-full px-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm text-[#222222] dark:text-white focus:outline-none focus:border-[#222222] dark:focus:border-white"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                Password (min. 8 characters)
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-300 mb-1.5">
+                Email
               </label>
-              <div className="relative">
-                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
-                <input
-                  type="password"
-                  required
-                  minLength={8}
-                  value={password}
-                  onChange={e => setPassword(e.target.value)}
-                  placeholder="••••••••••••"
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81]"
-                />
-              </div>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="raj@example.in"
+                className="w-full px-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm text-[#222222] dark:text-white focus:outline-none focus:border-[#222222] dark:focus:border-white"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-300 mb-1.5">
+                Password (8+ characters)
+              </label>
+              <input
+                type="password"
+                required
+                minLength={8}
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                placeholder="••••••••••••"
+                className="w-full px-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-white dark:bg-zinc-800 text-sm text-[#222222] dark:text-white focus:outline-none focus:border-[#222222] dark:focus:border-white"
+              />
             </div>
 
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-3.5 px-6 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-3.5 px-6 rounded-full bg-[#FF385C] hover:bg-[#E00B41] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              <span>{isSubmitting ? 'Creating Account...' : 'Create Free Account'}</span>
+              <span>{isSubmitting ? 'Creating account...' : 'Create account'}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </form>
 
-          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
+          <div className="pt-4 border-t border-[#EBEBEB] dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#717171] dark:text-zinc-400">
             <div>
               Already have an account?{' '}
-              <Link to="/login" className="font-bold text-[#0F4C81] dark:text-sky-400 hover:underline">
+              <Link to="/login" className="font-semibold text-[#222222] dark:text-white underline">
                 Sign in
               </Link>
             </div>
-            <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">
+            <div className="flex items-center gap-1.5 text-[#008A05] dark:text-emerald-400 font-medium">
               <ShieldCheck className="w-4 h-4" />
-              <span>Argon2id Encrypted</span>
+              <span>Argon2id protected</span>
             </div>
           </div>
         </div>

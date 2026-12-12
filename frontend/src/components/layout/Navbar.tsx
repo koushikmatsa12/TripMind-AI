@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Moon, Sun, LogOut, User as UserIcon, Menu, X, Plus, Compass } from 'lucide-react';
+import { Moon, Sun, LogOut, User as UserIcon, Menu, X, Plus } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { BrandLogo } from '../brand/BrandLogo';
@@ -32,23 +32,23 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
-        {/* Travel Brand Logo */}
+    <header className="sticky top-0 z-50 bg-white/95 dark:bg-[#0F0F10]/95 backdrop-blur-md border-b border-[#EBEBEB] dark:border-zinc-800 transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+        {/* Clean Brand Wordmark */}
         <BrandLogo size="md" variant="full" />
 
-        {/* Centered Navigation */}
-        <nav className="hidden lg:flex items-center gap-7">
+        {/* Centered Pill Navigation */}
+        <nav className="hidden lg:flex items-center gap-1">
           {[
-            { id: 'destinations', label: 'Explore Destinations' },
-            { id: 'studio', label: 'Sample Itineraries' },
-            { id: 'how-it-works', label: 'How Planning Works' },
-            { id: 'agents', label: 'Smart Features' },
+            { id: 'destinations', label: 'Explore' },
+            { id: 'studio', label: 'Itineraries' },
+            { id: 'how-it-works', label: 'How it works' },
+            { id: 'agents', label: 'Features' },
           ].map(item => (
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0F4C81] dark:hover:text-sky-400 transition-colors"
+              className="px-4 py-2 rounded-full text-sm font-medium text-[#222222] dark:text-zinc-200 hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors"
             >
               {item.label}
             </button>
@@ -57,20 +57,19 @@ export const Navbar: React.FC = () => {
           {user && (
             <Link
               to="/dashboard"
-              className="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-[#0F4C81] dark:hover:text-sky-400 transition-colors flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full text-sm font-semibold text-[#222222] dark:text-zinc-100 hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors"
             >
-              <Compass className="w-4 h-4 text-[#0F4C81] dark:text-sky-400" />
-              <span>My Trips</span>
+              My trips
             </Link>
           )}
         </nav>
 
-        {/* Right Actions */}
-        <div className="hidden sm:flex items-center gap-3">
+        {/* Right Controls */}
+        <div className="hidden sm:flex items-center gap-2.5">
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
+            className="p-2.5 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 text-[#222222] dark:text-zinc-200 transition-colors"
           >
             {theme === 'dark' ? (
               <Sun className="w-4 h-4 text-amber-400" />
@@ -80,42 +79,42 @@ export const Navbar: React.FC = () => {
           </button>
 
           {user ? (
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2">
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[#DDDDDD] dark:border-zinc-700 text-xs font-semibold text-[#222222] dark:text-zinc-100 hover:shadow-md transition-shadow"
               >
-                <UserIcon className="w-3.5 h-3.5 text-[#0F4C81] dark:text-sky-400" />
+                <UserIcon className="w-3.5 h-3.5 text-[#717171]" />
                 <span>{user.username}</span>
               </Link>
               <Link
                 to="/trips/new"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F4C81] hover:bg-[#0B3A63] dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-xs font-bold shadow-sm transition-all"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#FF385C] hover:bg-[#E00B41] text-white text-xs font-semibold transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>Plan New Trip</span>
+                <span>Start a trip</span>
               </Link>
               <button
                 onClick={handleLogout}
                 title="Sign out"
-                className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
+                className="p-2 rounded-full text-[#717171] hover:text-[#FF385C] hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors"
               >
                 <LogOut className="w-4 h-4" />
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <Link
                 to="/login"
-                className="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                className="px-4 py-2 rounded-full text-sm font-medium text-[#222222] dark:text-zinc-200 hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors"
               >
-                Sign In
+                Sign in
               </Link>
               <Link
                 to="/trips/new"
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#0F4C81] hover:bg-[#0B3A63] dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-xs font-bold shadow-sm transition-all"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#222222] hover:bg-black dark:bg-[#FF385C] dark:hover:bg-[#E00B41] text-white text-xs font-semibold transition-colors"
               >
-                <span>Plan My Trip</span>
+                <span>Start a trip</span>
               </Link>
             </div>
           )}
@@ -126,13 +125,13 @@ export const Navbar: React.FC = () => {
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
+            className="p-2 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 text-[#222222] dark:text-zinc-200"
           >
             {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="p-2 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 text-[#222222] dark:text-zinc-200"
             aria-label="Open menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -142,18 +141,18 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="sm:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-4 pt-3 pb-5 space-y-3">
+        <div className="sm:hidden border-t border-[#EBEBEB] dark:border-zinc-800 bg-white dark:bg-[#0F0F10] px-4 pt-3 pb-5 space-y-3">
           <div className="flex flex-col gap-1">
             {[
-              { id: 'destinations', label: 'Explore Destinations' },
-              { id: 'studio', label: 'Sample Itineraries' },
-              { id: 'how-it-works', label: 'How Planning Works' },
-              { id: 'agents', label: 'Smart Features' },
+              { id: 'destinations', label: 'Explore' },
+              { id: 'studio', label: 'Itineraries' },
+              { id: 'how-it-works', label: 'How it works' },
+              { id: 'agents', label: 'Features' },
             ].map(item => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="text-left px-3 py-2.5 rounded-xl text-sm font-medium text-[#222222] dark:text-zinc-200 hover:bg-[#F7F7F7] dark:hover:bg-zinc-800"
               >
                 {item.label}
               </button>
@@ -162,28 +161,28 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 rounded-lg text-sm font-semibold text-[#0F4C81] dark:text-sky-400"
+                className="px-3 py-2.5 rounded-xl text-sm font-semibold text-[#FF385C]"
               >
-                My Trips
+                My trips
               </Link>
             )}
           </div>
 
-          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
+          <div className="pt-2 border-t border-[#EBEBEB] dark:border-zinc-800 flex flex-col gap-2">
             {user ? (
               <>
                 <Link
                   to="/trips/new"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-2.5 text-center rounded-lg bg-[#0F4C81] text-white font-bold text-xs"
+                  className="w-full py-3 text-center rounded-full bg-[#FF385C] text-white font-semibold text-xs"
                 >
-                  Plan New Trip
+                  Start a trip
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="w-full py-2 text-center text-xs font-semibold text-slate-500"
+                  className="w-full py-2 text-center text-xs font-medium text-[#717171]"
                 >
-                  Sign Out
+                  Sign out
                 </button>
               </>
             ) : (
@@ -191,16 +190,16 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-2.5 text-center rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"
+                  className="w-full py-2.5 text-center rounded-full border border-[#DDDDDD] dark:border-zinc-700 text-xs font-semibold text-[#222222] dark:text-zinc-200"
                 >
-                  Sign In
+                  Sign in
                 </Link>
                 <Link
                   to="/trips/new"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-2.5 text-center rounded-lg bg-[#0F4C81] text-white font-bold text-xs"
+                  className="w-full py-3 text-center rounded-full bg-[#FF385C] text-white font-semibold text-xs"
                 >
-                  Plan My Trip
+                  Start a trip
                 </Link>
               </>
             )}
