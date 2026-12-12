@@ -1,93 +1,74 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { MapPin, Cpu, CloudRain, ShieldCheck, Heart, ArrowUpRight } from 'lucide-react';
 import { BrandLogo } from '../brand/BrandLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="no-print mt-auto border-t border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 bg-white dark:bg-tripmind-charcoal-900 py-12 text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
-          {/* Brand Info */}
-          <div className="md:col-span-2 space-y-4">
+    <footer className="no-print mt-auto border-t border-[#E5DEC9] dark:border-[#282B2E] bg-[#F8F4EC] dark:bg-[#101214] py-16 text-xs text-[#5C5953] dark:text-[#9D988E]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-[#E5DEC9] dark:border-[#282B2E]">
+          {/* Brand Colophon */}
+          <div className="md:col-span-5 space-y-4">
             <BrandLogo size="md" />
-            <p className="text-xs text-tripmind-charcoal-600 dark:text-tripmind-charcoal-300 max-w-sm leading-relaxed">
-              TripMind AI is an intelligent, multi-agent travel planning platform engineered with deterministic route optimization, verified geographic data, and automated itinerary constraint verification.
+            <p className="text-sm leading-relaxed text-[#4A4741] dark:text-[#B4AFA5] max-w-sm font-light">
+              Thoughtfully composed travel across India — pairing cultural heritage research, realistic transit timing, and transparent budgeting without invented bookings.
             </p>
-            <div className="flex flex-wrap items-center gap-2 pt-2">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-[10px] font-bold text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300">
-                <MapPin className="w-3 h-3 text-tripmind-coral" />
-                <span>OpenStreetMap & OSRM</span>
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-[10px] font-bold text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300">
-                <Cpu className="w-3 h-3 text-tripmind-yellow-600 dark:text-tripmind-yellow" />
-                <span>Google OR-Tools TSP</span>
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-[10px] font-bold text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300">
-                <CloudRain className="w-3 h-3 text-blue-500" />
-                <span>Open-Meteo Weather</span>
-              </span>
-            </div>
+            <p className="font-mono text-[11px] text-[#7D786E] dark:text-[#78746C] pt-1">
+              Data sourced from OpenStreetMap (ODbL), OSRM &amp; Open-Meteo.
+            </p>
           </div>
 
-          {/* Platform Navigation */}
-          <div>
-            <h4 className="font-bold text-xs uppercase tracking-wider text-tripmind-charcoal-900 dark:text-white mb-3">
-              Explore & Plan
+          {/* Navigation Columns */}
+          <div className="md:col-span-3 md:col-start-7">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#171715] dark:text-[#F3EFE6] mb-4">
+              Index
             </h4>
-            <ul className="space-y-2">
+            <ul className="space-y-2.5 text-[13px]">
               <li>
-                <Link to="/trips/new" className="hover:text-tripmind-coral transition-colors">
-                  Smart Trip Builder
+                <Link to="/trips/new" className="hover:text-[#B84233] dark:hover:text-[#DEB868] transition-colors">
+                  Trip Composer
                 </Link>
               </li>
               <li>
-                <a href="#destinations" className="hover:text-tripmind-coral transition-colors">
-                  Find Destinations
+                <a href="#destinations" className="hover:text-[#B84233] dark:hover:text-[#DEB868] transition-colors">
+                  Destinations
                 </a>
               </li>
               <li>
-                <a href="#how-it-works" className="hover:text-tripmind-coral transition-colors">
+                <a href="#studio" className="hover:text-[#B84233] dark:hover:text-[#DEB868] transition-colors">
+                  Field Journal
+                </a>
+              </li>
+              <li>
+                <a href="#how-it-works" className="hover:text-[#B84233] dark:hover:text-[#DEB868] transition-colors">
                   How It Works
                 </a>
               </li>
               <li>
-                <a href="#agents" className="hover:text-tripmind-coral transition-colors">
-                  AI Multi-Agent Graph
-                </a>
-              </li>
-              <li>
-                <Link to="/dashboard" className="hover:text-tripmind-coral transition-colors">
-                  User Dashboard
+                <Link to="/dashboard" className="hover:text-[#B84233] dark:hover:text-[#DEB868] transition-colors">
+                  Saved Trips
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Trust & Engineering */}
-          <div>
-            <h4 className="font-bold text-xs uppercase tracking-wider text-tripmind-charcoal-900 dark:text-white mb-3">
-              Trust & Transparency
+          {/* Provenance & Ethics */}
+          <div className="md:col-span-3">
+            <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#171715] dark:text-[#F3EFE6] mb-4">
+              Principles
             </h4>
-            <ul className="space-y-2">
-              <li className="flex items-center gap-1.5 text-tripmind-forest dark:text-emerald-400 font-semibold">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>100% Sourced Provenance</span>
-              </li>
-              <li>Zero Fabricated Bookings</li>
-              <li>Zero Synthetic Reviews</li>
-              <li>Deterministic Budget Math</li>
-              <li>Argon2id Encrypted Auth</li>
+            <ul className="space-y-2.5 text-[13px]">
+              <li>Real geographic coordinates</li>
+              <li>Honest cost estimates in INR</li>
+              <li>No fabricated hotel inventory</li>
+              <li>Climate-aware pacing</li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-6 border-t border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-tripmind-charcoal-400 text-[11px]">
-          <p>© {new Date().getFullYear()} TripMind AI. Sourced data used with attribution. Estimates clearly distinguished from verified provider inventory.</p>
-          <p className="font-semibold text-tripmind-charcoal-500 dark:text-tripmind-charcoal-300">
-            Production-Ready Final Year CSE Capstone System
-          </p>
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[11px] text-[#7D786E] dark:text-[#78746C]">
+          <p>© {new Date().getFullYear()} TripMind Atelier. Built for travelers who value realistic pacing.</p>
+          <p className="font-mono">26.9124° N, 75.7873° E — New Delhi &amp; Jaipur</p>
         </div>
       </div>
     </footer>

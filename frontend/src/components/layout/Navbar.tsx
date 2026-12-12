@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Moon, Sun, Plus, LogOut, User as UserIcon, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Moon, Sun, LogOut, User as UserIcon, Menu, X, ArrowUpRight } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { BrandLogo } from '../brand/BrandLogo';
@@ -32,134 +32,107 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header
-      className={`sticky top-0 z-50 transition-all duration-300 ${
-        isLandingPage
-          ? 'bg-white/85 dark:bg-tripmind-obsidian-950/85 backdrop-blur-xl border-b border-tripmind-charcoal-900/10 dark:border-white/10 shadow-warm-xs'
-          : 'bg-white/90 dark:bg-tripmind-charcoal-900/90 backdrop-blur-xl border-b border-tripmind-ivory-300 dark:border-tripmind-charcoal-800'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand Logo */}
-        <BrandLogo
-          size="md"
-          variant="full"
-        />
+    <header className="sticky top-0 z-50 bg-[#F8F4EC]/90 dark:bg-[#101214]/90 backdrop-blur-md border-b border-[#E5DEC9] dark:border-[#282B2E] transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+        {/* Editorial Brand Wordmark */}
+        <BrandLogo size="md" variant="full" />
 
-        {/* Desktop Centered Links */}
-        <nav className="hidden lg:flex items-center gap-7">
-          <button
-            onClick={() => scrollToSection('destinations')}
-            className="text-sm font-semibold tracking-wide text-tripmind-charcoal-800 dark:text-tripmind-charcoal-100 hover:text-tripmind-coral transition-colors"
-          >
-            Destinations
-          </button>
-          <button
-            onClick={() => scrollToSection('studio')}
-            className="text-sm font-semibold tracking-wide text-tripmind-charcoal-800 dark:text-tripmind-charcoal-100 hover:text-tripmind-coral transition-colors flex items-center gap-1"
-          >
-            <span>Live Studio</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-tripmind-coral animate-pulse" />
-          </button>
-          <button
-            onClick={() => scrollToSection('how-it-works')}
-            className="text-sm font-semibold tracking-wide text-tripmind-charcoal-800 dark:text-tripmind-charcoal-100 hover:text-tripmind-coral transition-colors"
-          >
-            How It Works
-          </button>
-          <button
-            onClick={() => scrollToSection('agents')}
-            className="text-sm font-semibold tracking-wide text-tripmind-charcoal-800 dark:text-tripmind-charcoal-100 hover:text-tripmind-coral transition-colors"
-          >
-            AI Agents
-          </button>
-          <button
-            onClick={() => scrollToSection('architecture')}
-            className="text-sm font-semibold tracking-wide text-tripmind-charcoal-800 dark:text-tripmind-charcoal-100 hover:text-tripmind-coral transition-colors"
-          >
-            About & Trust
-          </button>
+        {/* Centered Editorial Navigation */}
+        <nav className="hidden lg:flex items-center gap-8">
+          {[
+            { id: 'destinations', label: 'Destinations' },
+            { id: 'studio', label: 'Field Journal' },
+            { id: 'how-it-works', label: 'The Craft' },
+            { id: 'agents', label: 'Specialists' },
+          ].map(item => (
+            <button
+              key={item.id}
+              onClick={() => scrollToSection(item.id)}
+              className="relative py-1 text-[13px] font-medium tracking-wide text-[#3D3A34] dark:text-[#CFCAC0] hover:text-[#171715] dark:hover:text-white transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#B84233] dark:after:bg-[#DEB868] hover:after:w-full after:transition-all after:duration-300"
+            >
+              {item.label}
+            </button>
+          ))}
 
           {user && (
             <Link
               to="/dashboard"
-              className="text-sm font-semibold tracking-wide text-tripmind-charcoal-800 dark:text-tripmind-charcoal-100 hover:text-tripmind-coral transition-colors"
+              className="relative py-1 text-[13px] font-medium tracking-wide text-[#3D3A34] dark:text-[#CFCAC0] hover:text-[#171715] dark:hover:text-white transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#B84233] dark:after:bg-[#DEB868] hover:after:w-full after:transition-all after:duration-300"
             >
-              Dashboard
+              My Trips
             </Link>
           )}
         </nav>
 
-        {/* Right Action Items */}
-        <div className="hidden sm:flex items-center gap-3">
-          {/* Theme Toggle */}
+        {/* Right Actions */}
+        <div className="hidden sm:flex items-center gap-4">
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2.5 rounded-full border border-tripmind-charcoal-900/10 dark:border-white/10 hover:bg-black/5 dark:hover:bg-white/10 text-tripmind-charcoal-900 dark:text-tripmind-charcoal-100 transition-all"
+            className="p-2 rounded-full border border-[#D8D0BE] dark:border-[#2C3034] hover:border-[#171715] dark:hover:border-[#DEB868] text-[#3D3A34] dark:text-[#CFCAC0] transition-colors"
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-tripmind-yellow" />
+              <Sun className="w-4 h-4 text-[#DEB868]" />
             ) : (
-              <Moon className="w-4 h-4 text-tripmind-charcoal-900" />
+              <Moon className="w-4 h-4" />
             )}
           </button>
 
           {user ? (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-3">
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border-2 border-tripmind-charcoal-900 dark:border-tripmind-charcoal-200 text-tripmind-charcoal-900 dark:text-tripmind-charcoal-100 text-xs font-bold hover:bg-tripmind-charcoal-900 hover:text-white dark:hover:bg-white dark:hover:text-tripmind-charcoal-900 transition-all"
+                className="inline-flex items-center gap-2 px-4 py-2 border border-[#D8D0BE] dark:border-[#2C3034] text-[#171715] dark:text-[#F3EFE6] text-xs font-medium hover:border-[#171715] dark:hover:border-white transition-colors"
               >
                 <UserIcon className="w-3.5 h-3.5" />
                 <span>{user.username}</span>
               </Link>
               <Link
                 to="/trips/new"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 text-xs font-black tracking-wide shadow-warm-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] text-xs font-semibold tracking-wider uppercase hover:bg-[#B84233] dark:hover:bg-[#E7C77E] transition-colors"
               >
-                <Plus className="w-3.5 h-3.5" />
-                <span>Plan Your Trip</span>
+                <span>Plan a Journey</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
               <button
                 onClick={handleLogout}
                 title="Sign out"
-                className="p-2 rounded-full text-tripmind-charcoal-700 dark:text-tripmind-charcoal-400 hover:text-tripmind-coral transition-colors"
+                className="p-2 text-[#5C5953] dark:text-[#9D988E] hover:text-[#B84233] transition-colors"
               >
                 <LogOut className="w-4 h-4" />
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-4">
               <Link
                 to="/login"
-                className="px-4 py-2 text-xs font-bold text-tripmind-charcoal-900 dark:text-tripmind-charcoal-100 hover:underline transition-all"
+                className="text-[13px] font-medium text-[#3D3A34] dark:text-[#CFCAC0] hover:text-[#171715] dark:hover:text-white transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 to="/trips/new"
-                className="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-gold dark:text-tripmind-obsidian-950 text-xs font-black tracking-wide shadow-warm-sm hover:shadow-gold-glow hover:scale-[1.03] active:scale-[0.98] transition-all"
+                className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] text-xs font-semibold tracking-wider uppercase hover:bg-[#B84233] dark:hover:bg-[#E7C77E] transition-colors"
               >
-                <span>Plan Your Trip</span>
+                <span>Plan a Journey</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
           )}
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile Controls */}
         <div className="flex sm:hidden items-center gap-2">
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-full border border-tripmind-charcoal-900/10 dark:border-white/10 text-tripmind-charcoal-900 dark:text-tripmind-charcoal-100"
+            className="p-2 rounded-full border border-[#D8D0BE] dark:border-[#2C3034] text-[#171715] dark:text-[#F3EFE6]"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4 text-tripmind-yellow" /> : <Moon className="w-4 h-4" />}
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-[#DEB868]" /> : <Moon className="w-4 h-4" />}
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl text-tripmind-charcoal-900 dark:text-tripmind-charcoal-100 hover:bg-black/5"
+            className="p-2 text-[#171715] dark:text-[#F3EFE6]"
             aria-label="Open menu"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -169,63 +142,46 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="sm:hidden border-t border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 bg-white/95 dark:bg-tripmind-obsidian-950/95 backdrop-blur-xl px-4 pt-4 pb-6 space-y-4">
-          <div className="flex flex-col gap-2">
-            <button
-              onClick={() => scrollToSection('destinations')}
-              className="text-left py-2 text-sm font-bold text-tripmind-charcoal-900 dark:text-white"
-            >
-              Destinations
-            </button>
-            <button
-              onClick={() => scrollToSection('studio')}
-              className="text-left py-2 text-sm font-bold text-tripmind-coral dark:text-tripmind-yellow flex items-center gap-1.5"
-            >
-              <span>Live Studio</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-tripmind-coral animate-pulse" />
-            </button>
-            <button
-              onClick={() => scrollToSection('how-it-works')}
-              className="text-left py-2 text-sm font-bold text-tripmind-charcoal-900 dark:text-white"
-            >
-              How It Works
-            </button>
-            <button
-              onClick={() => scrollToSection('agents')}
-              className="text-left py-2 text-sm font-bold text-tripmind-charcoal-900 dark:text-white"
-            >
-              AI Agents
-            </button>
-            <button
-              onClick={() => scrollToSection('architecture')}
-              className="text-left py-2 text-sm font-bold text-tripmind-charcoal-900 dark:text-white"
-            >
-              About & Trust
-            </button>
+        <div className="sm:hidden border-t border-[#E5DEC9] dark:border-[#282B2E] bg-[#F8F4EC] dark:bg-[#101214] px-5 pt-4 pb-6 space-y-4">
+          <div className="flex flex-col gap-3">
+            {[
+              { id: 'destinations', label: 'Destinations' },
+              { id: 'studio', label: 'Field Journal' },
+              { id: 'how-it-works', label: 'The Craft' },
+              { id: 'agents', label: 'Specialists' },
+            ].map(item => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className="text-left py-1.5 font-serif text-xl text-[#171715] dark:text-[#F3EFE6] border-b border-[#E5DEC9]/60 dark:border-[#282B2E]"
+              >
+                {item.label}
+              </button>
+            ))}
             {user && (
               <Link
                 to="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-2 text-sm font-bold text-tripmind-charcoal-900 dark:text-white"
+                className="py-1.5 font-serif text-xl text-[#171715] dark:text-[#F3EFE6] border-b border-[#E5DEC9]/60 dark:border-[#282B2E]"
               >
-                Dashboard
+                My Trips
               </Link>
             )}
           </div>
 
-          <div className="pt-2 border-t border-black/10 dark:border-white/10 flex flex-col gap-2">
+          <div className="pt-2 flex flex-col gap-2.5">
             {user ? (
               <>
                 <Link
                   to="/trips/new"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 text-center rounded-full bg-tripmind-charcoal-900 text-white font-black text-xs"
+                  className="w-full py-3 text-center bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] font-semibold text-xs uppercase tracking-wider"
                 >
-                  Plan Your Trip
+                  Plan a Journey
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="w-full py-2.5 text-center text-xs font-bold text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300"
+                  className="w-full py-2.5 text-center text-xs font-medium text-[#5C5953] dark:text-[#9D988E]"
                 >
                   Sign Out
                 </button>
@@ -235,16 +191,16 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-2.5 text-center rounded-full border border-tripmind-charcoal-900 dark:border-white text-xs font-bold text-tripmind-charcoal-900 dark:text-white"
+                  className="w-full py-2.5 text-center border border-[#171715] dark:border-[#F3EFE6] text-xs font-medium text-[#171715] dark:text-[#F3EFE6]"
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/trips/new"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 text-center rounded-full bg-tripmind-charcoal-900 text-white font-black text-xs"
+                  className="w-full py-3 text-center bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] font-semibold text-xs uppercase tracking-wider"
                 >
-                  Plan Your Trip
+                  Plan a Journey
                 </Link>
               </>
             )}

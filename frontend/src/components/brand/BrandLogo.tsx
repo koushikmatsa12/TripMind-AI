@@ -14,79 +14,62 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
 }) => {
   const iconSizes = {
     sm: 'w-6 h-6',
-    md: 'w-8 h-8',
-    lg: 'w-10 h-10',
+    md: 'w-7 h-7',
+    lg: 'w-9 h-9',
   };
 
   const textSizes = {
-    sm: 'text-base',
-    md: 'text-xl',
-    lg: 'text-2xl',
+    sm: 'text-lg',
+    md: 'text-2xl',
+    lg: 'text-3xl',
   };
 
   const isLightOnYellow = variant === 'light-on-yellow';
 
   return (
     <Link to="/" className={`inline-flex items-center gap-2.5 group select-none ${className}`}>
-      {/* Bespoke TripMind Asterisk-Compass Emblem */}
+      {/* Fine Architectural Compass Rose Emblem */}
       <div
-        className={`relative ${iconSizes[size]} transition-transform duration-300 group-hover:rotate-45 group-hover:scale-105 flex-shrink-0 flex items-center justify-center`}
+        className={`relative ${iconSizes[size]} transition-transform duration-500 ease-out group-hover:rotate-45 flex-shrink-0 flex items-center justify-center`}
       >
         <svg
           viewBox="0 0 36 36"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full drop-shadow-sm"
+          className="w-full h-full"
         >
-          {/* Coral 8-Point Compass Asterisk Petals */}
-          <rect x="16" y="2" width="4" height="32" rx="2" fill="#E65353" />
-          <rect x="2" y="16" width="32" height="4" rx="2" fill="#E65353" />
-          <rect
-            x="6.1"
-            y="7.5"
-            width="4"
-            height="30"
-            rx="2"
-            transform="rotate(-45 6.1 7.5)"
-            fill="#E65353"
+          <circle
+            cx="18"
+            cy="18"
+            r="16"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            className="text-tripmind-charcoal-900/25 dark:text-white/25"
           />
-          <rect
-            x="27.3"
-            y="4.7"
-            width="4"
-            height="30"
-            rx="2"
-            transform="rotate(45 27.3 4.7)"
-            fill="#E65353"
+          <path
+            d="M18 3L20.8 15.2L33 18L20.8 20.8L18 33L15.2 20.8L3 18L15.2 15.2L18 3Z"
+            fill="#B84233"
           />
-          {/* Center Golden Core */}
-          <circle cx="18" cy="18" r="4.5" fill="#F5BE38" stroke="#FFFFFF" strokeWidth="1.5" />
+          <circle cx="18" cy="18" r="2.6" fill="#F8F4EC" />
         </svg>
       </div>
 
       {variant !== 'mark-only' && (
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-baseline gap-1.5">
           <span
-            className={`font-black tracking-tight ${textSizes[size]} ${
+            className={`font-serif font-semibold tracking-tight ${textSizes[size]} ${
               isLightOnYellow
                 ? 'text-tripmind-charcoal-900'
-                : 'text-tripmind-charcoal-900 dark:text-tripmind-charcoal-50'
+                : 'text-tripmind-charcoal-900 dark:text-tripmind-ivory-50'
             }`}
           >
             TripMind
           </span>
-          <span
-            className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full ${
-              isLightOnYellow
-                ? 'bg-tripmind-charcoal-900 text-tripmind-yellow-300'
-                : 'bg-tripmind-yellow text-tripmind-charcoal-900'
-            }`}
-          >
-            AI
+          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-tripmind-coral dark:text-tripmind-gold font-medium">
+            atelier
           </span>
         </div>
       )}
     </Link>
   );
 };
-
