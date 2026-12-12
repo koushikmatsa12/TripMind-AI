@@ -7,12 +7,32 @@ import {
   Users,
   MapPin,
   Trash2,
-  ArrowUpRight,
+  ChevronRight,
   Search,
+  Wallet,
+  PlaneTakeoff,
 } from 'lucide-react';
 import { api } from '../services/api';
 import { Trip } from '../types';
 import { useAuth } from '../context/AuthContext';
+
+const DESTINATION_COVERS: Array<{ match: string; url: string }> = [
+  { match: 'jaipur', url: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80' },
+  { match: 'varanasi', url: '/images/varanasi-ghats.jpg' },
+  { match: 'goa', url: 'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80' },
+  { match: 'kerala', url: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80' },
+  { match: 'munnar', url: 'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80' },
+  { match: 'agra', url: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80' },
+  { match: 'delhi', url: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80' },
+  { match: 'udaipur', url: 'https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=800&q=80' },
+  { match: 'ladakh', url: 'https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80' },
+];
+
+const getCoverImage = (trip: Trip): string => {
+  const destText = `${trip.title} ${trip.destinations.map(d => d.name).join(' ')}`.toLowerCase();
+  const hit = DESTINATION_COVERS.find(c => destText.includes(c.match));
+  return hit ? hit.url : DESTINATION_COVERS[0].url;
+};
 
 export const DashboardPage: React.FC = () => {
   const { user } = useAuth();
@@ -64,78 +84,70 @@ export const DashboardPage: React.FC = () => {
   const upcomingCount = trips.filter(t => t.status === 'upcoming' || t.status === 'active').length;
 
   return (
-    <div className="max-w-7xl mx-auto py-12 px-5 sm:px-8 space-y-12">
-      {/* Editorial Traveler Folio Header */}
-      <div className="pb-10 border-b border-[#E5DEC9] dark:border-[#282B2E] flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-        <div className="space-y-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B84233] dark:text-[#DEB868]">
-            Personal Travel Folio
-          </p>
-          <h1 className="font-serif text-4xl sm:text-5xl font-normal tracking-tight text-[#171715] dark:text-[#F3EFE6]">
-            Welcome back, <span className="italic">{user?.full_name || user?.username || 'Traveler'}.</span>
-          </h1>
-          <p className="text-sm text-[#5C5953] dark:text-[#9D988E] max-w-xl font-light">
-            Review upcoming departures, refine your daily schedules, and manage shared budgets across your saved journeys.
-          </p>
+    <div className="max-w-7xl mx-auto py-10 px-4 sm:px-6 lg:px-8 space-y-8">
+      {/* Ocean Cobalt Traveler Command Banner */}
+      <div className="rounded-3xl bg-gradient-to-r from-[#0A2540] to-[#0F4C81] text-white p-8 sm:p-10 shadow-lg">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold">
+              <PlaneTakeoff className="w-3.5 h-3.5" />
+              <span>My Travel Hub</span>
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-extrabold mt-3 tracking-tight">
+              Welcome back, {user?.full_name || user?.username || 'Traveler'}
+            </h1>
+            <p className="text-sm text-sky-100/85 mt-1.5 max-w-xl">
+              Manage your saved Indian itineraries, inspect transport &amp; stay options, and coordinate group expenses.
+            </p>
+          </div>
+
+          <Link
+            to="/trips/new"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-extrabold text-sm shadow-md transition-all self-start md:self-auto"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Plan New Trip</span>
+          </Link>
         </div>
 
-        <Link
-          to="/trips/new"
-          className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#B84233] dark:hover:bg-[#E7C77E] transition-colors self-start lg:self-auto"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Compose New Journey</span>
-        </Link>
-      </div>
-
-      {/* Hairline Ledger Metrics */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#D8D0BE] dark:border-[#2C3034] bg-[#FFFDF9] dark:bg-[#15181B]">
-        <div className="p-6 border-r border-b border-[#D8D0BE] dark:border-[#2C3034]">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7D786E] dark:text-[#9D988E]">
-            Saved Folios
-          </span>
-          <div className="font-serif text-4xl text-[#171715] dark:text-[#F3EFE6] mt-2">
-            {trips.length}
+        {/* Metrics Strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 pt-6 border-t border-white/15">
+          <div>
+            <span className="text-xs text-sky-200 font-semibold">Saved Trips</span>
+            <div className="text-2xl font-extrabold mt-0.5">{trips.length}</div>
           </div>
-        </div>
-        <div className="p-6 border-r border-b border-[#D8D0BE] dark:border-[#2C3034]">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7D786E] dark:text-[#9D988E]">
-            Upcoming &amp; Active
-          </span>
-          <div className="font-serif text-4xl text-[#171715] dark:text-[#F3EFE6] mt-2">
-            {upcomingCount}
+          <div>
+            <span className="text-xs text-sky-200 font-semibold">Upcoming &amp; Active</span>
+            <div className="text-2xl font-extrabold mt-0.5">{upcomingCount}</div>
           </div>
-        </div>
-        <div className="p-6 border-r border-b border-[#D8D0BE] dark:border-[#2C3034]">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7D786E] dark:text-[#9D988E]">
-            Days Curated
-          </span>
-          <div className="font-serif text-4xl text-[#171715] dark:text-[#F3EFE6] mt-2">
-            {totalDays}
+          <div>
+            <span className="text-xs text-sky-200 font-semibold">Days Planned</span>
+            <div className="text-2xl font-extrabold mt-0.5">{totalDays}</div>
           </div>
-        </div>
-        <div className="p-6 border-r border-b border-[#D8D0BE] dark:border-[#2C3034]">
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#7D786E] dark:text-[#9D988E]">
-            Budget Allocated
-          </span>
-          <div className="font-serif text-3xl sm:text-4xl text-[#171715] dark:text-[#F3EFE6] mt-2">
-            {trips.some(t => t.currency === 'INR') || trips.length === 0 ? '₹' : '$'}
-            {totalBudgetManaged.toLocaleString()}
+          <div>
+            <span className="text-xs text-sky-200 font-semibold">Total Budgets</span>
+            <div className="text-2xl font-extrabold mt-0.5 flex items-center gap-1.5">
+              <Wallet className="w-5 h-5 text-amber-400" />
+              <span>
+                {trips.some(t => t.currency === 'INR') || trips.length === 0 ? '₹' : '$'}
+                {totalBudgetManaged.toLocaleString()}
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* Filter Tabs & Search */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#E5DEC9] dark:border-[#282B2E] pb-4">
-        <div className="flex items-center gap-6 overflow-x-auto text-xs">
+      {/* Filter & Search Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
           {['all', 'upcoming', 'active', 'draft', 'completed'].map(status => (
             <button
               key={status}
               onClick={() => setStatusFilter(status)}
-              className={`capitalize pb-1 whitespace-nowrap transition-colors ${
+              className={`px-4 py-2 rounded-xl text-xs font-bold capitalize transition-all border ${
                 statusFilter === status
-                  ? 'text-[#171715] dark:text-[#F3EFE6] font-semibold border-b border-[#B84233] dark:border-[#DEB868]'
-                  : 'text-[#7D786E] dark:text-[#9D988E] hover:text-[#171715] dark:hover:text-white'
+                  ? 'bg-[#0F4C81] text-white border-[#0F4C81] dark:bg-sky-500 dark:text-slate-950 dark:border-sky-500 shadow-sm'
+                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-[#0F4C81]/50'
               }`}
             >
               {status}
@@ -143,113 +155,120 @@ export const DashboardPage: React.FC = () => {
           ))}
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-5">
+        <div className="flex items-center gap-3">
           <div className="relative">
-            <Search className="w-3.5 h-3.5 text-[#7D786E] absolute left-0 top-2" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             <input
               type="text"
-              placeholder="Filter by city or title..."
+              placeholder="Filter trips or cities..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="pl-5 pr-2 py-1 bg-transparent border-b border-[#D8D0BE] dark:border-[#2C3034] focus:border-[#171715] dark:focus:border-[#DEB868] text-xs text-[#171715] dark:text-[#F3EFE6] focus:outline-none w-48 sm:w-56"
+              className="pl-9 pr-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0F4C81] w-52 sm:w-60"
             />
           </div>
-          <span className="font-mono text-[11px] text-[#7D786E] dark:text-[#9D988E]">
-            {filteredTrips.length} / {trips.length}
+          <span className="text-xs font-semibold text-slate-400">
+            {filteredTrips.length} of {trips.length}
           </span>
         </div>
       </div>
 
-      {/* Trips Architectural Grid */}
+      {/* Trips Photo Cards Grid */}
       {isLoading ? (
-        <div className="py-24 text-center text-xs text-[#7D786E] flex flex-col items-center gap-3">
-          <Compass className="w-7 h-7 animate-spin text-[#B84233] dark:text-[#DEB868]" />
-          <span className="font-mono uppercase tracking-widest">Retrieving saved folios...</span>
+        <div className="py-24 text-center text-xs text-slate-500 flex flex-col items-center gap-2">
+          <Compass className="w-8 h-8 animate-spin text-[#0F4C81]" />
+          <span className="font-bold">Loading your trips...</span>
         </div>
       ) : filteredTrips.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTrips.map(trip => (
             <div
               key={trip.id}
               onClick={() => navigate(`/trips/${trip.id}`)}
-              className="group p-7 bg-[#FFFDF9] dark:bg-[#15181B] border border-[#D8D0BE] dark:border-[#2C3034] hover:border-[#B84233] dark:hover:border-[#DEB868] shadow-warm-sm transition-colors cursor-pointer flex flex-col justify-between"
+              className="group rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all cursor-pointer flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#E5DEC9] dark:border-[#282B2E]">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#B84233] dark:text-[#DEB868]">
-                    {trip.status}
-                  </span>
+                <div className="relative h-44 overflow-hidden bg-slate-200 dark:bg-slate-800">
+                  <img
+                    src={getCoverImage(trip)}
+                    alt={trip.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-black/20" />
 
-                  <button
-                    onClick={e => handleDeleteTrip(e, trip.id)}
-                    className="p-1 text-[#9D988E] hover:text-[#B84233] transition-colors"
-                    title="Delete trip"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                    <span className="px-2.5 py-1 rounded-lg bg-white/95 dark:bg-slate-900/90 text-[#0F4C81] dark:text-sky-400 text-[10px] font-extrabold uppercase tracking-wider shadow-sm">
+                      {trip.status}
+                    </span>
+
+                    <button
+                      onClick={e => handleDeleteTrip(e, trip.id)}
+                      className="p-1.5 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-500 hover:text-rose-600 transition-colors shadow-sm"
+                      title="Delete trip"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="absolute bottom-3 left-3 right-3 text-white">
+                    <h3 className="font-extrabold text-lg leading-snug line-clamp-1">{trip.title}</h3>
+                  </div>
                 </div>
 
-                <h3 className="font-serif text-2xl text-[#171715] dark:text-[#F3EFE6] group-hover:text-[#B84233] dark:group-hover:text-[#DEB868] transition-colors mt-4 line-clamp-1">
-                  {trip.title}
-                </h3>
-
-                <div className="space-y-2 mt-4 text-xs text-[#5C5953] dark:text-[#9D988E]">
-                  <div className="flex items-center gap-2 font-medium text-[#171715] dark:text-[#CFCAC0]">
-                    <MapPin className="w-3.5 h-3.5 text-[#B84233] dark:text-[#DEB868]" />
+                <div className="p-5 space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                  <div className="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
+                    <MapPin className="w-3.5 h-3.5 text-orange-500" />
                     <span>
                       {trip.origin.name} → {trip.destinations.map(d => d.name).join(', ')}
                     </span>
                   </div>
-
-                  <div className="flex items-center gap-2 font-mono text-[11px]">
-                    <Calendar className="w-3.5 h-3.5 text-[#7D786E]" />
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-3.5 h-3.5 text-slate-400" />
                     <span>
-                      {trip.start_date} · {trip.duration_days} days
+                      {trip.start_date} ({trip.duration_days} days)
                     </span>
                   </div>
-
-                  <div className="flex items-center gap-2 font-mono text-[11px]">
-                    <Users className="w-3.5 h-3.5 text-[#7D786E]" />
-                    <span>{trip.travelers_count} guest(s)</span>
+                  <div className="flex items-center gap-2">
+                    <Users className="w-3.5 h-3.5 text-slate-400" />
+                    <span>{trip.travelers_count} traveler(s)</span>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-[#E5DEC9] dark:border-[#282B2E] flex items-center justify-between">
+              <div className="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/60 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#7D786E] block">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400 block">
                     Budget Cap
                   </span>
-                  <div className="font-serif text-xl text-[#171715] dark:text-[#F3EFE6]">
+                  <div className="text-sm font-extrabold text-slate-900 dark:text-white">
                     {trip.currency === 'INR' ? '₹' : '$'}
                     {trip.total_budget?.toLocaleString()}{' '}
-                    <span className="font-mono text-[10px] text-[#7D786E]">{trip.currency}</span>
+                    <span className="text-[10px] font-normal text-slate-400">{trip.currency}</span>
                   </div>
                 </div>
 
-                <span className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#171715] dark:text-[#DEB868] group-hover:translate-x-1 transition-transform">
-                  <span>Open</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                <span className="inline-flex items-center gap-1 text-xs font-bold text-[#0F4C81] dark:text-sky-400 group-hover:translate-x-1 transition-transform">
+                  <span>Open Itinerary</span>
+                  <ChevronRight className="w-4 h-4" />
                 </span>
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="py-20 text-center bg-[#FFFDF9] dark:bg-[#15181B] border border-[#D8D0BE] dark:border-[#2C3034] p-10 space-y-4">
-          <Compass className="w-7 h-7 text-[#B84233] dark:text-[#DEB868] mx-auto" />
-          <h3 className="font-serif text-3xl text-[#171715] dark:text-[#F3EFE6]">
-            Your travel folio is empty.
-          </h3>
-          <p className="text-sm text-[#5C5953] dark:text-[#9D988E] max-w-md mx-auto font-light">
-            Start with an Indian destination and your budget ceiling to generate a realistic day-by-day itinerary.
+        <div className="py-20 text-center rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 space-y-4">
+          <div className="w-12 h-12 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-[#0F4C81] dark:text-sky-400 flex items-center justify-center mx-auto">
+            <Compass className="w-6 h-6" />
+          </div>
+          <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">No Trips Yet</h3>
+          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+            Ready for your next Indian getaway? Pick a destination and let TripMind build your day-by-day plan.
           </p>
           <Link
             to="/trips/new"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] text-xs font-semibold uppercase tracking-[0.14em] hover:bg-[#B84233] transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#0F4C81] text-white font-bold text-xs shadow-sm"
           >
             <Plus className="w-4 h-4" />
-            <span>Plan First Journey</span>
+            <span>Plan Your First Trip</span>
           </Link>
         </div>
       )}

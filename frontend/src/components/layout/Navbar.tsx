@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Moon, Sun, LogOut, User as UserIcon, Menu, X, ArrowUpRight } from 'lucide-react';
+import { Moon, Sun, LogOut, User as UserIcon, Menu, X, Plus, Compass } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { BrandLogo } from '../brand/BrandLogo';
@@ -32,23 +32,23 @@ export const Navbar: React.FC = () => {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F8F4EC]/90 dark:bg-[#101214]/90 backdrop-blur-md border-b border-[#E5DEC9] dark:border-[#282B2E] transition-colors duration-200">
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-        {/* Editorial Brand Wordmark */}
+    <header className="sticky top-0 z-50 bg-white/95 dark:bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm transition-colors duration-200">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
+        {/* Travel Brand Logo */}
         <BrandLogo size="md" variant="full" />
 
-        {/* Centered Editorial Navigation */}
-        <nav className="hidden lg:flex items-center gap-8">
+        {/* Centered Navigation */}
+        <nav className="hidden lg:flex items-center gap-7">
           {[
-            { id: 'destinations', label: 'Destinations' },
-            { id: 'studio', label: 'Field Journal' },
-            { id: 'how-it-works', label: 'The Craft' },
-            { id: 'agents', label: 'Specialists' },
+            { id: 'destinations', label: 'Explore Destinations' },
+            { id: 'studio', label: 'Sample Itineraries' },
+            { id: 'how-it-works', label: 'How Planning Works' },
+            { id: 'agents', label: 'Smart Features' },
           ].map(item => (
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className="relative py-1 text-[13px] font-medium tracking-wide text-[#3D3A34] dark:text-[#CFCAC0] hover:text-[#171715] dark:hover:text-white transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#B84233] dark:after:bg-[#DEB868] hover:after:w-full after:transition-all after:duration-300"
+              className="text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0F4C81] dark:hover:text-sky-400 transition-colors"
             >
               {item.label}
             </button>
@@ -57,65 +57,65 @@ export const Navbar: React.FC = () => {
           {user && (
             <Link
               to="/dashboard"
-              className="relative py-1 text-[13px] font-medium tracking-wide text-[#3D3A34] dark:text-[#CFCAC0] hover:text-[#171715] dark:hover:text-white transition-colors after:absolute after:bottom-0 after:left-0 after:h-[1px] after:w-0 after:bg-[#B84233] dark:after:bg-[#DEB868] hover:after:w-full after:transition-all after:duration-300"
+              className="text-sm font-semibold text-slate-700 dark:text-slate-200 hover:text-[#0F4C81] dark:hover:text-sky-400 transition-colors flex items-center gap-1.5"
             >
-              My Trips
+              <Compass className="w-4 h-4 text-[#0F4C81] dark:text-sky-400" />
+              <span>My Trips</span>
             </Link>
           )}
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden sm:flex items-center gap-4">
+        <div className="hidden sm:flex items-center gap-3">
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-full border border-[#D8D0BE] dark:border-[#2C3034] hover:border-[#171715] dark:hover:border-[#DEB868] text-[#3D3A34] dark:text-[#CFCAC0] transition-colors"
+            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-[#DEB868]" />
+              <Sun className="w-4 h-4 text-amber-400" />
             ) : (
               <Moon className="w-4 h-4" />
             )}
           </button>
 
           {user ? (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               <Link
                 to="/dashboard"
-                className="inline-flex items-center gap-2 px-4 py-2 border border-[#D8D0BE] dark:border-[#2C3034] text-[#171715] dark:text-[#F3EFE6] text-xs font-medium hover:border-[#171715] dark:hover:border-white transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
               >
-                <UserIcon className="w-3.5 h-3.5" />
+                <UserIcon className="w-3.5 h-3.5 text-[#0F4C81] dark:text-sky-400" />
                 <span>{user.username}</span>
               </Link>
               <Link
                 to="/trips/new"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] text-xs font-semibold tracking-wider uppercase hover:bg-[#B84233] dark:hover:bg-[#E7C77E] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#0F4C81] hover:bg-[#0B3A63] dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-xs font-bold shadow-sm transition-all"
               >
-                <span>Plan a Journey</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <Plus className="w-3.5 h-3.5" />
+                <span>Plan New Trip</span>
               </Link>
               <button
                 onClick={handleLogout}
                 title="Sign out"
-                className="p-2 text-[#5C5953] dark:text-[#9D988E] hover:text-[#B84233] transition-colors"
+                className="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors"
               >
                 <LogOut className="w-4 h-4" />
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <Link
                 to="/login"
-                className="text-[13px] font-medium text-[#3D3A34] dark:text-[#CFCAC0] hover:text-[#171715] dark:hover:text-white transition-colors"
+                className="px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
               >
                 Sign In
               </Link>
               <Link
                 to="/trips/new"
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] text-xs font-semibold tracking-wider uppercase hover:bg-[#B84233] dark:hover:bg-[#E7C77E] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#0F4C81] hover:bg-[#0B3A63] dark:bg-sky-500 dark:hover:bg-sky-400 text-white dark:text-slate-950 text-xs font-bold shadow-sm transition-all"
               >
-                <span>Plan a Journey</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
+                <span>Plan My Trip</span>
               </Link>
             </div>
           )}
@@ -126,34 +126,34 @@ export const Navbar: React.FC = () => {
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2 rounded-full border border-[#D8D0BE] dark:border-[#2C3034] text-[#171715] dark:text-[#F3EFE6]"
+            className="p-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4 text-[#DEB868]" /> : <Moon className="w-4 h-4" />}
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4" />}
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 text-[#171715] dark:text-[#F3EFE6]"
+            className="p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
             aria-label="Open menu"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="sm:hidden border-t border-[#E5DEC9] dark:border-[#282B2E] bg-[#F8F4EC] dark:bg-[#101214] px-5 pt-4 pb-6 space-y-4">
-          <div className="flex flex-col gap-3">
+        <div className="sm:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0F172A] px-4 pt-3 pb-5 space-y-3">
+          <div className="flex flex-col gap-1">
             {[
-              { id: 'destinations', label: 'Destinations' },
-              { id: 'studio', label: 'Field Journal' },
-              { id: 'how-it-works', label: 'The Craft' },
-              { id: 'agents', label: 'Specialists' },
+              { id: 'destinations', label: 'Explore Destinations' },
+              { id: 'studio', label: 'Sample Itineraries' },
+              { id: 'how-it-works', label: 'How Planning Works' },
+              { id: 'agents', label: 'Smart Features' },
             ].map(item => (
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-left py-1.5 font-serif text-xl text-[#171715] dark:text-[#F3EFE6] border-b border-[#E5DEC9]/60 dark:border-[#282B2E]"
+                className="text-left px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800"
               >
                 {item.label}
               </button>
@@ -162,26 +162,26 @@ export const Navbar: React.FC = () => {
               <Link
                 to="/dashboard"
                 onClick={() => setMobileMenuOpen(false)}
-                className="py-1.5 font-serif text-xl text-[#171715] dark:text-[#F3EFE6] border-b border-[#E5DEC9]/60 dark:border-[#282B2E]"
+                className="px-3 py-2 rounded-lg text-sm font-semibold text-[#0F4C81] dark:text-sky-400"
               >
                 My Trips
               </Link>
             )}
           </div>
 
-          <div className="pt-2 flex flex-col gap-2.5">
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-col gap-2">
             {user ? (
               <>
                 <Link
                   to="/trips/new"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 text-center bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] font-semibold text-xs uppercase tracking-wider"
+                  className="w-full py-2.5 text-center rounded-lg bg-[#0F4C81] text-white font-bold text-xs"
                 >
-                  Plan a Journey
+                  Plan New Trip
                 </Link>
                 <button
                   onClick={handleLogout}
-                  className="w-full py-2.5 text-center text-xs font-medium text-[#5C5953] dark:text-[#9D988E]"
+                  className="w-full py-2 text-center text-xs font-semibold text-slate-500"
                 >
                   Sign Out
                 </button>
@@ -191,16 +191,16 @@ export const Navbar: React.FC = () => {
                 <Link
                   to="/login"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-2.5 text-center border border-[#171715] dark:border-[#F3EFE6] text-xs font-medium text-[#171715] dark:text-[#F3EFE6]"
+                  className="w-full py-2.5 text-center rounded-lg border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200"
                 >
                   Sign In
                 </Link>
                 <Link
                   to="/trips/new"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full py-3 text-center bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] font-semibold text-xs uppercase tracking-wider"
+                  className="w-full py-2.5 text-center rounded-lg bg-[#0F4C81] text-white font-bold text-xs"
                 >
-                  Plan a Journey
+                  Plan My Trip
                 </Link>
               </>
             )}

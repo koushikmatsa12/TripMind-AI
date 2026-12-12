@@ -4,25 +4,27 @@
 
 @layer base {
   :root {
-    --bg-canvas: #F8F4EC;
-    --text-primary: #171715;
-    --text-muted: #5C5953;
-    --card-surface: #FFFDF9;
-    --card-border: #E5DEC9;
-    --accent-gold: #C89B3C;
-    --accent-coral: #B84233;
-    --accent-forest: #34523D;
+    --bg-canvas: #F5F7FA;
+    --text-primary: #0F172A;
+    --text-muted: #64748B;
+    --card-surface: #FFFFFF;
+    --card-border: #E2E8F0;
+    --accent-gold: #F59E0B;
+    --accent-coral: #EA580C;
+    --accent-forest: #059669;
+    --accent-ocean: #0F4C81;
   }
 
   .dark {
-    --bg-canvas: #101214;
-    --text-primary: #F3EFE6;
-    --text-muted: #9D988E;
-    --card-surface: #171A1D;
-    --card-border: #282B2E;
-    --accent-gold: #DEB868;
-    --accent-coral: #D96452;
-    --accent-forest: #6B9477;
+    --bg-canvas: #0B1120;
+    --text-primary: #F8FAFC;
+    --text-muted: #94A3B8;
+    --card-surface: #111827;
+    --card-border: #1E293B;
+    --accent-gold: #FBBF24;
+    --accent-coral: #FB923C;
+    --accent-forest: #34D399;
+    --accent-ocean: #38BDF8;
   }
 
   body {

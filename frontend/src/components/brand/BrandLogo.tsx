@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 interface BrandLogoProps {
   className?: string;
-  variant?: 'full' | 'mark-only' | 'light-on-yellow';
+  variant?: 'full' | 'mark-only' | 'light-on-yellow' | 'light';
   size?: 'sm' | 'md' | 'lg';
 }
 
@@ -13,60 +13,52 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   size = 'md',
 }) => {
   const iconSizes = {
-    sm: 'w-6 h-6',
-    md: 'w-7 h-7',
-    lg: 'w-9 h-9',
+    sm: 'w-7 h-7',
+    md: 'w-8 h-8',
+    lg: 'w-10 h-10',
   };
 
   const textSizes = {
-    sm: 'text-lg',
-    md: 'text-2xl',
-    lg: 'text-3xl',
+    sm: 'text-base',
+    md: 'text-xl',
+    lg: 'text-2xl',
   };
 
-  const isLightOnYellow = variant === 'light-on-yellow';
+  const isLightText = variant === 'light';
 
   return (
     <Link to="/" className={`inline-flex items-center gap-2.5 group select-none ${className}`}>
-      {/* Fine Architectural Compass Rose Emblem */}
+      {/* Modern Travel Route & Compass Pin Emblem */}
       <div
-        className={`relative ${iconSizes[size]} transition-transform duration-500 ease-out group-hover:rotate-45 flex-shrink-0 flex items-center justify-center`}
+        className={`relative ${iconSizes[size]} rounded-xl bg-gradient-to-br from-[#0F4C81] to-[#1D6FA5] text-white shadow-sm flex-shrink-0 flex items-center justify-center transition-transform duration-300 group-hover:scale-105`}
       >
         <svg
-          viewBox="0 0 36 36"
+          viewBox="0 0 24 24"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full"
+          className="w-5 h-5"
         >
-          <circle
-            cx="18"
-            cy="18"
-            r="16"
-            stroke="currentColor"
-            strokeWidth="1.25"
-            className="text-tripmind-charcoal-900/25 dark:text-white/25"
-          />
           <path
-            d="M18 3L20.8 15.2L33 18L20.8 20.8L18 33L15.2 20.8L3 18L15.2 15.2L18 3Z"
-            fill="#B84233"
+            d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z"
+            stroke="white"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
           />
-          <circle cx="18" cy="18" r="2.6" fill="#F8F4EC" />
+          <circle cx="12" cy="10" r="2.5" fill="#F59E0B" />
         </svg>
       </div>
 
       {variant !== 'mark-only' && (
-        <div className="flex items-baseline gap-1.5">
+        <div className="flex items-center gap-1">
           <span
-            className={`font-serif font-semibold tracking-tight ${textSizes[size]} ${
-              isLightOnYellow
-                ? 'text-tripmind-charcoal-900'
-                : 'text-tripmind-charcoal-900 dark:text-tripmind-ivory-50'
+            className={`font-extrabold tracking-tight ${textSizes[size]} ${
+              isLightText
+                ? 'text-white'
+                : 'text-slate-900 dark:text-white'
             }`}
           >
-            TripMind
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-tripmind-coral dark:text-tripmind-gold font-medium">
-            atelier
+            Trip<span className="text-[#0F4C81] dark:text-sky-400">Mind</span>
           </span>
         </div>
       )}
