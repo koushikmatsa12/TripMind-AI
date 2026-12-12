@@ -58,7 +58,10 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
                 : 'text-slate-900 dark:text-white'
             }`}
           >
-            Trip<span className="text-[#0F4C81] dark:text-sky-400">Mind</span>
+            Trip
+            <span className={isLightText ? 'text-sky-300' : 'text-[#0F4C81] dark:text-sky-400'}>
+              Mind
+            </span>
           </span>
         </div>
       )}

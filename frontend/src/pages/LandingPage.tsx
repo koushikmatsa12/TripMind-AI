@@ -260,7 +260,7 @@ export const LandingPage: React.FC = () => {
           <img
             src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1800&q=85"
             alt="Explore Incredible India"
-            className="w-full h-full object-cover object-center opacity-80"
+            className="absolute inset-0 w-full h-full object-cover object-center opacity-85"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#0A2540]/75 via-[#0A2540]/45 to-[#0A2540]/90" />
 
@@ -537,7 +537,6 @@ export const LandingPage: React.FC = () => {
                         src={dest.imageUrl}
                         alt={`${dest.name}, ${dest.region}`}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        loading="lazy"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-black/20" />
 
