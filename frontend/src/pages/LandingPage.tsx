@@ -208,18 +208,18 @@ export const LandingPage: React.FC = () => {
       {/* =========================================================================
           HERO — EDITORIAL ASYMMETRIC MAGAZINE SPREAD
           ========================================================================= */}
-      <section className="border-b border-[#E5DEC9] dark:border-[#282B2E]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-16 lg:py-16">
+      <section className="paper-grain border-b border-[#E5DEC9] dark:border-[#282B2E]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 pb-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Editorial Column (7 cols) */}
-            <div className="lg:col-span-7 space-y-8">
+            <div className="lg:col-span-7 space-y-8 animate-fade-up">
               <div className="flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#7D786E] dark:text-[#9D988E]">
-                <span>India Edition</span>
+                <span>India Edition · Vol. IV</span>
                 <span className="h-[1px] w-10 bg-[#D8D0BE] dark:bg-[#2C3034]" />
                 <span>Real Routes · Honest Budgets</span>
               </div>
 
-              <h1 className="font-serif text-5xl sm:text-6xl xl:text-[74px] font-normal tracking-[-0.02em] leading-[0.98] text-[#171715] dark:text-[#F3EFE6]">
+              <h1 className="font-serif text-5xl sm:text-6xl xl:text-[78px] font-normal tracking-[-0.02em] leading-[0.96] text-[#171715] dark:text-[#F3EFE6]">
                 Travel India with <br />
                 <span className="italic text-[#B84233] dark:text-[#DEB868]">quiet precision.</span>
               </h1>
@@ -341,12 +341,13 @@ export const LandingPage: React.FC = () => {
 
               {/* Understated Quick Destination Links */}
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#5C5953] dark:text-[#9D988E]">
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em]">Quick start:</span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em]">Live Preview:</span>
                 {[
                   { idx: 0, label: 'Jaipur', budget: 35000 },
                   { idx: 1, label: 'Varanasi', budget: 25000 },
                   { idx: 2, label: 'Goa', budget: 40000 },
                   { idx: 3, label: 'Munnar & Alleppey', budget: 45000 },
+                  { idx: 6, label: 'Udaipur', budget: 42000 },
                   { idx: 7, label: 'Leh & Ladakh', budget: 60000 },
                 ].map(item => (
                   <button
@@ -368,38 +369,86 @@ export const LandingPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Editorial Photographic Frame (5 cols) */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative bg-[#ECE5D5] dark:bg-[#171A1D] p-3 border border-[#D8D0BE] dark:border-[#2C3034]">
-                <div className="aspect-[4/5] overflow-hidden">
+            {/* Right Living Editorial Lookbook Frame (5 cols) */}
+            <div className="lg:col-span-5 relative animate-fade-up">
+              <div className="relative bg-[#ECE5D5] dark:bg-[#171A1D] p-3 border border-[#D8D0BE] dark:border-[#2C3034] shadow-warm-md">
+                <div
+                  onClick={() => handlePlanDestination(selectedHeroDest)}
+                  className="aspect-[4/5] overflow-hidden cursor-pointer relative group"
+                >
                   <img
-                    src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1200&q=85"
-                    alt="Amber Palace Ramparts, Jaipur"
-                    className="w-full h-full object-cover"
+                    key={selectedHeroDest.id}
+                    src={selectedHeroDest.imageUrl}
+                    alt={`${selectedHeroDest.name}, ${selectedHeroDest.region}`}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
+                    <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white">
+                      Open {selectedHeroDest.name} Composer →
+                    </span>
+                  </div>
                 </div>
                 <div className="pt-3 flex items-baseline justify-between font-mono text-[10px] text-[#5C5953] dark:text-[#9D988E]">
-                  <span>FIG. 01 — AMBER PALACE, JAIPUR</span>
-                  <span>26.9855° N</span>
+                  <span className="uppercase">
+                    FIG. 0{heroDestinationIndex + 1} — {selectedHeroDest.name}, {selectedHeroDest.region}
+                  </span>
+                  <span>{selectedHeroDest.coordinates.lat.toFixed(2)}° N</span>
                 </div>
               </div>
 
               {/* Layered Archival Field Note */}
-              <div className="hidden sm:block absolute -bottom-6 -left-8 w-64 bg-[#FFFDF9] dark:bg-[#171A1D] border border-[#D8D0BE] dark:border-[#2C3034] p-4 shadow-warm-lg">
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#B84233] dark:text-[#DEB868]">
-                  Field Sample · 03 Days
-                </p>
-                <p className="font-serif text-lg text-[#171715] dark:text-[#F3EFE6] mt-1 leading-snug">
-                  9 Heritage stops sequenced to avoid afternoon heat.
+              <button
+                type="button"
+                onClick={() => handlePlanDestination(selectedHeroDest)}
+                className="hidden sm:block text-left absolute -bottom-6 -left-8 w-72 bg-[#FFFDF9] dark:bg-[#171A1D] border border-[#D8D0BE] dark:border-[#2C3034] p-5 shadow-warm-lg hover:border-[#B84233] dark:hover:border-[#DEB868] transition-colors group"
+              >
+                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-[#B84233] dark:text-[#DEB868]">
+                  <span>Field Note · 0{heroDays} Days</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </div>
+                <p className="font-serif text-xl text-[#171715] dark:text-[#F3EFE6] mt-1.5 leading-snug">
+                  {selectedHeroDest.highlightNote}
                 </p>
                 <p className="font-mono text-[10px] text-[#7D786E] dark:text-[#9D988E] mt-2">
-                  Est. ₹21,483 INR · OSRM verified
+                  From ₹{selectedHeroDest.budgetPerDay.toLocaleString()}/day · {selectedHeroDest.tag}
                 </p>
-              </div>
+              </button>
             </div>
           </div>
         </div>
       </section>
+
+      {/* =========================================================================
+          QUIET EDITORIAL ROUTE TICKER
+          ========================================================================= */}
+      <div className="border-b border-[#E5DEC9] dark:border-[#282B2E] bg-[#FFFDF9] dark:bg-[#131619] py-3.5 overflow-hidden select-none">
+        <div className="animate-marquee items-center gap-10 text-sm">
+          {[0, 1].map(loop => (
+            <div key={loop} className="flex items-center gap-10 pr-10">
+              {[
+                { route: 'New Delhi → Jaipur', meta: '280 km · Vande Bharat' },
+                { route: 'Mumbai → Goa', meta: '590 km · Konkan Coast' },
+                { route: 'Agra → Varanasi', meta: '595 km · Ganga Ghats' },
+                { route: 'Kochi → Munnar', meta: '130 km · Tea Highlands' },
+                { route: 'Udaipur → Jodhpur', meta: '250 km · Aravalli Ridge' },
+                { route: 'Leh → Pangong Tso', meta: '220 km · Changla Pass' },
+              ].map((item, idx) => (
+                <div key={idx} className="flex items-center gap-10 whitespace-nowrap">
+                  <div className="flex items-baseline gap-2.5">
+                    <span className="font-serif italic text-base text-[#171715] dark:text-[#F3EFE6]">
+                      {item.route}
+                    </span>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#7D786E] dark:text-[#9D988E]">
+                      {item.meta}
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-[#B84233] dark:text-[#DEB868]">◆</span>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
 
       {/* =========================================================================
           01 — DESTINATIONS EDITORIAL SPREAD

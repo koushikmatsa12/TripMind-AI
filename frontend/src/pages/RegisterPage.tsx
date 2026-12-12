@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Lock, Mail, User, ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { BrandLogo } from '../components/brand/BrandLogo';
 
 export const RegisterPage: React.FC = () => {
   const { register } = useAuth();
@@ -35,116 +34,136 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center py-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8 p-8 sm:p-10 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-lg">
-        <div className="text-center">
-          <div className="flex justify-center mb-3">
-            <BrandLogo size="lg" />
+    <div className="min-h-[85vh] bg-[#F8F4EC] dark:bg-[#101214] py-12 sm:py-20 px-5 sm:px-8 flex items-center">
+      <div className="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 border border-[#D8D0BE] dark:border-[#2C3034] bg-[#FFFDF9] dark:bg-[#15181B]">
+        {/* Left Photographic Folio (5 Cols) */}
+        <div className="hidden lg:flex lg:col-span-5 relative flex-col justify-between p-8 bg-[#171715] text-[#F8F4EC] overflow-hidden">
+          <img
+            src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85"
+            alt="Kerala Backwaters"
+            className="absolute inset-0 w-full h-full object-cover opacity-55"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#101214] via-[#101214]/40 to-[#101214]/60" />
+
+          <div className="relative z-10 font-mono text-[10px] uppercase tracking-[0.2em] text-[#DEB868]">
+            9.4981° N · Alleppey Backwaters, Kerala
           </div>
-          <h2 className="text-2xl font-black text-tripmind-charcoal-900 dark:text-white">
-            Create Your Account
-          </h2>
-          <p className="mt-1.5 text-xs font-semibold text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400">
-            Join TripMind AI to build verified, collaborative travel plans
-          </p>
+
+          <div className="relative z-10 space-y-3">
+            <p className="font-serif italic text-3xl leading-snug">
+              “Collect realistic days, unhurried transit, and places worth remembering.”
+            </p>
+            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#CFCAC0]">
+              TripMind Atelier · New Membership
+            </p>
+          </div>
         </div>
 
-        {errorMsg && (
-          <div className="p-3.5 rounded-2xl bg-tripmind-coral/10 border border-tripmind-coral/20 text-tripmind-coral text-xs font-semibold">
-            {errorMsg}
+        {/* Right Registration Form (7 Cols) */}
+        <div className="lg:col-span-7 p-8 sm:p-14 flex flex-col justify-center space-y-7">
+          <div className="space-y-2">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#B84233] dark:text-[#DEB868]">
+              Begin Your Folio
+            </p>
+            <h1 className="font-serif text-4xl font-normal text-[#171715] dark:text-[#F3EFE6]">
+              Create an <span className="italic">account.</span>
+            </h1>
+            <p className="text-sm text-[#5C5953] dark:text-[#9D988E] font-light">
+              Save multi-day itineraries, invite travel companions, and export offline passes.
+            </p>
           </div>
-        )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
-              Full Name
-            </label>
-            <div className="relative">
-              <User className="w-4 h-4 text-tripmind-charcoal-400 absolute left-3.5 top-3.5" />
-              <input
-                type="text"
-                required
-                value={fullName}
-                onChange={e => setFullName(e.target.value)}
-                placeholder="Alex Morgan"
-                className="w-full pl-10 pr-4 py-3 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-xs font-semibold text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
-              />
+          {errorMsg && (
+            <div className="p-4 border border-[#B84233]/40 bg-[#B84233]/5 text-[#B84233] dark:text-[#E77C6C] text-xs font-medium">
+              {errorMsg}
             </div>
-          </div>
+          )}
 
-          <div>
-            <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
-              Username
-            </label>
-            <div className="relative">
-              <span className="text-xs text-tripmind-charcoal-400 absolute left-3.5 top-3.5 font-bold">@</span>
-              <input
-                type="text"
-                required
-                value={username}
-                onChange={e => setUsername(e.target.value)}
-                placeholder="alexmorgan"
-                className="w-full pl-10 pr-4 py-3 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-xs font-semibold text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
-              />
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5953] dark:text-[#9D988E] mb-2">
+                  Full Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={fullName}
+                  onChange={e => setFullName(e.target.value)}
+                  placeholder="Aarav Mehta"
+                  className="w-full px-0 py-2.5 bg-transparent border-b border-[#D8D0BE] dark:border-[#2C3034] focus:border-[#171715] dark:focus:border-[#DEB868] text-sm text-[#171715] dark:text-[#F3EFE6] focus:outline-none transition-colors"
+                />
+              </div>
+
+              <div>
+                <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5953] dark:text-[#9D988E] mb-2">
+                  Username
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={username}
+                  onChange={e => setUsername(e.target.value)}
+                  placeholder="aaravmehta"
+                  className="w-full px-0 py-2.5 bg-transparent border-b border-[#D8D0BE] dark:border-[#2C3034] focus:border-[#171715] dark:focus:border-[#DEB868] text-sm text-[#171715] dark:text-[#F3EFE6] focus:outline-none transition-colors"
+                />
+              </div>
             </div>
-          </div>
 
-          <div>
-            <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
-              Email Address
-            </label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-tripmind-charcoal-400 absolute left-3.5 top-3.5" />
+            <div>
+              <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5953] dark:text-[#9D988E] mb-2">
+                Email Address
+              </label>
               <input
                 type="email"
                 required
                 value={email}
                 onChange={e => setEmail(e.target.value)}
-                placeholder="alex@example.com"
-                className="w-full pl-10 pr-4 py-3 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-xs font-semibold text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+                placeholder="aarav@example.in"
+                className="w-full px-0 py-2.5 bg-transparent border-b border-[#D8D0BE] dark:border-[#2C3034] focus:border-[#171715] dark:focus:border-[#DEB868] text-sm text-[#171715] dark:text-[#F3EFE6] focus:outline-none transition-colors"
               />
             </div>
-          </div>
 
-          <div>
-            <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
-              Password
-            </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-tripmind-charcoal-400 absolute left-3.5 top-3.5" />
+            <div>
+              <label className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5953] dark:text-[#9D988E] mb-2">
+                Password (min. 8 characters)
+              </label>
               <input
                 type="password"
                 required
                 minLength={8}
                 value={password}
                 onChange={e => setPassword(e.target.value)}
-                placeholder="Minimum 8 characters"
-                className="w-full pl-10 pr-4 py-3 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-xs font-semibold text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+                placeholder="••••••••••••"
+                className="w-full px-0 py-2.5 bg-transparent border-b border-[#D8D0BE] dark:border-[#2C3034] focus:border-[#171715] dark:focus:border-[#DEB868] text-sm text-[#171715] dark:text-[#F3EFE6] focus:outline-none transition-colors"
               />
             </div>
+
+            <button
+              type="submit"
+              disabled={isSubmitting}
+              className="w-full py-3.5 px-6 bg-[#171715] text-[#F8F4EC] dark:bg-[#DEB868] dark:text-[#101214] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#B84233] dark:hover:bg-[#E7C77E] transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+            >
+              <span>{isSubmitting ? 'Creating Folio...' : 'Create Account'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </form>
+
+          <div className="pt-5 border-t border-[#E5DEC9] dark:border-[#282B2E] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#5C5953] dark:text-[#9D988E]">
+            <div>
+              Already a member?{' '}
+              <Link
+                to="/login"
+                className="font-medium text-[#171715] dark:text-[#DEB868] border-b border-[#171715] dark:border-[#DEB868] pb-0.5"
+              >
+                Sign in
+              </Link>
+            </div>
+            <div className="flex items-center gap-1.5 font-mono text-[10px] text-[#34523D] dark:text-[#86B392]">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              <span>Argon2id Protected</span>
+            </div>
           </div>
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full mt-2 py-3.5 rounded-full bg-tripmind-yellow text-tripmind-charcoal-950 font-black text-xs tracking-wide shadow-gold-glow hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-50"
-          >
-            <span>{isSubmitting ? 'Creating Account...' : 'Create Account'}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </form>
-
-        <div className="pt-4 border-t border-tripmind-ivory-200 dark:border-tripmind-charcoal-800 text-center text-xs text-tripmind-charcoal-500">
-          <span>Already have an account? </span>
-          <Link to="/login" className="font-bold text-tripmind-charcoal-900 dark:text-tripmind-yellow hover:underline">
-            Sign in
-          </Link>
-        </div>
-
-        <div className="flex items-center justify-center gap-1.5 text-[11px] text-tripmind-forest dark:text-emerald-400 font-semibold">
-          <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Argon2id Salted Hashes • Private User Credentials</span>
         </div>
       </div>
     </div>
