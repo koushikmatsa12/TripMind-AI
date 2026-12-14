@@ -331,6 +331,42 @@ export const LandingPage: React.FC = () => {
               <span>Plan trip</span>
             </button>
           </form>
+
+          {/* Subtle Quick-Plan Prompt Chips */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+            {[
+              { label: '3 days in Jaipur under ₹35k', origin: 'New Delhi', destIndex: 0, days: 3, travelers: 2, budget: 35000 },
+              { label: '5 days Kerala backwaters', origin: 'Bengaluru', destIndex: 3, days: 5, travelers: 2, budget: 50000 },
+              { label: 'Weekend food & heritage in Delhi', origin: 'Mumbai', destIndex: 5, days: 3, travelers: 2, budget: 20000 },
+              { label: '5 days Goa beach escape', origin: 'Mumbai', destIndex: 2, days: 5, travelers: 4, budget: 35000 },
+            ].map(preset => {
+              const isSelected =
+                heroDestinationIndex === preset.destIndex &&
+                heroDays === preset.days &&
+                heroBudget === preset.budget &&
+                heroOrigin === preset.origin;
+              return (
+                <button
+                  key={preset.label}
+                  type="button"
+                  onClick={() => {
+                    setHeroOrigin(preset.origin);
+                    setHeroDestinationIndex(preset.destIndex);
+                    setHeroDays(preset.days);
+                    setHeroTravelers(preset.travelers);
+                    setHeroBudget(preset.budget);
+                  }}
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border ${
+                    isSelected
+                      ? 'bg-[#222222] text-white border-[#222222] dark:bg-white dark:text-[#222222] dark:border-white'
+                      : 'bg-[#F7F7F7] dark:bg-zinc-900 border-[#EBEBEB] dark:border-zinc-800 text-[#717171] dark:text-zinc-300 hover:border-[#222222] dark:hover:border-zinc-500 hover:text-[#222222] dark:hover:text-white'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
 
         {/* Lush Asymmetric Photo Showcase Mosaic */}
@@ -447,7 +483,7 @@ export const LandingPage: React.FC = () => {
                 <div
                   key={dest.id}
                   onClick={() => handlePlanDestination(dest)}
-                  className="group cursor-pointer space-y-3"
+                  className="group cursor-pointer space-y-3 transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   {/* Full-Bleed Rounded Image */}
                   <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-800">
@@ -468,6 +504,10 @@ export const LandingPage: React.FC = () => {
                         }`}
                       />
                     </button>
+                    <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-white/95 dark:bg-zinc-900/95 text-[#222222] dark:text-white text-[11px] font-semibold opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 flex items-center gap-1 shadow-sm">
+                      <span>Plan trip</span>
+                      <ArrowRight className="w-3 h-3 text-[#FF385C]" />
+                    </span>
                   </div>
 
                   {/* Clean Editorial Typography Below Image */}

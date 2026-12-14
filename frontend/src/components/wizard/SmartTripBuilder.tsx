@@ -287,22 +287,22 @@ export const SmartTripBuilder: React.FC = () => {
     <div className="max-w-4xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
       {/* Editorial Wizard Header */}
       <div className="mb-10 text-center">
-        <span className="px-3.5 py-1.5 rounded-full bg-tripmind-yellow/30 text-tripmind-charcoal-900 dark:text-tripmind-yellow font-black text-xs uppercase tracking-wider">
-          AI Trip Builder
+        <span className="inline-block px-3 py-1 rounded-full bg-[#F7F7F7] dark:bg-zinc-800 border border-[#EBEBEB] dark:border-zinc-700 text-[#222222] dark:text-zinc-200 font-semibold text-[11px] uppercase tracking-wider">
+          Trip Planner
         </span>
-        <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-tripmind-charcoal-900 dark:text-white mt-3">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#222222] dark:text-white mt-3">
           Design Your Next Journey
         </h1>
-        <p className="text-xs sm:text-sm text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-1 max-w-lg mx-auto">
-          Configure realistic preferences. Our 12 AI agents will research, optimize, and verify your itinerary.
+        <p className="text-xs sm:text-sm text-[#717171] dark:text-zinc-400 mt-1.5 max-w-lg mx-auto">
+          Configure your travel preferences. Our multi-agent planner will research places, optimize routes, and verify your schedule.
         </p>
 
         {/* Stepper Navigation Indicator */}
         <div className="mt-8 max-w-2xl mx-auto">
-          <div className="flex items-center justify-between relative mb-2">
-            <div className="absolute top-1/2 left-0 right-0 h-1 bg-tripmind-ivory-300 dark:bg-tripmind-charcoal-800 -translate-y-1/2 z-0" />
+          <div className="flex items-center justify-between relative mb-2.5">
+            <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-[#EBEBEB] dark:bg-zinc-800 -translate-y-1/2 z-0" />
             <div
-              className="absolute top-1/2 left-0 h-1 bg-tripmind-yellow -translate-y-1/2 z-0 transition-all duration-300"
+              className="absolute top-1/2 left-0 h-[2px] bg-[#FF385C] -translate-y-1/2 z-0 transition-all duration-300"
               style={{ width: `${((currentStep - 1) / (totalSteps - 1)) * 100}%` }}
             />
             {[1, 2, 3, 4, 5].map(step => {
@@ -313,24 +313,24 @@ export const SmartTripBuilder: React.FC = () => {
                   key={step}
                   onClick={() => step < currentStep && setCurrentStep(step)}
                   disabled={step > currentStep}
-                  className={`relative z-10 w-9 h-9 rounded-full flex items-center justify-center font-black text-xs transition-all ${
+                  className={`relative z-10 w-8 h-8 rounded-full flex items-center justify-center font-bold text-xs transition-all ${
                     isPassed
-                      ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950'
+                      ? 'bg-[#222222] text-white dark:bg-white dark:text-[#222222]'
                       : isCurrent
-                      ? 'bg-tripmind-yellow text-tripmind-charcoal-950 ring-4 ring-tripmind-yellow/30 scale-110'
-                      : 'bg-white dark:bg-tripmind-charcoal-800 border-2 border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-tripmind-charcoal-400'
+                      ? 'bg-[#FF385C] text-white ring-4 ring-[#FF385C]/15 scale-105'
+                      : 'bg-white dark:bg-zinc-900 border border-[#DDDDDD] dark:border-zinc-700 text-[#717171] dark:text-zinc-400'
                   }`}
                 >
-                  {isPassed ? <Check className="w-4 h-4 stroke-[3]" /> : step}
+                  {isPassed ? <Check className="w-3.5 h-3.5 stroke-[2.5]" /> : step}
                 </button>
               );
             })}
           </div>
-          <div className="flex justify-between text-[11px] font-bold text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400">
+          <div className="flex justify-between text-[11px] font-medium text-[#717171] dark:text-zinc-400">
             {stepTitles.map((st, i) => (
               <span
                 key={i}
-                className={i + 1 === currentStep ? 'text-tripmind-charcoal-900 dark:text-white font-black' : ''}
+                className={i + 1 === currentStep ? 'text-[#222222] dark:text-white font-semibold' : ''}
               >
                 {st}
               </span>
@@ -340,13 +340,13 @@ export const SmartTripBuilder: React.FC = () => {
       </div>
 
       {errorMsg && (
-        <div className="mb-6 p-4 rounded-2xl bg-tripmind-coral/10 border border-tripmind-coral/20 text-tripmind-coral text-xs font-semibold">
+        <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-[#FF385C] text-xs font-medium">
           {errorMsg}
         </div>
       )}
 
       {/* Main Form Card Container */}
-      <div className="p-6 sm:p-10 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-md space-y-6">
+      <div className="p-6 sm:p-10 rounded-2xl bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-800 shadow-[0_6px_24px_rgba(0,0,0,0.06)] space-y-6">
         
         {/* =========================================================================
             STEP 1: WHERE & WHEN
@@ -354,45 +354,45 @@ export const SmartTripBuilder: React.FC = () => {
         {currentStep === 1 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-bold text-tripmind-charcoal-900 dark:text-white">
-                Destination & Dates
+              <h2 className="text-xl font-bold text-[#222222] dark:text-white">
+                Destination &amp; Dates
               </h2>
-              <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-1">
+              <p className="text-xs text-[#717171] dark:text-zinc-400 mt-1">
                 Where are you heading, and what is your travel schedule?
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-1.5">
                 Trip Name
               </label>
               <input
                 type="text"
-                placeholder="e.g. Autumn in Paris & Historic Monuments"
+                placeholder="e.g. Royal Forts & Food Trail in Jaipur"
                 value={title}
                 onChange={e => setTitle(e.target.value)}
-                className="w-full px-4 py-3 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-sm font-semibold text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+                className="w-full px-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800/80 text-sm font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 focus:border-[#222222] dark:focus:border-white transition-colors"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               <div>
-                <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
+                <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-1.5">
                   Departure Origin
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-tripmind-charcoal-400 absolute left-3.5 top-3.5" />
+                  <MapPin className="w-4 h-4 text-[#717171] absolute left-3.5 top-3.5" />
                   <input
                     type="text"
                     value={origin.name}
                     onChange={e => setOrigin({ ...origin, name: e.target.value })}
-                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-sm font-semibold text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800/80 text-sm font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 focus:border-[#222222] dark:focus:border-white transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
+                <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-1.5">
                   Primary Destination
                 </label>
                 <div className="relative">
@@ -403,15 +403,15 @@ export const SmartTripBuilder: React.FC = () => {
                       setDestName(e.target.value);
                       handleSearchDestination(e.target.value);
                     }}
-                    placeholder="Search city, e.g. Paris, Tokyo, Rome"
-                    className="w-full px-4 py-3 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-sm font-semibold text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tripmind-yellow pr-10"
+                    placeholder="Search city, e.g. Jaipur, Kochi, Goa"
+                    className="w-full px-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800/80 text-sm font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 focus:border-[#222222] dark:focus:border-white transition-colors pr-10"
                   />
-                  <Search className="w-4 h-4 text-tripmind-charcoal-400 absolute right-3.5 top-3.5" />
+                  <Search className="w-4 h-4 text-[#717171] absolute right-3.5 top-3.5" />
                 </div>
 
                 {/* Autocomplete dropdown */}
                 {searchResults.length > 0 && (
-                  <div className="mt-1 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 rounded-2xl bg-white dark:bg-tripmind-charcoal-800 shadow-warm-lg overflow-hidden max-h-48 overflow-y-auto z-20">
+                  <div className="mt-1.5 border border-[#DDDDDD] dark:border-zinc-700 rounded-xl bg-white dark:bg-zinc-900 shadow-[0_8px_24px_rgba(0,0,0,0.12)] overflow-hidden max-h-48 overflow-y-auto z-20">
                     {searchResults.map((r, i) => (
                       <button
                         key={i}
@@ -421,10 +421,10 @@ export const SmartTripBuilder: React.FC = () => {
                           setDestName(r.name);
                           setSearchResults([]);
                         }}
-                        className="w-full text-left px-4 py-2.5 text-xs font-semibold hover:bg-tripmind-yellow/20 dark:hover:bg-tripmind-charcoal-700 flex items-center justify-between border-b border-tripmind-ivory-200 dark:border-tripmind-charcoal-700 last:border-b-0"
+                        className="w-full text-left px-4 py-2.5 text-xs font-medium hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 flex items-center justify-between border-b border-[#EBEBEB] dark:border-zinc-800 last:border-b-0"
                       >
-                        <span className="font-bold text-tripmind-charcoal-900 dark:text-white">{r.name}</span>
-                        <span className="text-tripmind-charcoal-400 text-[11px]">{r.country}</span>
+                        <span className="font-semibold text-[#222222] dark:text-white">{r.name}</span>
+                        <span className="text-[#717171] dark:text-zinc-400 text-[11px]">{r.country}</span>
                       </button>
                     ))}
                   </div>
@@ -435,43 +435,43 @@ export const SmartTripBuilder: React.FC = () => {
             {/* Travel Dates */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
               <div>
-                <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
+                <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-1.5">
                   Departure Date
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-tripmind-charcoal-400 absolute left-3.5 top-3.5" />
+                  <Calendar className="w-4 h-4 text-[#717171] absolute left-3.5 top-3.5" />
                   <input
                     type="date"
                     value={startDate}
                     onChange={e => setStartDate(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-sm font-semibold text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800/80 text-sm font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 focus:border-[#222222] dark:focus:border-white transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
+                <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-1.5">
                   Return Date
                 </label>
                 <div className="relative">
-                  <Calendar className="w-4 h-4 text-tripmind-charcoal-400 absolute left-3.5 top-3.5" />
+                  <Calendar className="w-4 h-4 text-[#717171] absolute left-3.5 top-3.5" />
                   <input
                     type="date"
                     value={endDate}
                     onChange={e => setEndDate(e.target.value)}
-                    className="w-full pl-10 pr-4 py-3 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-sm font-semibold text-tripmind-charcoal-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800/80 text-sm font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 focus:border-[#222222] dark:focus:border-white transition-colors"
                   />
                 </div>
               </div>
             </div>
 
             {/* Travel Duration Pill */}
-            <div className="p-3.5 rounded-2xl bg-tripmind-yellow-50 dark:bg-tripmind-charcoal-800 border border-tripmind-yellow-200 dark:border-tripmind-charcoal-700 flex items-center justify-between text-xs font-bold text-tripmind-charcoal-900 dark:text-white">
+            <div className="p-3.5 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/60 border border-[#EBEBEB] dark:border-zinc-700 flex items-center justify-between text-xs font-semibold text-[#222222] dark:text-white">
               <span className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-tripmind-coral" />
+                <Clock className="w-4 h-4 text-[#FF385C]" />
                 <span>Calculated Trip Duration</span>
               </span>
-              <span className="px-3 py-1 rounded-full bg-tripmind-yellow text-tripmind-charcoal-950 font-black">
+              <span className="px-3 py-1 rounded-full bg-white dark:bg-zinc-900 border border-[#DDDDDD] dark:border-zinc-700 text-[#222222] dark:text-white font-bold">
                 {durationDays} {durationDays === 1 ? 'Day' : 'Days'}
               </span>
             </div>
@@ -484,58 +484,58 @@ export const SmartTripBuilder: React.FC = () => {
         {currentStep === 2 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-bold text-tripmind-charcoal-900 dark:text-white">
-                Travelers & Budget
+              <h2 className="text-xl font-bold text-[#222222] dark:text-white">
+                Travelers &amp; Budget
               </h2>
-              <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-1">
+              <p className="text-xs text-[#717171] dark:text-zinc-400 mt-1">
                 Define the size of your group and your overall spending allocation.
               </p>
             </div>
 
             {/* Travelers Counters */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="p-4 rounded-2xl bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/60 border border-[#EBEBEB] dark:border-zinc-700 flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-sm text-tripmind-charcoal-900 dark:text-white">Adults</span>
-                  <p className="text-[11px] text-tripmind-charcoal-400">Ages 13+</p>
+                  <span className="font-semibold text-sm text-[#222222] dark:text-white">Adults</span>
+                  <p className="text-[11px] text-[#717171] dark:text-zinc-400">Ages 13+</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setAdultsCount(Math.max(1, adultsCount - 1))}
-                    className="w-8 h-8 rounded-full border border-tripmind-charcoal-300 dark:border-tripmind-charcoal-600 flex items-center justify-center font-bold text-sm"
+                    className="w-8 h-8 rounded-full border border-[#B0B0B0] dark:border-zinc-600 bg-white dark:bg-zinc-900 text-[#222222] dark:text-white hover:border-[#222222] flex items-center justify-center font-semibold text-sm transition-colors"
                   >
                     -
                   </button>
-                  <span className="font-black text-sm w-4 text-center">{adultsCount}</span>
+                  <span className="font-bold text-sm w-4 text-center text-[#222222] dark:text-white">{adultsCount}</span>
                   <button
                     type="button"
                     onClick={() => setAdultsCount(adultsCount + 1)}
-                    className="w-8 h-8 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 flex items-center justify-center font-bold text-sm"
+                    className="w-8 h-8 rounded-full bg-[#222222] text-white dark:bg-white dark:text-[#222222] hover:bg-black flex items-center justify-center font-semibold text-sm transition-colors"
                   >
                     +
                   </button>
                 </div>
               </div>
 
-              <div className="p-4 rounded-2xl bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 flex items-center justify-between">
+              <div className="p-4 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/60 border border-[#EBEBEB] dark:border-zinc-700 flex items-center justify-between">
                 <div>
-                  <span className="font-bold text-sm text-tripmind-charcoal-900 dark:text-white">Children</span>
-                  <p className="text-[11px] text-tripmind-charcoal-400">Ages 0-12</p>
+                  <span className="font-semibold text-sm text-[#222222] dark:text-white">Children</span>
+                  <p className="text-[11px] text-[#717171] dark:text-zinc-400">Ages 0-12</p>
                 </div>
                 <div className="flex items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setChildrenCount(Math.max(0, childrenCount - 1))}
-                    className="w-8 h-8 rounded-full border border-tripmind-charcoal-300 dark:border-tripmind-charcoal-600 flex items-center justify-center font-bold text-sm"
+                    className="w-8 h-8 rounded-full border border-[#B0B0B0] dark:border-zinc-600 bg-white dark:bg-zinc-900 text-[#222222] dark:text-white hover:border-[#222222] flex items-center justify-center font-semibold text-sm transition-colors"
                   >
                     -
                   </button>
-                  <span className="font-black text-sm w-4 text-center">{childrenCount}</span>
+                  <span className="font-bold text-sm w-4 text-center text-[#222222] dark:text-white">{childrenCount}</span>
                   <button
                     type="button"
                     onClick={() => setChildrenCount(childrenCount + 1)}
-                    className="w-8 h-8 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 flex items-center justify-center font-bold text-sm"
+                    className="w-8 h-8 rounded-full bg-[#222222] text-white dark:bg-white dark:text-[#222222] hover:bg-black flex items-center justify-center font-semibold text-sm transition-colors"
                   >
                     +
                   </button>
@@ -544,19 +544,19 @@ export const SmartTripBuilder: React.FC = () => {
             </div>
 
             {/* Total Budget & Presets */}
-            <div className="p-6 rounded-2xl bg-tripmind-yellow-50 dark:bg-tripmind-charcoal-800/80 border border-tripmind-yellow-200 dark:border-tripmind-charcoal-700 space-y-4">
+            <div className="p-6 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/60 border border-[#EBEBEB] dark:border-zinc-700 space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-tripmind-charcoal-400">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[#717171] dark:text-zinc-400">
                     Total Estimated Budget
                   </span>
-                  <div className="text-2xl font-black text-tripmind-charcoal-900 dark:text-white mt-0.5">
+                  <div className="text-2xl font-bold text-[#222222] dark:text-white mt-0.5">
                     {currency === 'INR' ? '₹' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$'}
-                    {totalBudget.toLocaleString()} <span className="text-xs font-semibold text-tripmind-charcoal-400">{currency}</span>
+                    {totalBudget.toLocaleString()} <span className="text-xs font-medium text-[#717171] dark:text-zinc-400">{currency}</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   {['INR', 'USD', 'EUR', 'GBP'].map(curr => (
                     <button
                       key={curr}
@@ -566,10 +566,10 @@ export const SmartTripBuilder: React.FC = () => {
                         if (curr === 'INR' && totalBudget < 5000) setTotalBudget(35000);
                         if (curr !== 'INR' && totalBudget > 20000) setTotalBudget(1500);
                       }}
-                      className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all ${
+                      className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
                         currency === curr
-                          ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950'
-                          : 'bg-white dark:bg-tripmind-charcoal-700 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300'
+                          ? 'bg-[#222222] text-white dark:bg-white dark:text-[#222222]'
+                          : 'bg-white dark:bg-zinc-900 border border-[#DDDDDD] dark:border-zinc-700 text-[#222222] dark:text-zinc-300 hover:border-[#222222]'
                       }`}
                     >
                       {curr}
@@ -585,10 +585,10 @@ export const SmartTripBuilder: React.FC = () => {
                 step={currency === 'INR' ? 1000 : 100}
                 value={totalBudget}
                 onChange={e => setTotalBudget(Number(e.target.value))}
-                className="w-full accent-tripmind-yellow cursor-pointer"
+                className="w-full accent-[#FF385C] cursor-pointer"
               />
 
-              <div className="flex items-center justify-between text-[11px] font-bold text-tripmind-charcoal-500">
+              <div className="flex items-center justify-between text-[11px] font-medium text-[#717171] dark:text-zinc-400">
                 {currency === 'INR' ? (
                   <>
                     <span>₹5,000 (Budget Explorer)</span>
@@ -607,7 +607,7 @@ export const SmartTripBuilder: React.FC = () => {
 
             {/* Accommodation Selection */}
             <div>
-              <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-2">
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-2">
                 Lodging Preference
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -621,10 +621,10 @@ export const SmartTripBuilder: React.FC = () => {
                     key={acc.id}
                     type="button"
                     onClick={() => setAccommodationType(acc.id)}
-                    className={`py-3 rounded-2xl text-xs font-black transition-all border ${
+                    className={`py-3 rounded-xl text-xs font-semibold transition-all border ${
                       accommodationType === acc.id
-                        ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 border-transparent shadow-sm'
-                        : 'bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300'
+                        ? 'bg-[#222222] text-white dark:bg-white dark:text-[#222222] border-transparent shadow-sm'
+                        : 'bg-white dark:bg-zinc-800/60 border-[#DDDDDD] dark:border-zinc-700 text-[#222222] dark:text-zinc-300 hover:border-[#222222]'
                     }`}
                   >
                     {acc.label}
@@ -641,10 +641,10 @@ export const SmartTripBuilder: React.FC = () => {
         {currentStep === 3 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-bold text-tripmind-charcoal-900 dark:text-white">
-                Pace & Travel Style
+              <h2 className="text-xl font-bold text-[#222222] dark:text-white">
+                Pace &amp; Travel Style
               </h2>
-              <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-1">
+              <p className="text-xs text-[#717171] dark:text-zinc-400 mt-1">
                 How intensely do you prefer each day to be scheduled?
               </p>
             </div>
@@ -675,19 +675,19 @@ export const SmartTripBuilder: React.FC = () => {
                   key={p.id}
                   type="button"
                   onClick={() => setPace(p.id)}
-                  className={`p-5 rounded-2xl text-left border transition-all ${
+                  className={`p-5 rounded-xl text-left border transition-all ${
                     pace === p.id
-                      ? 'border-tripmind-yellow bg-tripmind-yellow-50 dark:bg-tripmind-charcoal-800 shadow-warm-sm ring-2 ring-tripmind-yellow'
-                      : 'border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-white dark:bg-tripmind-charcoal-900 hover:border-tripmind-yellow'
+                      ? 'border-[#FF385C] bg-[#FFF8F6] dark:bg-zinc-800 ring-1 ring-[#FF385C]'
+                      : 'border-[#DDDDDD] dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:border-[#222222]'
                   }`}
                 >
-                  <span className="text-sm font-black text-tripmind-charcoal-900 dark:text-white block">
+                  <span className="text-sm font-bold text-[#222222] dark:text-white block">
                     {p.title}
                   </span>
-                  <span className="text-[10px] font-bold text-tripmind-coral block mt-0.5">
+                  <span className="text-[11px] font-semibold text-[#FF385C] block mt-0.5">
                     {p.stops}
                   </span>
-                  <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-2 leading-relaxed">
+                  <p className="text-xs text-[#717171] dark:text-zinc-400 mt-2 leading-relaxed">
                     {p.desc}
                   </p>
                 </button>
@@ -696,7 +696,7 @@ export const SmartTripBuilder: React.FC = () => {
 
             {/* Travel Styles Chips */}
             <div>
-              <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-2">
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-2">
                 Travel Styles (Select all that apply)
               </label>
               <div className="flex flex-wrap gap-2">
@@ -714,10 +714,10 @@ export const SmartTripBuilder: React.FC = () => {
                     key={style}
                     type="button"
                     onClick={() => toggleArrayItem(travelStyles, setTravelStyles, style)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold capitalize transition-all ${
+                    className={`px-4 py-2 rounded-full text-xs font-semibold capitalize transition-all border ${
                       travelStyles.includes(style)
-                        ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 shadow-sm'
-                        : 'bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700'
+                        ? 'bg-[#222222] text-white dark:bg-white dark:text-[#222222] border-transparent shadow-sm'
+                        : 'bg-white dark:bg-zinc-800/60 text-[#222222] dark:text-zinc-300 border-[#DDDDDD] dark:border-zinc-700 hover:border-[#222222]'
                     }`}
                   >
                     {style}
@@ -728,7 +728,7 @@ export const SmartTripBuilder: React.FC = () => {
 
             {/* Specific Interests */}
             <div>
-              <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-2">
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-2">
                 Specific Interests
               </label>
               <div className="flex flex-wrap gap-2">
@@ -746,10 +746,10 @@ export const SmartTripBuilder: React.FC = () => {
                     key={interest}
                     type="button"
                     onClick={() => toggleArrayItem(interests, setInterests, interest)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold capitalize transition-all ${
+                    className={`px-4 py-2 rounded-full text-xs font-semibold capitalize transition-all border ${
                       interests.includes(interest)
-                        ? 'bg-tripmind-coral text-white shadow-sm'
-                        : 'bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700'
+                        ? 'bg-[#FF385C] text-white border-transparent shadow-sm'
+                        : 'bg-white dark:bg-zinc-800/60 text-[#222222] dark:text-zinc-300 border-[#DDDDDD] dark:border-zinc-700 hover:border-[#222222]'
                     }`}
                   >
                     {interest}
@@ -766,17 +766,17 @@ export const SmartTripBuilder: React.FC = () => {
         {currentStep === 4 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-bold text-tripmind-charcoal-900 dark:text-white">
-                Logistics & Accessibility
+              <h2 className="text-xl font-bold text-[#222222] dark:text-white">
+                Logistics &amp; Accessibility
               </h2>
-              <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-1">
+              <p className="text-xs text-[#717171] dark:text-zinc-400 mt-1">
                 Help our route and venue agents match physical requirements.
               </p>
             </div>
 
             {/* Preferred Transport */}
             <div>
-              <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-2">
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-2">
                 Preferred In-City Transportation
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -790,10 +790,10 @@ export const SmartTripBuilder: React.FC = () => {
                     key={t.id}
                     type="button"
                     onClick={() => toggleArrayItem(preferredTransport, setPreferredTransport, t.id)}
-                    className={`p-3 rounded-2xl text-xs font-black transition-all border ${
+                    className={`p-3 rounded-xl text-xs font-semibold transition-all border ${
                       preferredTransport.includes(t.id)
-                        ? 'bg-tripmind-forest text-white border-transparent'
-                        : 'bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300'
+                        ? 'bg-[#008A05] text-white border-transparent'
+                        : 'bg-white dark:bg-zinc-800/60 border-[#DDDDDD] dark:border-zinc-700 text-[#222222] dark:text-zinc-300 hover:border-[#222222]'
                     }`}
                   >
                     {t.label}
@@ -804,7 +804,7 @@ export const SmartTripBuilder: React.FC = () => {
 
             {/* Dietary Requirements */}
             <div>
-              <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-2">
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-2">
                 Dietary Requirements
               </label>
               <div className="flex flex-wrap gap-2">
@@ -813,10 +813,10 @@ export const SmartTripBuilder: React.FC = () => {
                     key={d}
                     type="button"
                     onClick={() => toggleArrayItem(dietary, setDietary, d)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold capitalize transition-all ${
+                    className={`px-4 py-2 rounded-full text-xs font-semibold capitalize transition-all border ${
                       dietary.includes(d)
-                        ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950'
-                        : 'bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700'
+                        ? 'bg-[#222222] text-white dark:bg-white dark:text-[#222222] border-transparent'
+                        : 'bg-white dark:bg-zinc-800/60 text-[#222222] dark:text-zinc-300 border-[#DDDDDD] dark:border-zinc-700 hover:border-[#222222]'
                     }`}
                   >
                     {d}
@@ -827,7 +827,7 @@ export const SmartTripBuilder: React.FC = () => {
 
             {/* Accessibility Needs */}
             <div>
-              <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-2">
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-2">
                 Accessibility Needs
               </label>
               <div className="flex flex-wrap gap-2">
@@ -836,10 +836,10 @@ export const SmartTripBuilder: React.FC = () => {
                     key={a}
                     type="button"
                     onClick={() => toggleArrayItem(accessibility, setAccessibility, a)}
-                    className={`px-4 py-2 rounded-full text-xs font-bold capitalize transition-all ${
+                    className={`px-4 py-2 rounded-full text-xs font-semibold capitalize transition-all border ${
                       accessibility.includes(a)
-                        ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950'
-                        : 'bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700'
+                        ? 'bg-[#222222] text-white dark:bg-white dark:text-[#222222] border-transparent'
+                        : 'bg-white dark:bg-zinc-800/60 text-[#222222] dark:text-zinc-300 border-[#DDDDDD] dark:border-zinc-700 hover:border-[#222222]'
                     }`}
                   >
                     {a.replace('_', ' ')}
@@ -856,17 +856,17 @@ export const SmartTripBuilder: React.FC = () => {
         {currentStep === 5 && (
           <div className="space-y-6">
             <div>
-              <h2 className="text-xl font-bold text-tripmind-charcoal-900 dark:text-white">
-                Must-Visit Sights & Review
+              <h2 className="text-xl font-bold text-[#222222] dark:text-white">
+                Must-Visit Sights &amp; Review
               </h2>
-              <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-1">
+              <p className="text-xs text-[#717171] dark:text-zinc-400 mt-1">
                 Mandatory attractions our Critic Agent will verify before finalizing your itinerary.
               </p>
             </div>
 
             {/* Must Visits Input */}
             <div>
-              <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-1.5">
                 Mandatory Must-Visit Landmarks
               </label>
               <div className="flex gap-2">
@@ -876,20 +876,20 @@ export const SmartTripBuilder: React.FC = () => {
                   value={mustVisitInput}
                   onChange={e => setMustVisitInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), addMustVisit())}
-                  className="flex-1 px-4 py-2.5 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+                  className="flex-1 px-4 py-2.5 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800/80 text-xs font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 focus:border-[#222222] dark:focus:border-white transition-colors"
                 />
                 <button
                   type="button"
                   onClick={addMustVisit}
-                  className="px-4 py-2.5 rounded-2xl bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 font-bold text-xs"
+                  className="px-4 py-2.5 rounded-xl bg-[#222222] text-white dark:bg-white dark:text-[#222222] font-semibold text-xs hover:bg-black transition-colors"
                 >
                   Add
                 </button>
               </div>
 
               {/* Quick suggestions */}
-              <div className="flex flex-wrap items-center gap-1.5 mt-2">
-                <span className="text-[10px] font-bold text-tripmind-charcoal-400">Popular:</span>
+              <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
+                <span className="text-[11px] font-medium text-[#717171] dark:text-zinc-400">Popular:</span>
                 {['Amber Palace', 'Hawa Mahal', 'Taj Mahal', 'Kashi Vishwanath', 'Basilica of Bom Jesus', 'Fort Kochi'].map(s => (
                   <button
                     key={s}
@@ -899,7 +899,7 @@ export const SmartTripBuilder: React.FC = () => {
                         setMustVisits([...mustVisits, { name: s, priority: 5 }]);
                       }
                     }}
-                    className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-tripmind-ivory-200 dark:bg-tripmind-charcoal-700 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 hover:bg-tripmind-yellow/30 transition-colors"
+                    className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-[#F7F7F7] dark:bg-zinc-800 border border-[#EBEBEB] dark:border-zinc-700 text-[#222222] dark:text-zinc-300 hover:border-[#222222] transition-colors"
                   >
                     + {s}
                   </button>
@@ -911,7 +911,7 @@ export const SmartTripBuilder: React.FC = () => {
                 {mustVisits.map((mv, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tripmind-coral/10 text-tripmind-coral border border-tripmind-coral/20 text-xs font-bold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF8F6] dark:bg-[#FF385C]/10 text-[#FF385C] border border-[#FF385C]/25 text-xs font-semibold"
                   >
                     <span>{mv.name}</span>
                     <button
@@ -928,7 +928,7 @@ export const SmartTripBuilder: React.FC = () => {
 
             {/* Excluded Sights Input */}
             <div>
-              <label className="block text-xs font-bold text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 mb-1.5">
+              <label className="block text-xs font-semibold text-[#222222] dark:text-zinc-200 mb-1.5">
                 Excluded Sights / Crowded Spots to Avoid
               </label>
               <div className="flex gap-2">
@@ -938,12 +938,12 @@ export const SmartTripBuilder: React.FC = () => {
                   value={excludedInput}
                   onChange={e => setExcludedInput(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), addExcluded())}
-                  className="flex-1 px-4 py-2.5 rounded-2xl border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 bg-tripmind-ivory/50 dark:bg-tripmind-charcoal-800 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-tripmind-yellow"
+                  className="flex-1 px-4 py-2.5 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800/80 text-xs font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 focus:border-[#222222] dark:focus:border-white transition-colors"
                 />
                 <button
                   type="button"
                   onClick={addExcluded}
-                  className="px-4 py-2.5 rounded-2xl bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 font-bold text-xs"
+                  className="px-4 py-2.5 rounded-xl bg-[#222222] text-white dark:bg-white dark:text-[#222222] font-semibold text-xs hover:bg-black transition-colors"
                 >
                   Add
                 </button>
@@ -953,13 +953,13 @@ export const SmartTripBuilder: React.FC = () => {
                 {excludedPlaces.map((ep, i) => (
                   <span
                     key={i}
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tripmind-charcoal-100 dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-600 dark:text-tripmind-charcoal-400 text-xs font-semibold"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F7F7] dark:bg-zinc-800 border border-[#EBEBEB] dark:border-zinc-700 text-[#717171] dark:text-zinc-400 text-xs font-medium"
                   >
                     <span>{ep}</span>
                     <button
                       type="button"
                       onClick={() => removeExcluded(i)}
-                      className="hover:text-tripmind-coral"
+                      className="hover:text-[#FF385C]"
                     >
                       ×
                     </button>
@@ -969,26 +969,26 @@ export const SmartTripBuilder: React.FC = () => {
             </div>
 
             {/* Pre-Flight Specification Summary Card */}
-            <div className="p-5 rounded-2xl bg-tripmind-ivory/70 dark:bg-tripmind-charcoal-800 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 space-y-3">
-              <span className="text-[10px] font-black uppercase tracking-wider text-tripmind-charcoal-400">
+            <div className="p-5 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/60 border border-[#EBEBEB] dark:border-zinc-700 space-y-3">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#717171] dark:text-zinc-400">
                 Specification Review
               </span>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                 <div>
-                  <span className="text-tripmind-charcoal-400 block text-[10px]">Destination</span>
-                  <span className="font-bold text-tripmind-charcoal-900 dark:text-white">{destinations[0]?.name}</span>
+                  <span className="text-[#717171] dark:text-zinc-400 block text-[11px]">Destination</span>
+                  <span className="font-semibold text-[#222222] dark:text-white">{destinations[0]?.name}</span>
                 </div>
                 <div>
-                  <span className="text-tripmind-charcoal-400 block text-[10px]">Window</span>
-                  <span className="font-bold text-tripmind-charcoal-900 dark:text-white">{durationDays} Days</span>
+                  <span className="text-[#717171] dark:text-zinc-400 block text-[11px]">Window</span>
+                  <span className="font-semibold text-[#222222] dark:text-white">{durationDays} Days</span>
                 </div>
                 <div>
-                  <span className="text-tripmind-charcoal-400 block text-[10px]">Party</span>
-                  <span className="font-bold text-tripmind-charcoal-900 dark:text-white">{adultsCount + childrenCount} Travelers</span>
+                  <span className="text-[#717171] dark:text-zinc-400 block text-[11px]">Party</span>
+                  <span className="font-semibold text-[#222222] dark:text-white">{adultsCount + childrenCount} Travelers</span>
                 </div>
                 <div>
-                  <span className="text-tripmind-charcoal-400 block text-[10px]">Budget Ceiling</span>
-                  <span className="font-bold text-tripmind-charcoal-900 dark:text-white">
+                  <span className="text-[#717171] dark:text-zinc-400 block text-[11px]">Budget Ceiling</span>
+                  <span className="font-semibold text-[#222222] dark:text-white">
                     {currency === 'INR' ? '₹' : currency === 'EUR' ? '€' : currency === 'GBP' ? '£' : '$'}
                     {totalBudget.toLocaleString()} {currency}
                   </span>
@@ -999,12 +999,12 @@ export const SmartTripBuilder: React.FC = () => {
         )}
 
         {/* Wizard Footer Controls */}
-        <div className="pt-6 border-t border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 flex items-center justify-between">
+        <div className="pt-6 border-t border-[#EBEBEB] dark:border-zinc-800 flex items-center justify-between">
           {currentStep > 1 ? (
             <button
               type="button"
               onClick={() => setCurrentStep(currentStep - 1)}
-              className="px-5 py-3 rounded-full border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 text-xs font-bold hover:bg-tripmind-ivory dark:hover:bg-tripmind-charcoal-800 flex items-center gap-2 transition-all"
+              className="px-5 py-2.5 rounded-full border border-[#DDDDDD] dark:border-zinc-700 text-[#222222] dark:text-zinc-200 text-xs font-semibold hover:border-[#222222] dark:hover:border-white flex items-center gap-2 transition-colors"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back</span>
@@ -1017,7 +1017,7 @@ export const SmartTripBuilder: React.FC = () => {
             <button
               type="button"
               onClick={() => setCurrentStep(currentStep + 1)}
-              className="px-7 py-3 rounded-full bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 text-xs font-black tracking-wide shadow-warm-sm hover:scale-105 active:scale-95 flex items-center gap-2 transition-all"
+              className="px-7 py-3 rounded-full bg-[#222222] text-white dark:bg-white dark:text-[#222222] text-xs font-semibold hover:bg-black dark:hover:bg-zinc-100 flex items-center gap-2 transition-colors"
             >
               <span>Continue</span>
               <ArrowRight className="w-4 h-4" />
@@ -1027,10 +1027,10 @@ export const SmartTripBuilder: React.FC = () => {
               type="button"
               onClick={handleSubmit}
               disabled={isSubmitting}
-              className="px-8 py-3.5 rounded-full bg-tripmind-yellow text-tripmind-charcoal-950 font-black text-xs tracking-wide shadow-gold-glow hover:scale-105 active:scale-95 disabled:opacity-50 flex items-center gap-2 transition-all"
+              className="px-8 py-3 rounded-full bg-[#FF385C] hover:bg-[#E00B41] text-white font-semibold text-xs shadow-sm disabled:opacity-50 flex items-center gap-2 transition-colors"
             >
-              <Sparkles className="w-4 h-4 text-tripmind-coral" />
-              <span>{isSubmitting ? 'Launching Multi-Agent Pipeline...' : 'Generate Verified Itinerary'}</span>
+              <Sparkles className="w-4 h-4" />
+              <span>{isSubmitting ? 'Launching Multi-Agent Pipeline...' : 'Generate itinerary'}</span>
             </button>
           )}
         </div>
