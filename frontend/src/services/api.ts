@@ -17,7 +17,12 @@ import {
   TravelVoucherData,
 } from '../types';
 
-const BASE_URL = '/api/v1';
+const RAW_API_URL = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
+const BASE_URL = RAW_API_URL
+  ? RAW_API_URL.endsWith('/api/v1')
+    ? RAW_API_URL
+    : `${RAW_API_URL}/api/v1`
+  : '/api/v1';
 
 class ApiClient {
   private token: string | null = null;
@@ -49,19 +54,39 @@ class ApiClient {
       headers['Authorization'] = `Bearer ${this.token}`;
     }
 
-    const response = await fetch(`${BASE_URL}${endpoint}`, {
-      ...options,
-      headers,
-    });
+    let response: Response;
+    try {
+      response = await fetch(`${BASE_URL}${endpoint}`, {
+        ...options,
+        headers,
+      });
+    } catch {
+      throw new Error('Network error: unable to connect to TripMind API server.');
+    }
 
-    const data = await response.json();
+    const rawText = await response.text();
+    let data: any = null;
+    if (rawText) {
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        data = null;
+      }
+    }
 
     if (!response.ok) {
-      const errorMsg = data?.message || data?.detail?.message || 'An error occurred';
+      if (response.status === 401 && !endpoint.startsWith('/auth/login') && !endpoint.startsWith('/auth/register')) {
+        this.setToken(null);
+      }
+      const errorMsg =
+        data?.message ||
+        data?.detail?.message ||
+        (typeof data?.detail === 'string' ? data.detail : null) ||
+        `Request failed (${response.status})`;
       throw new Error(errorMsg);
     }
 
-    return data.data;
+    return data?.data;
   }
 
   // Auth
@@ -265,6 +290,26 @@ class ApiClient {
   // Calendar & Travel Voucher Export
   getCalendarIcsUrl(tripId: string): string {
     return `${BASE_URL}/trips/${tripId}/export/calendar.ics`;
+  }
+
+  async downloadCalendarIcs(tripId: string, filename: string): Promise<void> {
+    const headers: Record<string, string> = {};
+    if (this.token) {
+      headers['Authorization'] = `Bearer ${this.token}`;
+    }
+    const response = await fetch(this.getCalendarIcsUrl(tripId), { headers });
+    if (!response.ok) {
+      throw new Error('Failed to export calendar file. Ensure an itinerary is generated first.');
+    }
+    const blob = await response.blob();
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(url);
   }
 
   async getTravelVoucher(tripId: string): Promise<TravelVoucherData> {

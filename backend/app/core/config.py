@@ -1,5 +1,7 @@
 """Application Configuration via Pydantic Settings."""
-from typing import List, Optional
+import json
+from typing import Any, List, Optional, Union
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -17,13 +19,29 @@ class Settings(BaseSettings):
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     
-    # CORS
-    BACKEND_CORS_ORIGINS: List[str] = [
+    # CORS (accepts JSON array string, comma-separated URLs, or list)
+    BACKEND_CORS_ORIGINS: Union[List[str], str] = [
         "http://localhost:5173",
         "http://localhost:3000",
         "http://127.0.0.1:5173",
         "http://127.0.0.1:3000"
     ]
+    BACKEND_CORS_ORIGIN_REGEX: Optional[str] = None
+
+    @field_validator("BACKEND_CORS_ORIGINS", mode="before")
+    @classmethod
+    def assemble_cors_origins(cls, v: Any) -> List[str]:
+        if isinstance(v, list):
+            return [str(i).strip().rstrip("/") for i in v if str(i).strip()]
+        if isinstance(v, str):
+            raw = v.strip()
+            if not raw:
+                return []
+            if raw.startswith("["):
+                parsed = json.loads(raw)
+                return [str(i).strip().rstrip("/") for i in parsed if str(i).strip()]
+            return [i.strip().rstrip("/") for i in raw.split(",") if i.strip()]
+        return []
     
     # Database (MongoDB)
     MONGODB_URI: str = "mongodb://localhost:27017"

@@ -254,6 +254,16 @@ export const TripDetailsPage: React.FC = () => {
     window.print();
   };
 
+  const handleDownloadCalendar = async () => {
+    if (!trip) return;
+    try {
+      const safeName = trip.title.trim().replace(/\s+/g, '_') || 'tripmind';
+      await api.downloadCalendarIcs(trip.id, `${safeName}_itinerary.ics`);
+    } catch (err: any) {
+      alert(err.message || 'Unable to download calendar file');
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="py-28 text-center text-xs text-[#717171] dark:text-zinc-400 flex flex-col items-center gap-3">
@@ -355,15 +365,15 @@ export const TripDetailsPage: React.FC = () => {
           </button>
 
           {itinerary && (
-            <a
-              href={api.getCalendarIcsUrl(trip.id)}
-              download={`${trip.title.replace(/\s+/g, '_')}_itinerary.ics`}
+            <button
+              type="button"
+              onClick={handleDownloadCalendar}
               className="px-4 py-2.5 rounded-full border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800 text-[#222222] dark:text-white font-semibold text-xs hover:border-[#222222] dark:hover:border-white flex items-center gap-1.5 transition-colors"
               title="Download iCalendar (.ics) for Google/Apple Calendar"
             >
               <Download className="w-3.5 h-3.5 text-[#FF385C]" />
               <span>Sync Calendar (.ics)</span>
-            </a>
+            </button>
           )}
         </div>
       </div>

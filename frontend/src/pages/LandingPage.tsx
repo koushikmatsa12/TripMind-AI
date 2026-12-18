@@ -14,6 +14,13 @@ import {
   Landmark,
   Utensils,
   FileDown,
+  MapPin,
+  Sparkles,
+  Route,
+  CheckCircle2,
+  Clock,
+  Cpu,
+  X,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { InteractiveTripStudio } from '../components/landing/InteractiveTripStudio';
@@ -148,6 +155,100 @@ const CURATED_DESTINATIONS: DestinationCard[] = [
   },
 ];
 
+const DESTINATION_DETAILS: Record<
+  string,
+  { season: string; railGateway: string; highlights: string[] }
+> = {
+  jaipur: {
+    season: 'Oct – Mar (18°–28°C)',
+    railGateway: 'Jaipur Jn (Vande Bharat / Shatabdi)',
+    highlights: ['Amber Palace & Maota Lake', 'Hawa Mahal & Jantar Mantar', 'Johari Bazaar & LMB'],
+  },
+  varanasi: {
+    season: 'Nov – Feb (14°–24°C)',
+    railGateway: 'Varanasi Jn / Banaras (Vande Bharat)',
+    highlights: ['Dashashwamedh Ganga Aarti', 'Sunrise boat past Assi Ghat', 'Sarnath Buddhist Stupa'],
+  },
+  goa: {
+    season: 'Nov – Feb (24°–31°C)',
+    railGateway: 'Madgaon / Thivim (Konkan Railway)',
+    highlights: ['Fontainhas Latin Quarter', 'Aguada & Chapora Fort views', 'Palolem southern coves'],
+  },
+  kerala: {
+    season: 'Sep – Mar (22°–29°C)',
+    railGateway: 'Ernakulam Jn / Alappuzha',
+    highlights: ['Vembanad houseboat cruise', 'Munnar misty tea estates', 'Fort Kochi Chinese nets'],
+  },
+  agra: {
+    season: 'Oct – Mar (16°–27°C)',
+    railGateway: 'Agra Cantt (Gatimaan / Vande Bharat)',
+    highlights: ['Taj Mahal at sunrise', 'Agra Fort red sandstone halls', 'Mehtab Bagh river sunset'],
+  },
+  delhi: {
+    season: 'Oct – Mar (15°–26°C)',
+    railGateway: 'New Delhi (NDLS) Metro Hub',
+    highlights: ['Humayun’s Tomb gardens', 'Qutub Minar complex', 'Chandni Chowk street trail'],
+  },
+  udaipur: {
+    season: 'Oct – Mar (17°–28°C)',
+    railGateway: 'Udaipur City (Chetak / Mewar Exp)',
+    highlights: ['Lake Pichola twilight cruise', 'City Palace courtyard museum', 'Bagore Ki Haveli evening'],
+  },
+  ladakh: {
+    season: 'Jun – Sep (10°–22°C)',
+    railGateway: 'Leh Kushok Bakula Airport / Manali Pass',
+    highlights: ['Pangong Tso glacial lake', 'Khardung La high pass', 'Nubra Valley dunes & gompas'],
+  },
+};
+
+const WORKFLOW_STAGES = [
+  {
+    id: '01',
+    name: 'Preference Agent',
+    role: 'Structured Constraint Modeling',
+    engine: 'Trip Schema & Budget Allocator',
+    summary:
+      'Normalizes origin, dates, traveler party size, dietary needs, accessibility flags, and hard INR spending ceilings.',
+    output: 'Normalized travel profile + category budget split',
+  },
+  {
+    id: '02',
+    name: 'Discovery Agent',
+    role: 'Real Coordinate Harvesting',
+    engine: 'OpenStreetMap & Overpass API',
+    summary:
+      'Queries real cultural landmarks, museums, ghats, restaurants, and markets within radius bounds around each destination.',
+    output: 'Verified POIs with lat/lng coordinates & categories',
+  },
+  {
+    id: '03',
+    name: 'OR-Tools Routing',
+    role: 'Minimal-Backtracking Sequencer',
+    engine: 'Google OR-Tools TSP Solver + OSRM',
+    summary:
+      'Orders daily activities using road travel matrices so each morning, afternoon, and evening cluster stays geographically tight.',
+    output: 'Day-by-day route timetable with transit durations',
+  },
+  {
+    id: '04',
+    name: 'Climate & Transit',
+    role: 'Heat Safety & Corridor Links',
+    engine: 'Open-Meteo Forecasts + IRCTC / RedBus',
+    summary:
+      'Scores daily heat/UV exposure for outdoor sightseeing windows and pairs Vande Bharat rail, bus, and hotel tiers.',
+    output: 'Thermal comfort score + partner booking deep links',
+  },
+  {
+    id: '05',
+    name: 'Critic & Settlement',
+    role: 'Feasibility Audit & Export',
+    engine: 'Deterministic Verifier + UPI Ledger',
+    summary:
+      'Verifies budget cap and schedule overlaps, generates bipartite UPI settlements, packing lists, and .ics calendar passes.',
+    output: 'Audited itinerary + offline Travel Pass & .ics',
+  },
+];
+
 export const LandingPage: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -160,9 +261,11 @@ export const LandingPage: React.FC = () => {
   const [heroTravelers, setHeroTravelers] = useState(2);
   const [heroBudget, setHeroBudget] = useState(35000);
 
-  // Filter & Wishlist State
+  // Filter, Interactive Architecture & Quick Peek State
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [quickPeekDest, setQuickPeekDest] = useState<DestinationCard | null>(null);
+  const [activeWorkflowIdx, setActiveWorkflowIdx] = useState<number>(2);
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     try {
       const raw = localStorage.getItem('tripmind_saved_dests');
@@ -222,12 +325,25 @@ export const LandingPage: React.FC = () => {
   return (
     <div className="w-full bg-white dark:bg-[#0F0F10] text-[#222222] dark:text-[#F4F4F5] transition-colors duration-200">
       {/* =========================================================================
-          HERO — MODERN AIRBNB × MINDTRIP GALLERY
+          HERO — ART-DIRECTED GALLERY WITH EDITORIAL ACCENTS
           ========================================================================= */}
-      <section className="pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="text-center max-w-3xl mx-auto space-y-4">
+      <section className="relative pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[420px] -z-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,56,92,0.07),_transparent_62%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(255,56,92,0.14),_transparent_60%)]"
+        />
+
+        <div className="relative z-10 text-center max-w-3xl mx-auto space-y-4 animate-fade-up">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F6] dark:bg-zinc-900 border border-[#FF385C]/20 dark:border-zinc-700 text-[11px] font-semibold text-[#222222] dark:text-zinc-200">
+            <Sparkles className="w-3.5 h-3.5 text-[#FF385C]" />
+            <span>Multi-Agent Indian Travel Studio · OpenStreetMap &amp; OR-Tools</span>
+          </div>
+
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.03em] text-[#222222] dark:text-white leading-[1.05]">
-            Where to next in India?
+            Where to next in{' '}
+            <span className="font-serif italic font-semibold text-[#FF385C] text-[1.08em]">
+              India?
+            </span>
           </h1>
           <p className="text-base sm:text-lg text-[#717171] dark:text-zinc-400 max-w-2xl mx-auto">
             Personalized multi-day trips with real map routes, Indian Railways &amp; stay links, weather windows, and shared ₹ INR budgets.
@@ -367,61 +483,98 @@ export const LandingPage: React.FC = () => {
               );
             })}
           </div>
+          {/* Subtle Trust Strip */}
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11px] font-medium text-[#717171] dark:text-zinc-400">
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#008A05]" />
+              <span>Real OpenStreetMap spots</span>
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Train className="w-3.5 h-3.5 text-[#FF385C]" />
+              <span>Vande Bharat &amp; RedBus links</span>
+            </span>
+            <span className="flex items-center gap-1.5">
+              <Wallet className="w-3.5 h-3.5 text-[#222222] dark:text-zinc-300" />
+              <span>INR UPI expense splitter</span>
+            </span>
+          </div>
         </div>
 
         {/* Lush Asymmetric Photo Showcase Mosaic */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-3 h-auto md:h-[430px]">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 h-auto md:h-[440px]">
           {/* Primary Wide Frame */}
           <div
             onClick={() => handlePlanDestination(CURATED_DESTINATIONS[0])}
-            className="md:col-span-7 relative rounded-2xl md:rounded-l-3xl md:rounded-r-xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group h-64 md:h-full"
+            className="md:col-span-7 relative rounded-2xl md:rounded-l-3xl md:rounded-r-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group h-64 md:h-full shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
           >
             <img
               src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1400&q=85"
               alt="Amber Palace, Jaipur"
               className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent flex items-end p-6">
+            {/* Top Restrained Architectural Telemetry Pills */}
+            <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+              <span className="px-3 py-1.5 rounded-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md text-[11px] font-semibold text-[#222222] dark:text-white shadow-sm flex items-center gap-1.5">
+                <Route className="w-3.5 h-3.5 text-[#FF385C]" />
+                <span>9 Stops · OR-Tools Route</span>
+              </span>
+              <span className="hidden sm:inline-flex px-3 py-1.5 rounded-full bg-[#222222]/85 backdrop-blur-md text-[11px] font-semibold text-white">
+                ~₹21,483 · 78/100 Comfort
+              </span>
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent flex items-end justify-between p-6">
               <div className="text-white">
                 <p className="text-xs font-medium text-white/85">Rajasthan · 3 days · ~₹2,800/day</p>
                 <h2 className="text-2xl font-bold tracking-tight">Jaipur Royal Circuit</h2>
               </div>
+              <span className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#222222] text-xs font-semibold opacity-95 group-hover:bg-[#FF385C] group-hover:text-white transition-colors">
+                <span>Build route</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             </div>
           </div>
 
           {/* Right Stacked Photo Pair */}
-          <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 md:grid-rows-2 gap-3 h-44 md:h-full">
+          <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 md:grid-rows-2 gap-3.5 h-44 md:h-full">
             <div
               onClick={() => handlePlanDestination(CURATED_DESTINATIONS[3])}
-              className="relative rounded-2xl md:rounded-tr-3xl md:rounded-tl-xl md:rounded-b-xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group"
+              className="relative rounded-2xl md:rounded-tr-3xl md:rounded-tl-2xl md:rounded-b-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
             >
               <img
                 src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85"
                 alt="Kerala Backwaters"
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent flex items-end p-4 sm:p-5">
+              <span className="hidden sm:inline-flex absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/90 text-[#222222] text-[10px] font-semibold">
+                Backwaters &amp; Tea
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent flex items-end justify-between p-4 sm:p-5">
                 <div className="text-white">
                   <p className="text-[11px] font-medium text-white/85">Kerala · 5 days</p>
                   <h3 className="text-base sm:text-lg font-bold">Munnar &amp; Alleppey</h3>
                 </div>
+                <ArrowRight className="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </div>
 
             <div
               onClick={() => handlePlanDestination(CURATED_DESTINATIONS[2])}
-              className="relative rounded-2xl md:rounded-br-3xl md:rounded-bl-xl md:rounded-t-xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group"
+              className="relative rounded-2xl md:rounded-br-3xl md:rounded-bl-2xl md:rounded-t-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
             >
               <img
                 src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=85"
                 alt="Goa Coastline"
                 className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent flex items-end p-4 sm:p-5">
+              <span className="hidden sm:inline-flex absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/90 text-[#222222] text-[10px] font-semibold">
+                Coastal &amp; Heritage
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent flex items-end justify-between p-4 sm:p-5">
                 <div className="text-white">
                   <p className="text-[11px] font-medium text-white/85">Konkan Coast · 4 days</p>
                   <h3 className="text-base sm:text-lg font-bold">Goa Beaches &amp; Latin Quarter</h3>
                 </div>
+                <ArrowRight className="w-4 h-4 text-white opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             </div>
           </div>
@@ -482,7 +635,7 @@ export const LandingPage: React.FC = () => {
               return (
                 <div
                   key={dest.id}
-                  onClick={() => handlePlanDestination(dest)}
+                  onClick={() => setQuickPeekDest(dest)}
                   className="group cursor-pointer space-y-3 transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   {/* Full-Bleed Rounded Image */}
@@ -492,11 +645,14 @@ export const LandingPage: React.FC = () => {
                       alt={`${dest.name}, ${dest.region}`}
                       className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                     />
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm text-[10px] font-semibold text-[#222222] dark:text-zinc-100 shadow-sm">
+                      {dest.tag}
+                    </span>
                     <button
                       type="button"
                       onClick={e => toggleSaveDestination(e, dest.id)}
                       aria-label={`Save ${dest.name}`}
-                      className="absolute top-3 right-3 p-2 rounded-full bg-black/20 hover:bg-black/40 backdrop-blur-sm transition-colors"
+                      className="absolute top-3 right-3 p-2 rounded-full bg-black/25 hover:bg-black/45 backdrop-blur-sm transition-colors"
                     >
                       <Heart
                         className={`w-4 h-4 ${
@@ -504,10 +660,22 @@ export const LandingPage: React.FC = () => {
                         }`}
                       />
                     </button>
-                    <span className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-white/95 dark:bg-zinc-900/95 text-[#222222] dark:text-white text-[11px] font-semibold opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 flex items-center gap-1 shadow-sm">
-                      <span>Plan trip</span>
-                      <ArrowRight className="w-3 h-3 text-[#FF385C]" />
-                    </span>
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                      <span className="px-2.5 py-1 rounded-full bg-white/95 dark:bg-zinc-900/95 text-[#222222] dark:text-white text-[11px] font-semibold shadow-sm">
+                        Quick peek
+                      </span>
+                      <button
+                        type="button"
+                        onClick={e => {
+                          e.stopPropagation();
+                          handlePlanDestination(dest);
+                        }}
+                        className="px-2.5 py-1 rounded-full bg-[#FF385C] hover:bg-[#E00B41] text-white text-[11px] font-semibold flex items-center gap-1 shadow-sm"
+                      >
+                        <span>Plan</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    </div>
                   </div>
 
                   {/* Clean Editorial Typography Below Image */}
@@ -562,50 +730,97 @@ export const LandingPage: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          SECTION 3: HOW IT WORKS (CLEAN 4-COLUMN GALLERY STRIP)
+          SECTION 3: INTERACTIVE MULTI-AGENT ARCHITECTURE TIMELINE
           ========================================================================= */}
       <section id="how-it-works" className="py-16 sm:py-20 bg-[#F7F7F7] dark:bg-zinc-950 border-y border-[#EBEBEB] dark:border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-xl mb-12 space-y-2">
-            <span className="text-xs font-semibold text-[#FF385C]">How it works</span>
-            <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#222222] dark:text-white">
-              Thoughtful trips in minutes
-            </h2>
-            <p className="text-sm text-[#717171] dark:text-zinc-400">
-              Built around realistic driving times, verified sights, Indian train options, and shared rupee budgets.
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div className="max-w-xl space-y-2">
+              <span className="text-xs font-semibold text-[#FF385C]">Multi-agent workflow</span>
+              <h2 className="text-3xl font-bold tracking-[-0.02em] text-[#222222] dark:text-white">
+                How our agents build your route
+              </h2>
+              <p className="text-sm text-[#717171] dark:text-zinc-400">
+                Select any agent stage below to inspect its real inputs, deterministic optimizer, and output contract.
+              </p>
+            </div>
+            <Link
+              to="/trips/new"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#222222] dark:text-white hover:text-[#FF385C] transition-colors shrink-0"
+            >
+              <span>Run live pipeline</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {[
-              {
-                num: '01',
-                title: 'Share your preferences',
-                desc: 'Pick origin, destinations, dates, traveler count, and your ₹ INR budget cap.',
-              },
-              {
-                num: '02',
-                title: 'Sequence stops smartly',
-                desc: 'Nearby landmarks are grouped together using OpenStreetMap & OSRM road times.',
-              },
-              {
-                num: '03',
-                title: 'Check trains & stays',
-                desc: 'Compare Vande Bharat trains, RedBus coaches, and hotel tiers with transparent partner links.',
-              },
-              {
-                num: '04',
-                title: 'Split & travel offline',
-                desc: 'Settle group bills via UPI links, sync .ics calendars, and carry your travel pass.',
-              },
-            ].map(step => (
-              <div key={step.num} className="space-y-2.5">
-                <span className="text-sm font-bold text-[#FF385C]">{step.num}</span>
-                <h3 className="text-base font-bold text-[#222222] dark:text-white">{step.title}</h3>
-                <p className="text-xs text-[#717171] dark:text-zinc-400 leading-relaxed">{step.desc}</p>
-              </div>
-            ))}
+          {/* Interactive Connected Pipeline Nodes */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            {WORKFLOW_STAGES.map((stage, idx) => {
+              const isActive = activeWorkflowIdx === idx;
+              return (
+                <button
+                  key={stage.id}
+                  type="button"
+                  onClick={() => setActiveWorkflowIdx(idx)}
+                  className={`text-left p-4 rounded-2xl border transition-all ${
+                    isActive
+                      ? 'bg-white dark:bg-zinc-900 border-[#FF385C] shadow-[0_8px_24px_rgba(255,56,92,0.12)] ring-1 ring-[#FF385C]'
+                      : 'bg-white/75 dark:bg-zinc-900/60 border-[#EBEBEB] dark:border-zinc-800 hover:border-[#222222] dark:hover:border-zinc-600'
+                  }`}
+                >
+                  <div className="flex items-center justify-between mb-2">
+                    <span
+                      className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
+                        isActive
+                          ? 'bg-[#FF385C] text-white'
+                          : 'bg-[#F7F7F7] dark:bg-zinc-800 text-[#717171] dark:text-zinc-400'
+                      }`}
+                    >
+                      {stage.id}
+                    </span>
+                    <Cpu className={`w-3.5 h-3.5 ${isActive ? 'text-[#FF385C]' : 'text-[#717171]'}`} />
+                  </div>
+                  <h3 className="text-sm font-bold text-[#222222] dark:text-white">{stage.name}</h3>
+                  <p className="text-[11px] text-[#717171] dark:text-zinc-400 mt-0.5">{stage.role}</p>
+                </button>
+              );
+            })}
           </div>
+
+          {/* Active Agent Inspector Panel */}
+          {WORKFLOW_STAGES[activeWorkflowIdx] && (
+            <div className="mt-5 p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-800 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div className="lg:col-span-7 space-y-1.5">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#FF385C]">
+                  Stage {WORKFLOW_STAGES[activeWorkflowIdx].id} · {WORKFLOW_STAGES[activeWorkflowIdx].name}
+                </span>
+                <h3 className="text-lg font-bold text-[#222222] dark:text-white">
+                  {WORKFLOW_STAGES[activeWorkflowIdx].role}
+                </h3>
+                <p className="text-xs text-[#717171] dark:text-zinc-400 leading-relaxed">
+                  {WORKFLOW_STAGES[activeWorkflowIdx].summary}
+                </p>
+              </div>
+              <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div className="p-3.5 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/70 border border-[#EBEBEB] dark:border-zinc-700">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#717171] block">
+                    Engine / Source
+                  </span>
+                  <span className="font-semibold text-[#222222] dark:text-white mt-1 block">
+                    {WORKFLOW_STAGES[activeWorkflowIdx].engine}
+                  </span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/70 border border-[#EBEBEB] dark:border-zinc-700">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#717171] block">
+                    Artifact Output
+                  </span>
+                  <span className="font-semibold text-[#008A05] dark:text-emerald-400 mt-1 block">
+                    {WORKFLOW_STAGES[activeWorkflowIdx].output}
+                  </span>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
@@ -702,6 +917,129 @@ export const LandingPage: React.FC = () => {
           </div>
         </div>
       </section>
+
+      {/* =========================================================================
+          INTERACTIVE DESTINATION QUICK-PEEK MODAL
+          ========================================================================= */}
+      {quickPeekDest && (
+        <div
+          onClick={() => setQuickPeekDest(null)}
+          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-sm flex items-center justify-center p-4"
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            className="max-w-xl w-full rounded-3xl overflow-hidden bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-800 shadow-[0_24px_60px_rgba(0,0,0,0.28)]"
+          >
+            <div className="relative h-56 sm:h-64 bg-zinc-900">
+              <img
+                src={quickPeekDest.imageUrl}
+                alt={`${quickPeekDest.name}, ${quickPeekDest.region}`}
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
+              <button
+                type="button"
+                onClick={() => setQuickPeekDest(null)}
+                aria-label="Close destination preview"
+                className="absolute top-4 right-4 p-2 rounded-full bg-black/40 hover:bg-black/65 text-white transition-colors"
+              >
+                <X className="w-4 h-4" />
+              </button>
+              <div className="absolute bottom-4 left-5 right-5 text-white">
+                <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/20 backdrop-blur-sm text-[10px] font-semibold mb-1.5">
+                  {quickPeekDest.tag} · {quickPeekDest.region}
+                </span>
+                <h3 className="text-2xl font-bold tracking-tight">
+                  {quickPeekDest.name}, {quickPeekDest.country}
+                </h3>
+              </div>
+            </div>
+
+            <div className="p-6 space-y-5">
+              <p className="text-xs sm:text-sm text-[#717171] dark:text-zinc-300 leading-relaxed">
+                {quickPeekDest.description}
+              </p>
+
+              <div className="grid grid-cols-3 gap-3 text-xs">
+                <div className="p-3 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/70 border border-[#EBEBEB] dark:border-zinc-700">
+                  <span className="text-[10px] text-[#717171] flex items-center gap-1">
+                    <Clock className="w-3 h-3 text-[#FF385C]" />
+                    <span>Ideal Stay</span>
+                  </span>
+                  <span className="font-bold text-[#222222] dark:text-white mt-0.5 block">
+                    {quickPeekDest.recommendedDays}
+                  </span>
+                </div>
+                <div className="p-3 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/70 border border-[#EBEBEB] dark:border-zinc-700">
+                  <span className="text-[10px] text-[#717171] flex items-center gap-1">
+                    <Wallet className="w-3 h-3 text-[#008A05]" />
+                    <span>Daily Est.</span>
+                  </span>
+                  <span className="font-bold text-[#222222] dark:text-white mt-0.5 block">
+                    ₹{quickPeekDest.budgetPerDay.toLocaleString()}/day
+                  </span>
+                </div>
+                <div className="p-3 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/70 border border-[#EBEBEB] dark:border-zinc-700">
+                  <span className="text-[10px] text-[#717171] flex items-center gap-1">
+                    <CloudSun className="w-3 h-3 text-[#FF385C]" />
+                    <span>Best Window</span>
+                  </span>
+                  <span className="font-bold text-[#222222] dark:text-white mt-0.5 block truncate">
+                    {DESTINATION_DETAILS[quickPeekDest.id]?.season || 'Oct – Mar'}
+                  </span>
+                </div>
+              </div>
+
+              {DESTINATION_DETAILS[quickPeekDest.id] && (
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-semibold text-[#222222] dark:text-zinc-200">
+                      Key Highlights
+                    </span>
+                    <span className="text-[#717171] dark:text-zinc-400 flex items-center gap-1">
+                      <MapPin className="w-3 h-3 text-[#FF385C]" />
+                      <span>{DESTINATION_DETAILS[quickPeekDest.id].railGateway}</span>
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {DESTINATION_DETAILS[quickPeekDest.id].highlights.map(item => (
+                      <span
+                        key={item}
+                        className="px-3 py-1 rounded-full bg-[#F7F7F7] dark:bg-zinc-800 border border-[#EBEBEB] dark:border-zinc-700 text-xs font-medium text-[#222222] dark:text-zinc-200"
+                      >
+                        {item}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <div className="pt-2 flex items-center justify-between gap-3">
+                <button
+                  type="button"
+                  onClick={e => toggleSaveDestination(e, quickPeekDest.id)}
+                  className="px-4 py-2.5 rounded-full border border-[#DDDDDD] dark:border-zinc-700 text-xs font-semibold text-[#222222] dark:text-white hover:border-[#222222] flex items-center gap-1.5 transition-colors"
+                >
+                  <Heart
+                    className={`w-3.5 h-3.5 ${
+                      savedIds.includes(quickPeekDest.id) ? 'fill-[#FF385C] text-[#FF385C]' : ''
+                    }`}
+                  />
+                  <span>{savedIds.includes(quickPeekDest.id) ? 'Saved' : 'Save'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handlePlanDestination(quickPeekDest)}
+                  className="flex-1 py-2.5 px-6 rounded-full bg-[#FF385C] hover:bg-[#E00B41] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
+                >
+                  <span>Build {quickPeekDest.name} Itinerary</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

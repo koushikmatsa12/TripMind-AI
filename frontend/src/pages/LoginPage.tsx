@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export const LoginPage: React.FC = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const rawRedirect = searchParams.get('redirect') || '';
+  const redirectTarget = rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/dashboard';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -18,7 +21,7 @@ export const LoginPage: React.FC = () => {
     setIsSubmitting(true);
     try {
       await login({ email, password });
-      navigate('/dashboard');
+      navigate(redirectTarget, { replace: true });
     } catch (err: any) {
       setErrorMsg(err.message || 'Invalid email or password');
     } finally {
@@ -103,7 +106,10 @@ export const LoginPage: React.FC = () => {
           <div className="pt-4 border-t border-[#EBEBEB] dark:border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#717171] dark:text-zinc-400">
             <div>
               New here?{' '}
-              <Link to="/register" className="font-semibold text-[#222222] dark:text-white underline">
+              <Link
+                to={rawRedirect ? `/register?redirect=${encodeURIComponent(rawRedirect)}` : '/register'}
+                className="font-semibold text-[#222222] dark:text-white underline"
+              >
                 Create an account
               </Link>
             </div>

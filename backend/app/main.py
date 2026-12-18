@@ -50,10 +50,21 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.BACKEND_CORS_ORIGINS,
+    allow_origin_regex=settings.BACKEND_CORS_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
+
 
 # Exception handlers
 @app.exception_handler(TripMindException)
@@ -79,6 +90,20 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
     )
 
 
+@app.exception_handler(Exception)
+async def unhandled_exception_handler(request: Request, exc: Exception):
+    logger.exception("Unhandled server exception on %s %s", request.method, request.url.path)
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={
+            "success": False,
+            "data": None,
+            "message": str(exc) if settings.DEBUG else "Internal server error",
+            "errors": None,
+        },
+    )
+
+
 # Include API v1 Routers
 api_v1_prefix = settings.API_V1_STR
 app.include_router(health_router, prefix=api_v1_prefix)
@@ -100,5 +125,21 @@ async def root():
         "name": settings.PROJECT_NAME,
         "version": settings.VERSION,
         "status": "operational",
-        "docs": f"{api_v1_prefix}/docs" if settings.DEBUG else None
+        "docs": "/docs" if settings.DEBUG else None
+    }
+
+
+@app.get("/health")
+async def root_health():
+    db_status = await db_manager.health_check()
+    return {
+        "success": True,
+        "data": {
+            "status": "healthy" if db_status.get("connected") else "unhealthy",
+            "version": settings.VERSION,
+            "environment": settings.ENVIRONMENT,
+            "database": db_status,
+        },
+        "message": "System health check",
+        "errors": None,
     }

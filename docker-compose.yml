@@ -32,7 +32,8 @@ services:
       - DEBUG=false
       - MONGODB_URI=mongodb://mongodb:27017
       - MONGODB_DB_NAME=tripmind_ai
-      - SECRET_KEY=replace-with-production-secure-random-secret-key-32chars
+      - SECRET_KEY=${SECRET_KEY:-replace-with-production-secure-random-secret-key-32chars}
+      - BACKEND_CORS_ORIGINS=${BACKEND_CORS_ORIGINS:-["http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173"]}
       - AI_INFERENCE_PROVIDER=ollama
       - OLLAMA_BASE_URL=http://host.docker.internal:11434
     depends_on:
