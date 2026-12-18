@@ -83,9 +83,9 @@ export const PackingListWidget: React.FC<PackingListWidgetProps> = ({ tripId, is
 
   if (loading) {
     return (
-      <div className="p-12 text-center rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 space-y-3 shadow-warm-sm">
-        <div className="w-8 h-8 border-3 border-tripmind-yellow border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="text-xs font-bold text-tripmind-charcoal-600 dark:text-tripmind-charcoal-300">
+      <div className="p-12 text-center rounded-2xl bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-800 space-y-3">
+        <div className="w-7 h-7 border-2 border-[#FF385C] border-t-transparent rounded-full animate-spin mx-auto" />
+        <p className="text-xs font-medium text-[#717171] dark:text-zinc-400">
           Generating climate-aware packing checklist...
         </p>
       </div>
@@ -94,11 +94,11 @@ export const PackingListWidget: React.FC<PackingListWidgetProps> = ({ tripId, is
 
   if (error || !packingData) {
     return (
-      <div className="p-8 text-center rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-coral/20 space-y-3">
-        <p className="text-xs font-bold text-tripmind-coral">{error || 'Unable to load packing checklist'}</p>
+      <div className="p-8 text-center rounded-2xl bg-white dark:bg-zinc-900 border border-rose-200 dark:border-rose-900/50 space-y-3">
+        <p className="text-xs font-semibold text-[#FF385C]">{error || 'Unable to load packing checklist'}</p>
         <button
           onClick={fetchPackingList}
-          className="px-4 py-2 rounded-full bg-tripmind-charcoal-900 text-white text-xs font-bold"
+          className="px-4 py-2 rounded-full bg-[#222222] text-white text-xs font-semibold"
         >
           Retry
         </button>
@@ -129,55 +129,55 @@ export const PackingListWidget: React.FC<PackingListWidgetProps> = ({ tripId, is
   return (
     <div className="space-y-6">
       {/* Overview & Progress Card */}
-      <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm space-y-5">
+      <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-800 shadow-[0_2px_12px_rgba(0,0,0,0.03)] space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tripmind-yellow-100 dark:bg-tripmind-yellow-900/40 border border-tripmind-yellow-300 dark:border-tripmind-yellow-700/50 text-tripmind-charcoal-900 dark:text-tripmind-yellow-300 text-xs font-bold uppercase tracking-wider mb-2">
-              <Briefcase className="w-3.5 h-3.5 text-tripmind-coral" />
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF8F6] dark:bg-[#FF385C]/10 border border-[#FF385C]/20 text-[#FF385C] text-[11px] font-semibold uppercase tracking-wider mb-2">
+              <Briefcase className="w-3.5 h-3.5" />
               <span>Smart Packing Assistant</span>
             </div>
-            <h3 className="text-xl font-black text-tripmind-charcoal-900 dark:text-white">
+            <h3 className="text-xl font-bold text-[#222222] dark:text-white">
               Prepared for {packingData.destination}
             </h3>
-            <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-0.5">
+            <p className="text-xs text-[#717171] dark:text-zinc-400 mt-0.5">
               Calibrated for local climate ({packingData.season_or_weather}), temple modesty dress codes, and day-to-day transit.
             </p>
           </div>
 
           {/* Progress Indicator */}
           <div className="sm:text-right">
-            <span className="text-xs font-bold uppercase tracking-wider text-tripmind-charcoal-400">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-[#717171]">
               Checklist Progress
             </span>
-            <div className="text-2xl font-black text-tripmind-charcoal-900 dark:text-white">
+            <div className="text-2xl font-bold text-[#222222] dark:text-white">
               {packingData.packed_items}{' '}
-              <span className="text-sm font-normal text-tripmind-charcoal-400">
+              <span className="text-sm font-normal text-[#717171]">
                 / {packingData.total_items} items
               </span>
             </div>
-            <span className="text-[11px] font-bold text-tripmind-forest dark:text-emerald-400">
+            <span className="text-[11px] font-semibold text-[#008A05] dark:text-emerald-400">
               {completionPct}% Ready for Departure
             </span>
           </div>
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full bg-tripmind-ivory-200 dark:bg-tripmind-charcoal-800 h-2.5 rounded-full overflow-hidden">
+        <div className="w-full bg-[#EBEBEB] dark:bg-zinc-800 h-2 rounded-full overflow-hidden">
           <div
-            className="bg-tripmind-yellow h-full rounded-full transition-all duration-300 ease-out"
+            className="bg-[#008A05] dark:bg-emerald-400 h-full rounded-full transition-all duration-300 ease-out"
             style={{ width: `${completionPct}%` }}
           />
         </div>
 
         {/* Expert Regional Travel Tips */}
         {packingData.custom_tips && packingData.custom_tips.length > 0 && (
-          <div className="p-4 rounded-2xl bg-tripmind-yellow-50 dark:bg-tripmind-charcoal-800/80 border border-tripmind-yellow-200 dark:border-tripmind-charcoal-700 flex items-start gap-3">
-            <Info className="w-4 h-4 text-tripmind-coral flex-shrink-0 mt-0.5" />
+          <div className="p-4 rounded-xl bg-[#F7F7F7] dark:bg-zinc-800/60 border border-[#EBEBEB] dark:border-zinc-700 flex items-start gap-3">
+            <Info className="w-4 h-4 text-[#FF385C] flex-shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <span className="text-[11px] font-black uppercase tracking-wider text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200 block">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#222222] dark:text-zinc-200 block">
                 Destination Advisory
               </span>
-              <ul className="text-xs text-tripmind-charcoal-600 dark:text-tripmind-charcoal-300 space-y-1 list-disc list-inside">
+              <ul className="text-xs text-[#717171] dark:text-zinc-300 space-y-1 list-disc list-inside">
                 {packingData.custom_tips.map((tip, idx) => (
                   <li key={idx}>{tip}</li>
                 ))}
@@ -201,15 +201,15 @@ export const PackingListWidget: React.FC<PackingListWidgetProps> = ({ tripId, is
             <button
               key={catKey}
               onClick={() => setActiveCategory(catKey)}
-              className={`px-4 py-2 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 border ${
+              className={`px-4 py-2 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 border ${
                 activeCategory === catKey
-                  ? 'bg-tripmind-charcoal-900 text-white dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950 border-transparent shadow-warm-sm'
-                  : 'bg-white dark:bg-tripmind-charcoal-900 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 hover:border-tripmind-yellow'
+                  ? 'bg-[#222222] text-white dark:bg-white dark:text-[#222222] border-transparent shadow-sm'
+                  : 'bg-white dark:bg-zinc-900 text-[#222222] dark:text-zinc-300 border-[#DDDDDD] dark:border-zinc-800 hover:border-[#222222]'
               }`}
             >
               {config.icon}
               <span>{config.label}</span>
-              <span className="text-[10px] opacity-75 font-black">({count})</span>
+              <span className="text-[11px] opacity-75">({count})</span>
             </button>
           );
         })}
@@ -221,10 +221,10 @@ export const PackingListWidget: React.FC<PackingListWidgetProps> = ({ tripId, is
           <div
             key={item.id}
             onClick={() => handleToggleItem(item.id, item.is_packed)}
-            className={`p-4 rounded-3xl border transition-all cursor-pointer flex items-start justify-between gap-3 ${
+            className={`p-4 rounded-2xl border transition-colors cursor-pointer flex items-start justify-between gap-3 ${
               item.is_packed
-                ? 'bg-emerald-50/50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/40 opacity-75'
-                : 'bg-white dark:bg-tripmind-charcoal-900 border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 hover:border-tripmind-yellow shadow-warm-sm'
+                ? 'bg-emerald-50/40 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800/40 opacity-80'
+                : 'bg-white dark:bg-zinc-900 border-[#EBEBEB] dark:border-zinc-800 hover:border-[#222222]'
             }`}
           >
             <div className="flex items-start gap-3">
@@ -232,8 +232,8 @@ export const PackingListWidget: React.FC<PackingListWidgetProps> = ({ tripId, is
                 type="button"
                 className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 transition-all ${
                   item.is_packed
-                    ? 'bg-emerald-600 text-white'
-                    : 'border-2 border-tripmind-charcoal-300 dark:border-tripmind-charcoal-600 hover:border-tripmind-yellow'
+                    ? 'bg-[#008A05] text-white'
+                    : 'border-2 border-[#B0B0B0] dark:border-zinc-600 hover:border-[#222222]'
                 }`}
               >
                 {item.is_packed ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : null}
@@ -242,32 +242,32 @@ export const PackingListWidget: React.FC<PackingListWidgetProps> = ({ tripId, is
               <div className="space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h4
-                    className={`font-black text-sm text-tripmind-charcoal-900 dark:text-white ${
-                      item.is_packed ? 'line-through text-tripmind-charcoal-400 dark:text-tripmind-charcoal-500' : ''
+                    className={`font-bold text-sm text-[#222222] dark:text-white ${
+                      item.is_packed ? 'line-through text-[#717171] dark:text-zinc-500' : ''
                     }`}
                   >
                     {item.name}
                   </h4>
                   {item.recommended_qty > 1 && (
-                    <span className="text-[10px] font-black px-2 py-0.5 rounded-full bg-tripmind-yellow-100 text-tripmind-charcoal-900 dark:bg-tripmind-yellow-900/60 dark:text-tripmind-yellow">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#F7F7F7] border border-[#EBEBEB] text-[#222222] dark:bg-zinc-800 dark:border-zinc-700 dark:text-zinc-200">
                       Qty: {item.recommended_qty}
                     </span>
                   )}
                   {item.is_essential && (
-                    <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-tripmind-coral/10 text-tripmind-coral border border-tripmind-coral/20">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-[#FFF8F6] dark:bg-[#FF385C]/10 text-[#FF385C] border border-[#FF385C]/25">
                       Essential
                     </span>
                   )}
                 </div>
 
                 {item.notes && (
-                  <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 leading-relaxed">
+                  <p className="text-xs text-[#717171] dark:text-zinc-400 leading-relaxed">
                     {item.notes}
                   </p>
                 )}
 
                 {item.reason && (
-                  <span className="text-[10px] font-semibold text-tripmind-forest dark:text-emerald-400 block">
+                  <span className="text-[11px] font-medium text-[#008A05] dark:text-emerald-400 block">
                     Purpose: {item.reason}
                   </span>
                 )}
