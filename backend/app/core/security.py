@@ -1,6 +1,7 @@
 """Security primitives: Argon2id password hashing and JWT token handling."""
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, Optional, Union
+from uuid import uuid4
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError, VerificationError, InvalidHashError
 from jose import jwt, JWTError
@@ -33,9 +34,10 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
 def create_access_token(
     subject: Union[str, Any],
     expires_delta: Optional[timedelta] = None,
-    claims: Optional[Dict[str, Any]] = None
+    claims: Optional[Dict[str, Any]] = None,
+    token_version: int = 0
 ) -> str:
-    """Create a signed JWT access token."""
+    """Create a signed JWT access token with unique jti and token version."""
     now = datetime.now(timezone.utc)
     if expires_delta:
         expire = now + expires_delta
@@ -45,7 +47,9 @@ def create_access_token(
     to_encode = {
         "exp": expire,
         "iat": now,
+        "jti": uuid4().hex,
         "sub": str(subject),
+        "tv": int(token_version),
         "type": "access_token"
     }
     if claims:
@@ -62,6 +66,8 @@ def decode_token(token: str) -> Optional[Dict[str, Any]]:
             settings.SECRET_KEY,
             algorithms=[settings.ALGORITHM]
         )
+        if payload.get("type") != "access_token" or "sub" not in payload:
+            return None
         return payload
     except JWTError:
         return None

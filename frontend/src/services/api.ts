@@ -123,6 +123,28 @@ class ApiClient {
     this.setToken(null);
   }
 
+  async changePassword(currentPassword: string, newPassword: string) {
+    const data = await this.request<{ access_token: string; user_id: string; email: string; username: string; full_name: string }>(
+      '/auth/change-password',
+      {
+        method: 'POST',
+        body: JSON.stringify({
+          current_password: currentPassword,
+          new_password: newPassword,
+        }),
+      }
+    );
+    this.setToken(data.access_token);
+    return data;
+  }
+
+  async logoutAllSessions() {
+    await this.request<{ revoked: boolean }>('/auth/logout-all', {
+      method: 'POST',
+    });
+    this.setToken(null);
+  }
+
   // Trips
   async createTrip(tripData: any): Promise<Trip> {
     return this.request<Trip>('/trips/', {

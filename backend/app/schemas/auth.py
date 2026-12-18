@@ -1,9 +1,16 @@
 """Authentication and user schemas."""
 from datetime import datetime, timezone
+import re
 from typing import List, Optional
-from pydantic import EmailStr, Field
+from pydantic import EmailStr, Field, field_validator
 
 from app.schemas.common import BaseSchema
+
+
+def _validate_password_strength(value: str) -> str:
+    if not re.search(r"[A-Za-z]", value) or not re.search(r"\d", value):
+        raise ValueError("Password must contain at least one letter and one number.")
+    return value
 
 
 class TravelPreferences(BaseSchema):
@@ -19,15 +26,30 @@ class TravelPreferences(BaseSchema):
 
 class UserRegister(BaseSchema):
     email: EmailStr
-    username: str = Field(..., min_length=3, max_length=50)
+    username: str = Field(..., min_length=3, max_length=50, pattern=r"^[a-zA-Z0-9_-]+$")
     full_name: str = Field(..., min_length=1, max_length=100)
     password: str = Field(..., min_length=8, max_length=128)
     preferences: Optional[TravelPreferences] = None
+
+    @field_validator("password")
+    @classmethod
+    def check_password_strength(cls, v: str) -> str:
+        return _validate_password_strength(v)
 
 
 class UserLogin(BaseSchema):
     email: EmailStr
     password: str
+
+
+class PasswordChangeRequest(BaseSchema):
+    current_password: str = Field(..., min_length=1)
+    new_password: str = Field(..., min_length=8, max_length=128)
+
+    @field_validator("new_password")
+    @classmethod
+    def check_new_password_strength(cls, v: str) -> str:
+        return _validate_password_strength(v)
 
 
 class TokenResponse(BaseSchema):

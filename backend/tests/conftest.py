@@ -8,6 +8,7 @@ from httpx import ASGITransport, AsyncClient
 
 from app.core.config import settings
 from app.core.database import db_manager
+from app.core.rate_limit import rate_limiter
 from app.core.security import create_access_token, hash_password
 from app.main import app
 from app.schemas.trip import AccommodationType, LocationRef, MustVisitConstraint, PaceLevel, TripCreate
@@ -16,6 +17,7 @@ from app.schemas.trip import AccommodationType, LocationRef, MustVisitConstraint
 @pytest_asyncio.fixture(autouse=True)
 async def setup_test_db():
     """Use an isolated mongomock_motor database for tests."""
+    rate_limiter.clear()
     mock_client = mongomock_motor.AsyncMongoMockClient()
     db_manager.client = mock_client
     db_manager.db = mock_client["test_tripmind"]
@@ -23,6 +25,7 @@ async def setup_test_db():
     db_manager.is_connected = True
     await db_manager.ensure_indexes()
     yield db_manager.db
+    rate_limiter.clear()
     mock_client.close()
 
 

@@ -1,7 +1,7 @@
 """Application Configuration via Pydantic Settings."""
 import json
 from typing import Any, List, Optional, Union
-from pydantic import field_validator
+from pydantic import field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -76,6 +76,21 @@ class Settings(BaseSettings):
         case_sensitive=True,
         extra="ignore"
     )
+
+    @model_validator(mode="after")
+    def validate_production_security(self) -> "Settings":
+        if self.ENVIRONMENT.lower() == "production":
+            insecure_markers = (
+                "dev-insecure",
+                "change-this",
+                "replace-with-production",
+                "secret-key-prod-cloud",
+            )
+            if len(self.SECRET_KEY) < 32 or any(m in self.SECRET_KEY.lower() for m in insecure_markers):
+                raise ValueError(
+                    "Production deployment requires a unique >=32-char cryptographic SECRET_KEY."
+                )
+        return self
 
 
 settings = Settings()

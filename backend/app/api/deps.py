@@ -36,6 +36,9 @@ async def get_current_user(
     
     if not user.get("is_active", True):
         raise ForbiddenException("User account is inactive")
+
+    if int(payload.get("tv", 0)) != int(user.get("token_version", 0)):
+        raise UnauthorizedException("Session expired or revoked. Please sign in again.")
         
     user["_id"] = str(user["_id"])
     return user
