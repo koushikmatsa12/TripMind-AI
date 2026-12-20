@@ -4,18 +4,20 @@
 
 @layer base {
   :root {
-    --bg-canvas: #FFFFFF;
+    --bg-canvas: #FBF8F3;
+    --bg-subtle: #F3EDE2;
     --text-primary: #222222;
-    --text-muted: #717171;
+    --text-muted: #6B655E;
     --card-surface: #FFFFFF;
-    --card-border: #EBEBEB;
-    --accent-gold: #F59E0B;
+    --card-border: #EAE3D5;
+    --accent-gold: #D97706;
     --accent-coral: #FF385C;
     --accent-forest: #008A05;
   }
 
   .dark {
     --bg-canvas: #0F0F10;
+    --bg-subtle: #141416;
     --text-primary: #F4F4F5;
     --text-muted: #A1A1AA;
     --card-surface: #18181B;

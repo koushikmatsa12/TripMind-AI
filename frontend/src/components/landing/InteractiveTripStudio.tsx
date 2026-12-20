@@ -286,9 +286,9 @@ export const InteractiveTripStudio: React.FC = () => {
   };
 
   return (
-    <div className="rounded-3xl bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-800 shadow-[0_8px_30px_rgba(0,0,0,0.04)] overflow-hidden">
+    <div className="rounded-3xl bg-white dark:bg-zinc-900 border border-[#E6DEC8] dark:border-zinc-800 shadow-[0_14px_40px_rgba(28,25,23,0.06)] overflow-hidden">
       {/* Minimal Header Bar */}
-      <div className="px-6 sm:px-10 py-8 border-b border-[#EBEBEB] dark:border-zinc-800 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div className="px-6 sm:px-10 py-8 bg-[#FAF6EE] dark:bg-zinc-900 border-b border-[#EAE3D5] dark:border-zinc-800 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div className="space-y-1.5">
           <span className="text-xs font-semibold text-[#FF385C]">
             Sample itineraries
@@ -296,7 +296,7 @@ export const InteractiveTripStudio: React.FC = () => {
           <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#222222] dark:text-white">
             See a full day-by-day plan
           </h3>
-          <p className="text-sm text-[#717171] dark:text-zinc-400 max-w-xl">
+          <p className="text-sm text-[#6B655E] dark:text-zinc-400 max-w-xl">
             Switch trips and days to explore curated Indian stops, driving times, and ₹ INR entry costs.
           </p>
         </div>
@@ -315,7 +315,7 @@ export const InteractiveTripStudio: React.FC = () => {
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition-all border ${
                   isSelected
                     ? 'bg-[#222222] text-white border-[#222222] dark:bg-white dark:text-zinc-900 dark:border-white'
-                    : 'bg-white dark:bg-zinc-800 text-[#222222] dark:text-zinc-300 border-[#DDDDDD] dark:border-zinc-700 hover:border-[#222222]'
+                    : 'bg-white dark:bg-zinc-800 text-[#222222] dark:text-zinc-300 border-[#E5DEC9] dark:border-zinc-700 hover:border-[#222222]'
                 }`}
               >
                 {preset.destination} · {preset.duration.split(' ')[0]}d
@@ -328,7 +328,7 @@ export const InteractiveTripStudio: React.FC = () => {
       {/* Two-Column Itinerary Preview */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left Trip Card (4 Cols) */}
-        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#EBEBEB] dark:border-zinc-800 p-6 sm:p-8 space-y-6">
+        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#EAE3D5] dark:border-zinc-800 p-6 sm:p-8 space-y-6 bg-[#FFFDF9] dark:bg-zinc-900">
           <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-[#F7F7F7] dark:bg-zinc-800">
             <img
               src={selectedPreset.heroImage}

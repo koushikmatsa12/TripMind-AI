@@ -4,9 +4,9 @@ import { BrandLogo } from '../brand/BrandLogo';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="no-print mt-auto bg-[#F7F7F7] dark:bg-zinc-950 border-t border-[#EBEBEB] dark:border-zinc-800 py-14 text-xs text-[#717171] dark:text-zinc-400">
+    <footer className="no-print mt-auto bg-[#F3EDE2] dark:bg-zinc-950 border-t border-[#E6DEC8] dark:border-zinc-800 py-14 text-xs text-[#6B655E] dark:text-zinc-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#DDDDDD] dark:border-zinc-800">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-[#E0D6C3] dark:border-zinc-800">
           <div className="md:col-span-5 space-y-4">
             <BrandLogo size="md" />
             <p className="text-sm text-[#717171] dark:text-zinc-400 max-w-sm leading-relaxed">

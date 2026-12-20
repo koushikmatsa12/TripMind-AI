@@ -35,7 +35,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-white/95 dark:bg-[#0F0F10]/95 backdrop-blur-md border-b border-[#EBEBEB] dark:border-zinc-800 transition-colors duration-200">
+      <header className="sticky top-0 z-50 bg-[#FBF8F3]/90 dark:bg-[#0F0F10]/95 backdrop-blur-md border-b border-[#EAE3D5] dark:border-zinc-800 transition-colors duration-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Clean Brand Wordmark */}
         <BrandLogo size="md" variant="full" />
@@ -51,7 +51,7 @@ export const Navbar: React.FC = () => {
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className="px-4 py-2 rounded-full text-sm font-medium text-[#222222] dark:text-zinc-200 hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors"
+              className="px-4 py-2 rounded-full text-sm font-medium text-[#222222] dark:text-zinc-200 hover:bg-[#EFE8DA] dark:hover:bg-zinc-800 transition-colors"
             >
               {item.label}
             </button>
@@ -60,7 +60,7 @@ export const Navbar: React.FC = () => {
           {user && (
             <Link
               to="/dashboard"
-              className="px-4 py-2 rounded-full text-sm font-semibold text-[#222222] dark:text-zinc-100 hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors"
+              className="px-4 py-2 rounded-full text-sm font-semibold text-[#222222] dark:text-zinc-100 hover:bg-[#EFE8DA] dark:hover:bg-zinc-800 transition-colors"
             >
               My trips
             </Link>
@@ -72,12 +72,19 @@ export const Navbar: React.FC = () => {
           <button
             onClick={toggleTheme}
             aria-label="Toggle theme"
-            className="p-2.5 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 text-[#222222] dark:text-zinc-200 transition-colors"
+            title={theme === 'dark' ? 'Switch to Sunlit Light theme' : 'Switch to Dark theme'}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#F3EDE2] hover:bg-[#EAE1D0] dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-[#E5DEC9] dark:border-zinc-700 text-[#222222] dark:text-zinc-200 text-xs font-semibold transition-all"
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 text-amber-400" />
+              <>
+                <Sun className="w-3.5 h-3.5 text-amber-400" />
+                <span className="hidden md:inline">Light</span>
+              </>
             ) : (
-              <Moon className="w-4 h-4" />
+              <>
+                <Moon className="w-3.5 h-3.5 text-[#D97706]" />
+                <span className="hidden md:inline">Dark</span>
+              </>
             )}
           </button>
 
@@ -223,10 +230,10 @@ export const Navbar: React.FC = () => {
           </div>
         </div>
       )}
-      </header>
-      {securityModalOpen && (
-        <AccountSecurityModal onClose={() => setSecurityModalOpen(false)} />
-      )}
+    </header>
+    {securityModalOpen && (
+      <AccountSecurityModal onClose={() => setSecurityModalOpen(false)} />
+    )}
     </>
   );
 };

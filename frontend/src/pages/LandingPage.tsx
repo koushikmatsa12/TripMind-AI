@@ -323,18 +323,36 @@ export const LandingPage: React.FC = () => {
   };
 
   return (
-    <div className="w-full bg-white dark:bg-[#0F0F10] text-[#222222] dark:text-[#F4F4F5] transition-colors duration-200">
+    <div className="w-full bg-[#FBF8F3] dark:bg-[#0F0F10] text-[#222222] dark:text-[#F4F4F5] transition-colors duration-200">
       {/* =========================================================================
           HERO — ART-DIRECTED GALLERY WITH EDITORIAL ACCENTS
           ========================================================================= */}
       <section className="relative pt-10 sm:pt-14 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[420px] -z-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,56,92,0.07),_transparent_62%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(255,56,92,0.14),_transparent_60%)]"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[440px] -z-0 bg-[radial-gradient(ellipse_75%_65%_at_50%_0%,_rgba(251,191,36,0.16),_rgba(255,56,92,0.08)_45%,_transparent_75%)] dark:bg-[radial-gradient(ellipse_at_top,_rgba(255,56,92,0.14),_transparent_60%)]"
         />
 
+        {/* Delicate Light-Mode Cartographic Arc Accent */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 320"
+          fill="none"
+          className="pointer-events-none absolute inset-x-0 top-4 w-full h-[300px] opacity-60 dark:opacity-0 select-none"
+        >
+          <path
+            d="M120 260 Q 420 40, 600 130 T 1080 90"
+            stroke="#E5C8B0"
+            strokeWidth="1.2"
+            strokeDasharray="5 6"
+          />
+          <circle cx="120" cy="260" r="4" fill="#F59E0B" fillOpacity="0.45" />
+          <circle cx="600" cy="130" r="5" fill="#FF385C" fillOpacity="0.35" />
+          <circle cx="1080" cy="90" r="4" fill="#F59E0B" fillOpacity="0.45" />
+        </svg>
+
         <div className="relative z-10 text-center max-w-3xl mx-auto space-y-4 animate-fade-up">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FFF8F6] dark:bg-zinc-900 border border-[#FF385C]/20 dark:border-zinc-700 text-[11px] font-semibold text-[#222222] dark:text-zinc-200">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#FFF7ED] via-[#FFFBF7] to-[#FFF1F2] dark:bg-none dark:bg-zinc-900 border border-[#F0D9C8] dark:border-zinc-700 text-[11px] font-semibold text-[#222222] dark:text-zinc-200 shadow-sm">
             <Sparkles className="w-3.5 h-3.5 text-[#FF385C]" />
             <span>Multi-Agent Indian Travel Studio · OpenStreetMap &amp; OR-Tools</span>
           </div>
@@ -345,26 +363,26 @@ export const LandingPage: React.FC = () => {
               India?
             </span>
           </h1>
-          <p className="text-base sm:text-lg text-[#717171] dark:text-zinc-400 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-[#6B655E] dark:text-zinc-400 max-w-2xl mx-auto">
             Personalized multi-day trips with real map routes, Indian Railways &amp; stay links, weather windows, and shared ₹ INR budgets.
           </p>
         </div>
 
         {/* Signature Floating Pill Search Bar */}
-        <div className="mt-8 max-w-4xl mx-auto">
+        <div className="relative z-10 mt-8 max-w-4xl mx-auto">
           <form
             onSubmit={handleLaunchHeroSearch}
-            className="rounded-3xl sm:rounded-full bg-white dark:bg-zinc-900 border border-[#DDDDDD] dark:border-zinc-700 shadow-[0_6px_24px_rgba(0,0,0,0.08)] p-2 sm:pl-6 sm:pr-2 sm:py-2 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-0"
+            className="rounded-3xl sm:rounded-full bg-white dark:bg-zinc-900 border border-[#E5DEC9] dark:border-zinc-700 shadow-[0_14px_38px_rgba(34,34,34,0.08)] p-2 sm:pl-6 sm:pr-2 sm:py-2 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-0"
           >
             {/* From */}
-            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors">
+            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#FAF6EE] dark:hover:bg-zinc-800 transition-colors">
               <label className="block text-[11px] font-bold text-[#222222] dark:text-zinc-200">
                 From
               </label>
               <select
                 value={heroOrigin}
                 onChange={e => setHeroOrigin(e.target.value)}
-                className="w-full bg-transparent text-xs text-[#717171] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
+                className="w-full bg-transparent text-xs text-[#6B655E] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
               >
                 <option value="New Delhi" className="text-black">New Delhi</option>
                 <option value="Mumbai" className="text-black">Mumbai</option>
@@ -375,17 +393,17 @@ export const LandingPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="hidden sm:block w-[1px] h-8 bg-[#EBEBEB] dark:bg-zinc-700" />
+            <div className="hidden sm:block w-[1px] h-8 bg-[#EAE3D5] dark:bg-zinc-700" />
 
             {/* Destination */}
-            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors">
+            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#FAF6EE] dark:hover:bg-zinc-800 transition-colors">
               <label className="block text-[11px] font-bold text-[#222222] dark:text-zinc-200">
                 Destination
               </label>
               <select
                 value={heroDestinationIndex}
                 onChange={e => setHeroDestinationIndex(Number(e.target.value))}
-                className="w-full bg-transparent text-xs text-[#717171] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
+                className="w-full bg-transparent text-xs text-[#6B655E] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
               >
                 {CURATED_DESTINATIONS.map((dest, i) => (
                   <option key={dest.id} value={i} className="text-black">
@@ -395,10 +413,10 @@ export const LandingPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="hidden sm:block w-[1px] h-8 bg-[#EBEBEB] dark:bg-zinc-700" />
+            <div className="hidden sm:block w-[1px] h-8 bg-[#EAE3D5] dark:bg-zinc-700" />
 
             {/* Duration & Guests */}
-            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors">
+            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#FAF6EE] dark:hover:bg-zinc-800 transition-colors">
               <label className="block text-[11px] font-bold text-[#222222] dark:text-zinc-200">
                 Days &amp; Guests
               </label>
@@ -409,7 +427,7 @@ export const LandingPage: React.FC = () => {
                   setHeroDays(d);
                   setHeroTravelers(t);
                 }}
-                className="w-full bg-transparent text-xs text-[#717171] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
+                className="w-full bg-transparent text-xs text-[#6B655E] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
               >
                 <option value="3-2" className="text-black">3 days · 2 guests</option>
                 <option value="3-1" className="text-black">3 days · Solo</option>
@@ -419,17 +437,17 @@ export const LandingPage: React.FC = () => {
               </select>
             </div>
 
-            <div className="hidden sm:block w-[1px] h-8 bg-[#EBEBEB] dark:bg-zinc-700" />
+            <div className="hidden sm:block w-[1px] h-8 bg-[#EAE3D5] dark:bg-zinc-700" />
 
             {/* Budget */}
-            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 transition-colors">
+            <div className="flex-1 px-3 py-1.5 rounded-full hover:bg-[#FAF6EE] dark:hover:bg-zinc-800 transition-colors">
               <label className="block text-[11px] font-bold text-[#222222] dark:text-zinc-200">
                 Budget
               </label>
               <select
                 value={heroBudget}
                 onChange={e => setHeroBudget(Number(e.target.value))}
-                className="w-full bg-transparent text-xs text-[#717171] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
+                className="w-full bg-transparent text-xs text-[#6B655E] dark:text-zinc-400 font-medium focus:outline-none cursor-pointer"
               >
                 <option value={20000} className="text-black">₹20,000 INR</option>
                 <option value={35000} className="text-black">₹35,000 INR</option>
@@ -441,7 +459,7 @@ export const LandingPage: React.FC = () => {
             {/* Coral Plan CTA Pill */}
             <button
               type="submit"
-              className="px-6 py-3.5 rounded-full bg-[#FF385C] hover:bg-[#E00B41] text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2 shrink-0"
+              className="px-6 py-3.5 rounded-full bg-[#FF385C] hover:bg-[#E00B41] text-white font-semibold text-sm shadow-[0_8px_20px_rgba(255,56,92,0.28)] transition-all flex items-center justify-center gap-2 shrink-0"
             >
               <Search className="w-4 h-4" />
               <span>Plan trip</span>
@@ -474,8 +492,8 @@ export const LandingPage: React.FC = () => {
                   }}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all border ${
                     isSelected
-                      ? 'bg-[#222222] text-white border-[#222222] dark:bg-white dark:text-[#222222] dark:border-white'
-                      : 'bg-[#F7F7F7] dark:bg-zinc-900 border-[#EBEBEB] dark:border-zinc-800 text-[#717171] dark:text-zinc-300 hover:border-[#222222] dark:hover:border-zinc-500 hover:text-[#222222] dark:hover:text-white'
+                      ? 'bg-[#222222] text-white border-[#222222] shadow-sm dark:bg-white dark:text-[#222222] dark:border-white'
+                      : 'bg-[#F3EDE2] dark:bg-zinc-900 border-[#E5DEC9] dark:border-zinc-800 text-[#5C564F] dark:text-zinc-300 hover:bg-[#EAE1D0] dark:hover:border-zinc-500 hover:text-[#222222] dark:hover:text-white'
                   }`}
                 >
                   {preset.label}
@@ -484,7 +502,7 @@ export const LandingPage: React.FC = () => {
             })}
           </div>
           {/* Subtle Trust Strip */}
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11px] font-medium text-[#717171] dark:text-zinc-400">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[11px] font-medium text-[#6B655E] dark:text-zinc-400">
             <span className="flex items-center gap-1.5">
               <CheckCircle2 className="w-3.5 h-3.5 text-[#008A05]" />
               <span>Real OpenStreetMap spots</span>
@@ -584,9 +602,9 @@ export const LandingPage: React.FC = () => {
       {/* =========================================================================
           SECTION 1: AIRBNB-STYLE ICON CATEGORY STRIP + PHOTO-FIRST CARDS
           ========================================================================= */}
-      <section id="destinations" className="relative z-10 bg-white dark:bg-[#0F0F10] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section id="destinations" className="relative z-10 bg-[#FBF8F3] dark:bg-[#0F0F10] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {/* Category Icon Strip + Search */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#EBEBEB] dark:border-zinc-800 pb-3 mb-10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#E6DEC8] dark:border-zinc-800 pb-3 mb-10">
           <div className="flex items-center gap-7 overflow-x-auto">
             {[
               { id: 'all', label: 'All trips', icon: Compass },
@@ -604,8 +622,8 @@ export const LandingPage: React.FC = () => {
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`flex flex-col items-center gap-1.5 pb-2 whitespace-nowrap transition-colors border-b-2 ${
                     active
-                      ? 'text-[#222222] dark:text-white border-[#222222] dark:border-white'
-                      : 'text-[#717171] dark:text-zinc-400 border-transparent hover:text-[#222222] dark:hover:text-white'
+                      ? 'text-[#222222] dark:text-white border-[#FF385C] dark:border-white'
+                      : 'text-[#6B655E] dark:text-zinc-400 border-transparent hover:text-[#222222] dark:hover:text-white'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
@@ -616,13 +634,13 @@ export const LandingPage: React.FC = () => {
           </div>
 
           <div className="relative">
-            <Search className="w-4 h-4 text-[#717171] absolute left-3.5 top-2.5" />
+            <Search className="w-4 h-4 text-[#6B655E] absolute left-3.5 top-2.5" />
             <input
               type="text"
               placeholder="Search destinations..."
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
-              className="w-full md:w-60 pl-10 pr-4 py-2 rounded-full border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-900 text-xs font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white focus:border-[#222222]"
+              className="w-full md:w-60 pl-10 pr-4 py-2 rounded-full border border-[#E5DEC9] dark:border-zinc-700 bg-white dark:bg-zinc-900 shadow-sm text-xs font-medium text-[#222222] dark:text-white focus:outline-none focus:border-[#222222]"
             />
           </div>
         </div>
@@ -639,13 +657,13 @@ export const LandingPage: React.FC = () => {
                   className="group cursor-pointer space-y-3 transition-transform duration-300 hover:-translate-y-0.5"
                 >
                   {/* Full-Bleed Rounded Image */}
-                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-800">
+                  <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#EFE8DA] dark:bg-zinc-800 border border-[#EAE3D5] dark:border-zinc-800 shadow-[0_8px_22px_rgba(28,25,23,0.06)] group-hover:shadow-[0_14px_30px_rgba(28,25,23,0.12)] transition-shadow duration-300">
                     <img
                       src={dest.imageUrl}
                       alt={`${dest.name}, ${dest.region}`}
                       className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm text-[10px] font-semibold text-[#222222] dark:text-zinc-100 shadow-sm">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FFFDF9]/95 dark:bg-zinc-900/90 backdrop-blur-sm text-[10px] font-semibold text-[#222222] dark:text-zinc-100 shadow-sm">
                       {dest.tag}
                     </span>
                     <button
@@ -732,7 +750,7 @@ export const LandingPage: React.FC = () => {
       {/* =========================================================================
           SECTION 3: INTERACTIVE MULTI-AGENT ARCHITECTURE TIMELINE
           ========================================================================= */}
-      <section id="how-it-works" className="py-16 sm:py-20 bg-[#F7F7F7] dark:bg-zinc-950 border-y border-[#EBEBEB] dark:border-zinc-800">
+      <section id="how-it-works" className="py-16 sm:py-20 bg-[#F3EDE2] dark:bg-zinc-950 border-y border-[#E6DEC8] dark:border-zinc-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="max-w-xl space-y-2">
@@ -871,12 +889,12 @@ export const LandingPage: React.FC = () => {
             const Icon = feat.icon;
             return (
               <div key={feat.title} className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-[#F7F7F7] dark:bg-zinc-800 border border-[#EBEBEB] dark:border-zinc-700 text-[#222222] dark:text-zinc-200 flex items-center justify-center shrink-0">
+                <div className="w-10 h-10 rounded-full bg-[#FFF3EE] dark:bg-zinc-800 border border-[#F5DCD0] dark:border-zinc-700 text-[#E00B41] dark:text-zinc-200 flex items-center justify-center shrink-0 shadow-sm">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-[#222222] dark:text-white">{feat.title}</h3>
-                  <p className="text-xs text-[#717171] dark:text-zinc-400 mt-1 leading-relaxed">{feat.desc}</p>
+                  <p className="text-xs text-[#6B655E] dark:text-zinc-400 mt-1 leading-relaxed">{feat.desc}</p>
                 </div>
               </div>
             );
@@ -888,12 +906,16 @@ export const LandingPage: React.FC = () => {
           SECTION 5: CLOSING CALL TO ACTION
           ========================================================================= */}
       <section className="pb-20 pt-4 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-        <div className="rounded-3xl bg-[#222222] dark:bg-zinc-900 text-white p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-          <div className="max-w-xl space-y-2.5">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2B211E] via-[#3B2322] to-[#1F1A1B] dark:from-zinc-900 dark:via-zinc-900 dark:to-zinc-900 text-white p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8 shadow-[0_18px_48px_rgba(34,26,22,0.16)]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#FF385C]/20 blur-3xl dark:opacity-40"
+          />
+          <div className="relative max-w-xl space-y-2.5">
             <h2 className="text-3xl sm:text-4xl font-bold tracking-[-0.02em]">
               Ready to plan your next trip?
             </h2>
-            <p className="text-sm text-zinc-300 leading-relaxed">
+            <p className="text-sm text-stone-300 dark:text-zinc-300 leading-relaxed">
               Choose your destinations, set your ₹ INR budget, and get a complete itinerary ready to customize.
             </p>
           </div>
