@@ -501,19 +501,19 @@ export const LandingPage: React.FC = () => {
         </div>
 
         {/* Lush Asymmetric Photo Showcase Mosaic */}
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 h-auto md:h-[440px]">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-12 gap-3.5 md:h-[440px] overflow-hidden rounded-3xl">
           {/* Primary Wide Frame */}
           <div
             onClick={() => handlePlanDestination(CURATED_DESTINATIONS[0])}
-            className="md:col-span-7 relative rounded-2xl md:rounded-l-3xl md:rounded-r-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group h-64 md:h-full shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
+            className="md:col-span-7 relative h-64 sm:h-80 md:h-[440px] min-h-0 rounded-2xl md:rounded-l-3xl md:rounded-r-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
           >
             <img
               src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1400&q=85"
               alt="Amber Palace, Jaipur"
-              className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+              className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
             />
             {/* Top Restrained Architectural Telemetry Pills */}
-            <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
+            <div className="relative z-10 p-4 flex items-center justify-between gap-2 pointer-events-none">
               <span className="px-3 py-1.5 rounded-full bg-white/95 dark:bg-zinc-900/95 backdrop-blur-md text-[11px] font-semibold text-[#222222] dark:text-white shadow-sm flex items-center gap-1.5">
                 <Route className="w-3.5 h-3.5 text-[#FF385C]" />
                 <span>9 Stops · OR-Tools Route</span>
@@ -535,17 +535,17 @@ export const LandingPage: React.FC = () => {
           </div>
 
           {/* Right Stacked Photo Pair */}
-          <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 md:grid-rows-2 gap-3.5 h-44 md:h-full">
+          <div className="md:col-span-5 grid grid-cols-2 md:grid-cols-1 md:grid-rows-2 gap-3.5 h-44 sm:h-52 md:h-[440px] min-h-0">
             <div
               onClick={() => handlePlanDestination(CURATED_DESTINATIONS[3])}
-              className="relative rounded-2xl md:rounded-tr-3xl md:rounded-tl-2xl md:rounded-b-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
+              className="relative h-full min-h-0 rounded-2xl md:rounded-tr-3xl md:rounded-tl-2xl md:rounded-b-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
             >
               <img
                 src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85"
                 alt="Kerala Backwaters"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
               />
-              <span className="hidden sm:inline-flex absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/90 text-[#222222] text-[10px] font-semibold">
+              <span className="hidden sm:inline-flex absolute z-10 top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/90 text-[#222222] text-[10px] font-semibold">
                 Backwaters &amp; Tea
               </span>
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent flex items-end justify-between p-4 sm:p-5">
@@ -559,14 +559,14 @@ export const LandingPage: React.FC = () => {
 
             <div
               onClick={() => handlePlanDestination(CURATED_DESTINATIONS[2])}
-              className="relative rounded-2xl md:rounded-br-3xl md:rounded-bl-2xl md:rounded-t-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
+              className="relative h-full min-h-0 rounded-2xl md:rounded-br-3xl md:rounded-bl-2xl md:rounded-t-2xl overflow-hidden bg-[#F7F7F7] dark:bg-zinc-900 cursor-pointer group shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
             >
               <img
                 src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=85"
                 alt="Goa Coastline"
-                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
               />
-              <span className="hidden sm:inline-flex absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/90 text-[#222222] text-[10px] font-semibold">
+              <span className="hidden sm:inline-flex absolute z-10 top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/90 text-[#222222] text-[10px] font-semibold">
                 Coastal &amp; Heritage
               </span>
               <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent flex items-end justify-between p-4 sm:p-5">
@@ -584,10 +584,10 @@ export const LandingPage: React.FC = () => {
       {/* =========================================================================
           SECTION 1: AIRBNB-STYLE ICON CATEGORY STRIP + PHOTO-FIRST CARDS
           ========================================================================= */}
-      <section id="destinations" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <section id="destinations" className="relative z-10 bg-white dark:bg-[#0F0F10] py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
         {/* Category Icon Strip + Search */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#EBEBEB] dark:border-zinc-800 pb-4 mb-10">
-          <div className="flex items-center gap-7 overflow-x-auto pb-1">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#EBEBEB] dark:border-zinc-800 pb-3 mb-10">
+          <div className="flex items-center gap-7 overflow-x-auto">
             {[
               { id: 'all', label: 'All trips', icon: Compass },
               { id: 'cultural', label: 'Heritage', icon: Landmark },
@@ -602,10 +602,10 @@ export const LandingPage: React.FC = () => {
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`flex flex-col items-center gap-1.5 pb-2.5 -mb-[17px] whitespace-nowrap transition-colors ${
+                  className={`flex flex-col items-center gap-1.5 pb-2 whitespace-nowrap transition-colors border-b-2 ${
                     active
-                      ? 'text-[#222222] dark:text-white border-b-2 border-[#222222] dark:border-white'
-                      : 'text-[#717171] dark:text-zinc-400 hover:text-[#222222] dark:hover:text-white'
+                      ? 'text-[#222222] dark:text-white border-[#222222] dark:border-white'
+                      : 'text-[#717171] dark:text-zinc-400 border-transparent hover:text-[#222222] dark:hover:text-white'
                   }`}
                 >
                   <Icon className="w-5 h-5" />
