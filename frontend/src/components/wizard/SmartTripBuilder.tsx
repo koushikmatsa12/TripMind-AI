@@ -385,7 +385,24 @@ export const SmartTripBuilder: React.FC = () => {
                   <input
                     type="text"
                     value={origin.name}
-                    onChange={e => setOrigin({ ...origin, name: e.target.value })}
+                    onChange={e => {
+                      const val = e.target.value;
+                      const trimmed = val.trim().toLowerCase();
+                      const matchedKey = Object.keys(ORIGIN_COORDS).find(
+                        k => k.toLowerCase() === trimmed
+                      );
+                      if (matchedKey) {
+                        setOrigin({ ...ORIGIN_COORDS[matchedKey], name: val });
+                      } else {
+                        setOrigin({
+                          ...origin,
+                          name: val,
+                          display_name: val ? `${val}, India` : origin.display_name,
+                        });
+                      }
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    placeholder="e.g. New Delhi, Mumbai, Bengaluru"
                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800/80 text-sm font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 focus:border-[#222222] dark:focus:border-white transition-colors"
                   />
                 </div>
@@ -401,6 +418,7 @@ export const SmartTripBuilder: React.FC = () => {
                     value={destName}
                     onChange={e => {
                       setDestName(e.target.value);
+                      if (errorMsg) setErrorMsg('');
                       handleSearchDestination(e.target.value);
                     }}
                     placeholder="Search city, e.g. Jaipur, Kochi, Goa"
@@ -420,6 +438,7 @@ export const SmartTripBuilder: React.FC = () => {
                           setDestinations([r]);
                           setDestName(r.name);
                           setSearchResults([]);
+                          if (errorMsg) setErrorMsg('');
                         }}
                         className="w-full text-left px-4 py-2.5 text-xs font-medium hover:bg-[#F7F7F7] dark:hover:bg-zinc-800 flex items-center justify-between border-b border-[#EBEBEB] dark:border-zinc-800 last:border-b-0"
                       >
@@ -442,8 +461,18 @@ export const SmartTripBuilder: React.FC = () => {
                   <Calendar className="w-4 h-4 text-[#717171] absolute left-3.5 top-3.5" />
                   <input
                     type="date"
+                    min={new Date().toISOString().split('T')[0]}
                     value={startDate}
-                    onChange={e => setStartDate(e.target.value)}
+                    onChange={e => {
+                      const nextStart = e.target.value;
+                      setStartDate(nextStart);
+                      if (nextStart && endDate && endDate < nextStart) {
+                        const bumped = new Date(nextStart);
+                        bumped.setDate(bumped.getDate() + 3);
+                        setEndDate(bumped.toISOString().split('T')[0]);
+                      }
+                      if (errorMsg) setErrorMsg('');
+                    }}
                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800/80 text-sm font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 focus:border-[#222222] dark:focus:border-white transition-colors"
                   />
                 </div>
@@ -457,8 +486,12 @@ export const SmartTripBuilder: React.FC = () => {
                   <Calendar className="w-4 h-4 text-[#717171] absolute left-3.5 top-3.5" />
                   <input
                     type="date"
+                    min={startDate || new Date().toISOString().split('T')[0]}
                     value={endDate}
-                    onChange={e => setEndDate(e.target.value)}
+                    onChange={e => {
+                      setEndDate(e.target.value);
+                      if (errorMsg) setErrorMsg('');
+                    }}
                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-[#DDDDDD] dark:border-zinc-700 bg-[#F7F7F7] dark:bg-zinc-800/80 text-sm font-medium text-[#222222] dark:text-white focus:outline-none focus:bg-white dark:focus:bg-zinc-900 focus:border-[#222222] dark:focus:border-white transition-colors"
                   />
                 </div>
@@ -1016,7 +1049,28 @@ export const SmartTripBuilder: React.FC = () => {
           {currentStep < totalSteps ? (
             <button
               type="button"
-              onClick={() => setCurrentStep(currentStep + 1)}
+              onClick={() => {
+                if (currentStep === 1) {
+                  if (!origin.name.trim()) {
+                    setErrorMsg('Please enter a departure origin city.');
+                    return;
+                  }
+                  if (!destName.trim() || destinations.length === 0) {
+                    setErrorMsg('Please select a destination city before continuing.');
+                    return;
+                  }
+                  if (!startDate || !endDate) {
+                    setErrorMsg('Please select both departure and return dates.');
+                    return;
+                  }
+                  if (endDate < startDate) {
+                    setErrorMsg('Return date must be on or after your departure date.');
+                    return;
+                  }
+                }
+                setErrorMsg('');
+                setCurrentStep(currentStep + 1);
+              }}
               className="px-7 py-3 rounded-full bg-[#222222] text-white dark:bg-white dark:text-[#222222] text-xs font-semibold hover:bg-black dark:hover:bg-zinc-100 flex items-center gap-2 transition-colors"
             >
               <span>Continue</span>

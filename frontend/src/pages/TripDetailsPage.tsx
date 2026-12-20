@@ -70,6 +70,17 @@ export const TripDetailsPage: React.FC = () => {
   const [selectedDayNumber, setSelectedDayNumber] = useState(1);
   const [isLoading, setIsLoading] = useState(true);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (
+      itinerary?.days &&
+      itinerary.days.length > 0 &&
+      !itinerary.days.some(d => d.day_number === selectedDayNumber)
+    ) {
+      setSelectedDayNumber(itinerary.days[0].day_number);
+    }
+  }, [itinerary, selectedDayNumber]);
 
   // Edit Activity Modal State
   const [editingActivity, setEditingActivity] = useState<ItineraryActivity | null>(null);
@@ -169,13 +180,14 @@ export const TripDetailsPage: React.FC = () => {
 
   const handleGenerateItinerary = async () => {
     if (!id) return;
+    setActionError(null);
     setIsGenerating(true);
     try {
       const generated = await api.generateItinerary(id);
       setItinerary(generated);
       await loadTripData();
     } catch (err: any) {
-      alert(err.message || 'Generation failed');
+      setActionError(err.message || 'Unable to generate itinerary. Please try again.');
     } finally {
       setIsGenerating(false);
     }
@@ -183,11 +195,12 @@ export const TripDetailsPage: React.FC = () => {
 
   const handleReorderDay = async (dayNum: number, activityIds: string[]) => {
     if (!id) return;
+    setActionError(null);
     try {
       const updated = await api.reorderActivities(id, dayNum, activityIds);
       setItinerary(updated);
     } catch (err: any) {
-      alert(err.message || 'Failed to reorder');
+      setActionError(err.message || 'Failed to reorder activities.');
     }
   };
 
@@ -206,12 +219,13 @@ export const TripDetailsPage: React.FC = () => {
   const handleSaveActivityEdit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!id || !editingActivity) return;
+    setActionError(null);
     try {
       const updated = await api.updateActivity(id, editingActivity.id, editForm);
       setItinerary(updated);
       setEditingActivity(null);
     } catch (err: any) {
-      alert(err.message || 'Failed to update activity');
+      setActionError(err.message || 'Failed to update activity.');
     }
   };
 
@@ -256,11 +270,12 @@ export const TripDetailsPage: React.FC = () => {
 
   const handleDownloadCalendar = async () => {
     if (!trip) return;
+    setActionError(null);
     try {
       const safeName = trip.title.trim().replace(/\s+/g, '_') || 'tripmind';
       await api.downloadCalendarIcs(trip.id, `${safeName}_itinerary.ics`);
     } catch (err: any) {
-      alert(err.message || 'Unable to download calendar file');
+      setActionError(err.message || 'Unable to download calendar file.');
     }
   };
 
@@ -377,6 +392,24 @@ export const TripDetailsPage: React.FC = () => {
           )}
         </div>
       </div>
+
+      {/* Inline Action Error Banner */}
+      {actionError && (
+        <div
+          role="alert"
+          className="no-print flex items-center justify-between gap-3 px-4 py-3 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900/50 text-xs font-medium text-[#FF385C]"
+        >
+          <span>{actionError}</span>
+          <button
+            type="button"
+            onClick={() => setActionError(null)}
+            aria-label="Dismiss error"
+            className="px-2 py-0.5 rounded-full hover:bg-red-100 dark:hover:bg-red-900/40 font-bold text-sm leading-none"
+          >
+            &times;
+          </button>
+        </div>
+      )}
 
       {/* Executive Trip Summary Metric Bar */}
       {itinerary && (

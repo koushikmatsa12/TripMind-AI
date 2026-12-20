@@ -134,22 +134,22 @@ export const AgentPipelineFlow: React.FC = () => {
   const [selectedAgent, setSelectedAgent] = useState<AgentNode>(AGENTS[0]);
 
   return (
-    <div className="p-6 rounded-3xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 shadow-warm-sm space-y-6">
+    <div className="p-6 rounded-2xl bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-800 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-tripmind-yellow/20 text-tripmind-charcoal-900 dark:text-tripmind-yellow border border-tripmind-yellow/40">
+            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-[#F7F7F7] dark:bg-zinc-800 text-[#222222] dark:text-zinc-200 border border-[#EBEBEB] dark:border-zinc-700">
               Multi-Agent Architecture
             </span>
-            <span className="text-xs font-mono text-tripmind-charcoal-400">10 Specialized Agents</span>
+            <span className="text-xs font-mono text-[#717171] dark:text-zinc-400">10 Specialized Agents</span>
           </div>
-          <h3 className="text-base font-black text-tripmind-charcoal-900 dark:text-white mt-1 flex items-center gap-2">
-            <Layers className="w-4 h-4 text-tripmind-forest dark:text-emerald-400" />
+          <h3 className="text-base font-bold text-[#222222] dark:text-white mt-1.5 flex items-center gap-2">
+            <Layers className="w-4 h-4 text-[#FF385C]" />
             <span>Interactive Collaborative Agent Topology</span>
           </h3>
         </div>
 
-        <span className="text-[11px] font-bold text-tripmind-forest dark:text-emerald-400 flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-300/40">
+        <span className="text-[11px] font-semibold text-[#008A05] dark:text-emerald-400 flex items-center gap-1.5 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-1 rounded-full border border-emerald-200 dark:border-emerald-900/50">
           <CheckCircle2 className="w-3.5 h-3.5" />
           <span>All Deterministic Engines Operational</span>
         </span>
@@ -166,32 +166,32 @@ export const AgentPipelineFlow: React.FC = () => {
               onClick={() => setSelectedAgent(agent)}
               className={`p-3.5 rounded-2xl text-left border transition-all flex flex-col justify-between gap-3 ${
                 isSelected
-                  ? 'border-tripmind-charcoal-900 dark:border-tripmind-yellow bg-tripmind-yellow/10 dark:bg-tripmind-charcoal-800 shadow-warm-sm scale-[1.02]'
-                  : 'border-tripmind-ivory-300 dark:border-tripmind-charcoal-800 hover:border-tripmind-yellow/50 bg-tripmind-ivory/30 dark:bg-tripmind-charcoal-900'
+                  ? 'border-[#222222] dark:border-white bg-[#F7F7F7] dark:bg-zinc-800 shadow-sm'
+                  : 'border-[#EBEBEB] dark:border-zinc-800 hover:border-[#222222]/40 dark:hover:border-zinc-600 bg-white dark:bg-zinc-900'
               }`}
             >
               <div className="flex items-center justify-between">
                 <div
                   className={`w-8 h-8 rounded-xl flex items-center justify-center ${
                     isSelected
-                      ? 'bg-tripmind-charcoal-900 text-tripmind-yellow dark:bg-tripmind-yellow dark:text-tripmind-charcoal-950'
-                      : 'bg-tripmind-ivory dark:bg-tripmind-charcoal-800 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300'
+                      ? 'bg-[#222222] text-white dark:bg-white dark:text-[#222222]'
+                      : 'bg-[#F7F7F7] dark:bg-zinc-800 text-[#222222] dark:text-zinc-300'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
                 </div>
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    isSelected ? 'bg-tripmind-coral animate-pulse' : 'bg-emerald-500'
+                    isSelected ? 'bg-[#FF385C]' : 'bg-[#008A05]'
                   }`}
                 />
               </div>
 
               <div>
-                <h4 className="text-xs font-black text-tripmind-charcoal-900 dark:text-white leading-tight">
+                <h4 className="text-xs font-bold text-[#222222] dark:text-white leading-tight">
                   {agent.name}
                 </h4>
-                <p className="text-[10px] text-tripmind-charcoal-400 font-mono mt-0.5 truncate">
+                <p className="text-[10px] text-[#717171] dark:text-zinc-400 font-mono mt-0.5 truncate">
                   {agent.algorithm.split(' ')[0]}
                 </p>
               </div>
@@ -201,30 +201,30 @@ export const AgentPipelineFlow: React.FC = () => {
       </div>
 
       {/* Selected Agent Inspector Panel */}
-      <div className="p-5 rounded-2xl bg-tripmind-ivory/60 dark:bg-tripmind-charcoal-800/60 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-tripmind-ivory-300 dark:border-tripmind-charcoal-700">
+      <div className="p-5 rounded-2xl bg-[#F7F7F7] dark:bg-zinc-800/60 border border-[#EBEBEB] dark:border-zinc-800 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#EBEBEB] dark:border-zinc-700">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-tripmind-yellow text-tripmind-charcoal-950 flex items-center justify-center shadow-warm-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#FF385C] text-white flex items-center justify-center">
               <selectedAgent.icon className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm font-black text-tripmind-charcoal-900 dark:text-white flex items-center gap-2">
+              <h4 className="text-sm font-bold text-[#222222] dark:text-white flex items-center gap-2">
                 <span>{selectedAgent.name}</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 uppercase tracking-wider text-tripmind-charcoal-600 dark:text-tripmind-charcoal-300">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-700 uppercase tracking-wider text-[#717171] dark:text-zinc-300">
                   {selectedAgent.category}
                 </span>
               </h4>
-              <p className="text-xs text-tripmind-charcoal-500 dark:text-tripmind-charcoal-400 mt-0.5">
+              <p className="text-xs text-[#717171] dark:text-zinc-400 mt-0.5">
                 {selectedAgent.description}
               </p>
             </div>
           </div>
 
-          <div className="text-right flex-shrink-0">
-            <span className="text-[9px] font-black uppercase tracking-wider text-tripmind-charcoal-400 block">
+          <div className="sm:text-right flex-shrink-0">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#717171] dark:text-zinc-400 block">
               Core Algorithm
             </span>
-            <span className="text-xs font-mono font-bold text-tripmind-charcoal-900 dark:text-white">
+            <span className="text-xs font-mono font-semibold text-[#222222] dark:text-white">
               {selectedAgent.algorithm}
             </span>
           </div>
@@ -232,14 +232,14 @@ export const AgentPipelineFlow: React.FC = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
           <div>
-            <span className="text-[10px] font-black uppercase tracking-wider text-tripmind-charcoal-400 block mb-1.5">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#717171] dark:text-zinc-400 block mb-1.5">
               Verified Data Sources
             </span>
             <div className="flex flex-wrap gap-1.5">
               {selectedAgent.dataSources.map((src, i) => (
                 <span
                   key={i}
-                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-tripmind-charcoal-900 text-tripmind-charcoal-700 dark:text-tripmind-charcoal-300 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 text-[11px] font-medium"
+                  className="px-2.5 py-1 rounded-lg bg-white dark:bg-zinc-900 text-[#222222] dark:text-zinc-300 border border-[#EBEBEB] dark:border-zinc-700 text-[11px] font-medium"
                 >
                   {src}
                 </span>
@@ -248,10 +248,10 @@ export const AgentPipelineFlow: React.FC = () => {
           </div>
 
           <div>
-            <span className="text-[10px] font-black uppercase tracking-wider text-tripmind-charcoal-400 block mb-1.5">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#717171] dark:text-zinc-400 block mb-1.5">
               Execution Evidence / Pipeline Assertion
             </span>
-            <div className="p-2.5 rounded-xl bg-white dark:bg-tripmind-charcoal-900 border border-tripmind-ivory-300 dark:border-tripmind-charcoal-700 font-mono text-[11px] text-tripmind-charcoal-800 dark:text-tripmind-charcoal-200">
+            <div className="p-2.5 rounded-xl bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-700 font-mono text-[11px] text-[#222222] dark:text-zinc-200">
               ✓ {selectedAgent.sampleOutput}
             </div>
           </div>

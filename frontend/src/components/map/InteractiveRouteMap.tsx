@@ -15,7 +15,7 @@ export const InteractiveRouteMap: React.FC<InteractiveRouteMapProps> = ({
   destinations = [],
   centerLat,
   centerLng,
-  className = 'h-96 w-full rounded-3xl overflow-hidden shadow-inner border border-tripmind-ivory-300 dark:border-tripmind-charcoal-800',
+  className = 'h-96 w-full rounded-2xl overflow-hidden border border-[#EBEBEB] dark:border-zinc-800',
 }) => {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapInstance = useRef<maplibregl.Map | null>(null);
@@ -63,10 +63,31 @@ export const InteractiveRouteMap: React.FC<InteractiveRouteMapProps> = ({
     };
   }, []);
 
+  // Helper to guard against missing / zero placeholder coordinates
+  const isValidCoord = (lat?: number | null, lng?: number | null): lat is number => {
+    if (typeof lat !== 'number' || typeof lng !== 'number' || Number.isNaN(lat) || Number.isNaN(lng)) {
+      return false;
+    }
+    return !(Math.abs(lat) < 0.0001 && Math.abs(lng) < 0.0001);
+  };
+
+  const escapeHtml = (value: string) =>
+    value
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+
   // Update markers and route lines when day or destinations change
   useEffect(() => {
     const map = mapInstance.current;
     if (!map) return;
+
+    // Ensure container dimensions are measured when switching tabs
+    const resizeTimer = window.setTimeout(() => {
+      map.resize();
+    }, 60);
 
     // Clear existing markers
     markersRef.current.forEach(m => m.remove());
@@ -77,8 +98,9 @@ export const InteractiveRouteMap: React.FC<InteractiveRouteMapProps> = ({
 
     // 1. Add Destination Marker
     destinations.forEach(dest => {
+      if (!isValidCoord(dest.lat, dest.lng)) return;
       const el = document.createElement('div');
-      el.className = 'w-5 h-5 bg-tripmind-coral rounded-full border-2 border-white shadow-lg flex items-center justify-center';
+      el.className = 'w-5 h-5 bg-[#FF385C] rounded-full border-2 border-white shadow-md flex items-center justify-center';
       const m = new maplibregl.Marker({ element: el })
         .setLngLat([dest.lng, dest.lat])
         .setPopup(new maplibregl.Popup({ offset: 12 }).setText(dest.name))
@@ -88,24 +110,30 @@ export const InteractiveRouteMap: React.FC<InteractiveRouteMapProps> = ({
       hasPoints = true;
     });
 
-    // 2. Add Activity Stop Markers
+    // 2. Add Activity Stop Markers & Route Line (strictly valid coords)
+    const coordinates: [number, number][] = [];
+
     if (day && day.activities) {
       day.activities.forEach((act, idx) => {
+        const actLng = act.location?.lng ?? act.place?.lng;
+        const actLat = act.location?.lat ?? act.place?.lat;
+        if (!isValidCoord(actLat, actLng)) return;
+
         const el = document.createElement('div');
         el.className =
-          'w-7 h-7 rounded-full bg-tripmind-yellow text-tripmind-charcoal-950 font-black text-xs flex items-center justify-center border-2 border-tripmind-charcoal-900 shadow-warm-md hover:scale-110 transition-transform cursor-pointer';
+          'w-7 h-7 rounded-full bg-[#FF385C] text-white font-bold text-xs flex items-center justify-center border-2 border-white shadow-md hover:scale-110 transition-transform cursor-pointer';
         el.innerText = `${act.sequence_order || idx + 1}`;
 
-        const actLng = act.location?.lng ?? act.place?.lng ?? 0;
-        const actLat = act.location?.lat ?? act.place?.lat ?? 0;
-        const slotText = (act.slot || act.category || 'Sightseeing').toUpperCase();
-        const placeName = act.place?.name || act.title;
+        const slotText = escapeHtml((act.slot || act.category || 'Sightseeing').toUpperCase());
+        const placeName = escapeHtml(act.place?.name || act.title);
+        const safeTitle = escapeHtml(act.title);
+        const safeTime = escapeHtml(`${act.start_time} - ${act.end_time}`);
 
         const popupContent = `
           <div style="font-family: 'Plus Jakarta Sans', sans-serif; padding: 4px;">
-            <strong style="font-size: 13px; color: #22272E; display: block;">${act.title}</strong>
-            <span style="font-size: 11px; color: #E65353; font-weight: bold;">${slotText} • ${act.start_time} - ${act.end_time}</span>
-            <p style="font-size: 11px; color: #586069; margin: 4px 0 0 0;">${placeName}</p>
+            <strong style="font-size: 13px; color: #222222; display: block;">${safeTitle}</strong>
+            <span style="font-size: 11px; color: #FF385C; font-weight: bold;">${slotText} &bull; ${safeTime}</span>
+            <p style="font-size: 11px; color: #717171; margin: 4px 0 0 0;">${placeName}</p>
           </div>
         `;
 
@@ -116,68 +144,73 @@ export const InteractiveRouteMap: React.FC<InteractiveRouteMapProps> = ({
 
         markersRef.current.push(m);
         bounds.extend([actLng, actLat]);
+        coordinates.push([actLng, actLat]);
         hasPoints = true;
       });
+    }
 
-      // 3. Connect Stops with OSRM Polylines
-      const coordinates = day.activities.map(a => [
-        a.location?.lng ?? a.place?.lng ?? 0,
-        a.location?.lat ?? a.place?.lat ?? 0,
-      ]);
+    const sourceId = 'route-source';
+    const layerId = 'route-layer';
 
-      const sourceId = 'route-source';
-      const layerId = 'route-layer';
-
-      const updateRoute = () => {
-        if (map.getSource(sourceId)) {
-          (map.getSource(sourceId) as maplibregl.GeoJSONSource).setData({
-            type: 'Feature',
-            properties: {},
-            geometry: {
-              type: 'LineString',
-              coordinates,
-            },
-          });
-        } else {
-          map.addSource(sourceId, {
-            type: 'geojson',
-            data: {
-              type: 'Feature',
-              properties: {},
-              geometry: {
-                type: 'LineString',
-                coordinates,
+    const geojsonData: GeoJSON.FeatureCollection =
+      coordinates.length >= 2
+        ? {
+            type: 'FeatureCollection',
+            features: [
+              {
+                type: 'Feature',
+                properties: {},
+                geometry: {
+                  type: 'LineString',
+                  coordinates,
+                },
               },
-            },
-          });
+            ],
+          }
+        : {
+            type: 'FeatureCollection',
+            features: [],
+          };
 
-          map.addLayer({
-            id: layerId,
-            type: 'line',
-            source: sourceId,
-            layout: {
-              'line-join': 'round',
-              'line-cap': 'round',
-            },
-            paint: {
-              'line-color': '#E65353',
-              'line-width': 4,
-              'line-opacity': 0.85,
-            },
-          });
-        }
-      };
-
-      if (map.isStyleLoaded()) {
-        updateRoute();
+    const updateRoute = () => {
+      if (map.getSource(sourceId)) {
+        (map.getSource(sourceId) as maplibregl.GeoJSONSource).setData(geojsonData);
       } else {
-        map.once('load', updateRoute);
+        map.addSource(sourceId, {
+          type: 'geojson',
+          data: geojsonData,
+        });
+
+        map.addLayer({
+          id: layerId,
+          type: 'line',
+          source: sourceId,
+          layout: {
+            'line-join': 'round',
+            'line-cap': 'round',
+          },
+          paint: {
+            'line-color': '#FF385C',
+            'line-width': 3.5,
+            'line-opacity': 0.85,
+          },
+        });
       }
+    };
+
+    if (map.isStyleLoaded()) {
+      updateRoute();
+    } else {
+      map.once('load', updateRoute);
     }
 
     if (hasPoints) {
       map.fitBounds(bounds, { padding: 48, maxZoom: 14 });
     }
+
+    return () => {
+      window.clearTimeout(resizeTimer);
+    };
   }, [day, destinations]);
 
   return <div ref={mapContainer} className={className} />;

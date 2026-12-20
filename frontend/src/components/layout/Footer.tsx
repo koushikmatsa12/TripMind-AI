@@ -19,11 +19,11 @@ export const Footer: React.FC = () => {
               Destinations
             </h4>
             <ul className="space-y-2.5">
-              <li><a href="#destinations" className="hover:underline">Jaipur &amp; Udaipur</a></li>
-              <li><a href="#destinations" className="hover:underline">Varanasi Ghats</a></li>
-              <li><a href="#destinations" className="hover:underline">Goa Coastline</a></li>
-              <li><a href="#destinations" className="hover:underline">Munnar &amp; Alleppey</a></li>
-              <li><a href="#destinations" className="hover:underline">Leh &amp; Ladakh</a></li>
+              <li><Link to="/#destinations" className="hover:underline">Jaipur &amp; Udaipur</Link></li>
+              <li><Link to="/#destinations" className="hover:underline">Varanasi Ghats</Link></li>
+              <li><Link to="/#destinations" className="hover:underline">Goa Coastline</Link></li>
+              <li><Link to="/#destinations" className="hover:underline">Munnar &amp; Alleppey</Link></li>
+              <li><Link to="/#destinations" className="hover:underline">Leh &amp; Ladakh</Link></li>
             </ul>
           </div>
 
@@ -34,8 +34,8 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5">
               <li><Link to="/trips/new" className="hover:underline">New trip</Link></li>
               <li><Link to="/dashboard" className="hover:underline">My trips</Link></li>
-              <li><a href="#studio" className="hover:underline">Sample plans</a></li>
-              <li><a href="#how-it-works" className="hover:underline">How it works</a></li>
+              <li><Link to="/#studio" className="hover:underline">Sample plans</Link></li>
+              <li><Link to="/#how-it-works" className="hover:underline">How it works</Link></li>
             </ul>
           </div>
 
