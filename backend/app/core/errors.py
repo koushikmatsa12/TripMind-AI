@@ -56,7 +56,7 @@ class ExternalServiceUnavailableException(TripMindException):
 class ValidationConstraintException(TripMindException):
     def __init__(self, message: str, violations: Optional[list] = None):
         super().__init__(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=message,
             code="VALIDATION_CONSTRAINT_FAILED",
             extra={"violations": violations or []}

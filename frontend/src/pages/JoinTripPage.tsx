@@ -28,21 +28,21 @@ export const JoinTripPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[75vh] bg-white dark:bg-[#0F0F10] flex items-center justify-center py-16 px-4 sm:px-6">
-      <div className="max-w-md w-full p-8 sm:p-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#EBEBEB] dark:border-zinc-800 shadow-[0_12px_40px_rgba(0,0,0,0.06)] text-center space-y-6">
+    <div className="min-h-[75vh] bg-[#FBF8F3] dark:bg-[#0F0F10] flex items-center justify-center py-16 px-4 sm:px-6 transition-colors">
+      <div className="max-w-md w-full p-8 sm:p-10 rounded-3xl bg-white dark:bg-zinc-900 border border-[#EAE3D5] dark:border-zinc-800 shadow-[0_14px_40px_rgba(28,25,23,0.06)] text-center space-y-6">
         <div className="flex justify-center mb-2">
           <BrandLogo size="lg" />
         </div>
 
         <div>
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F7F7F7] dark:bg-zinc-800 border border-[#EBEBEB] dark:border-zinc-700 text-[11px] font-semibold text-[#222222] dark:text-zinc-200 mb-3">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FFF7ED] dark:bg-zinc-800 border border-[#F0D9C8] dark:border-zinc-700 text-[11px] font-semibold text-[#222222] dark:text-zinc-200 mb-3">
             <Users className="w-3.5 h-3.5 text-[#FF385C]" />
             <span>Trip Invitation</span>
           </span>
           <h1 className="text-2xl font-bold text-[#222222] dark:text-white">
             Join Shared Trip
           </h1>
-          <p className="text-xs text-[#717171] dark:text-zinc-400 mt-1.5 max-w-xs mx-auto leading-relaxed">
+          <p className="text-xs text-[#6B655E] dark:text-zinc-400 mt-1.5 max-w-xs mx-auto leading-relaxed">
             You have been invited to collaborate on a trip itinerary in TripMind.
           </p>
         </div>
