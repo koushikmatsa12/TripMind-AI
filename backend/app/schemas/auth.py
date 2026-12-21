@@ -42,6 +42,10 @@ class UserLogin(BaseSchema):
     password: str
 
 
+class GoogleAuthRequest(BaseSchema):
+    id_token: str = Field(..., min_length=20)
+
+
 class PasswordChangeRequest(BaseSchema):
     current_password: str = Field(..., min_length=1)
     new_password: str = Field(..., min_length=8, max_length=128)

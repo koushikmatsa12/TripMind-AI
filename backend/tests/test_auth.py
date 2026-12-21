@@ -101,3 +101,57 @@ async def test_weak_password_and_rate_limit(async_client: AsyncClient):
     })
     assert blocked.status_code == 429
 
+
+@pytest.mark.asyncio
+async def test_google_oauth_unconfigured_and_login_flow(async_client: AsyncClient, monkeypatch):
+    from app.core.config import settings
+    from app.api.v1 import auth as auth_module
+
+    # Without GOOGLE_CLIENT_ID configured
+    monkeypatch.setattr(settings, "GOOGLE_CLIENT_ID", None)
+    prov_off = await async_client.get("/api/v1/auth/providers")
+    assert prov_off.status_code == 200
+    assert prov_off.json()["data"]["google"]["enabled"] is False
+
+    unconf = await async_client.post("/api/v1/auth/google", json={"id_token": "x" * 32})
+    assert unconf.status_code == 503
+
+    # Configure Google Client ID and verify verified sign-in creates & signs in user
+    monkeypatch.setattr(settings, "GOOGLE_CLIENT_ID", "test-google-client-id.apps.googleusercontent.com")
+    prov_on = await async_client.get("/api/v1/auth/providers")
+    assert prov_on.status_code == 200
+    assert prov_on.json()["data"]["google"]["enabled"] is True
+
+    async def fake_verify(id_token: str, expected_client_id: str) -> dict:
+        if id_token == "bad-token-12345678901234567890":
+            raise auth_module.UnauthorizedException("Invalid or expired Google sign-in token")
+        return {
+            "sub": "google-sub-999111",
+            "email": "ananya.rao@gmail.com",
+            "email_verified": "true",
+            "name": "Ananya Rao",
+        }
+
+    monkeypatch.setattr(auth_module, "_verify_google_id_token", fake_verify)
+
+    bad_resp = await async_client.post("/api/v1/auth/google", json={"id_token": "bad-token-12345678901234567890"})
+    assert bad_resp.status_code == 401
+
+    ok_resp = await async_client.post("/api/v1/auth/google", json={"id_token": "valid-google-id-token-0123456789"})
+    assert ok_resp.status_code == 200
+    token_data = ok_resp.json()["data"]
+    assert token_data["email"] == "ananya.rao@gmail.com"
+    assert token_data["full_name"] == "Ananya Rao"
+
+    me_resp = await async_client.get(
+        "/api/v1/auth/me",
+        headers={"Authorization": f"Bearer {token_data['access_token']}"},
+    )
+    assert me_resp.status_code == 200
+    assert me_resp.json()["data"]["email"] == "ananya.rao@gmail.com"
+
+    # Signing in again reuses same account seamlessly
+    repeat_resp = await async_client.post("/api/v1/auth/google", json={"id_token": "valid-google-id-token-0123456789"})
+    assert repeat_resp.status_code == 200
+    assert repeat_resp.json()["data"]["user_id"] == token_data["user_id"]
+

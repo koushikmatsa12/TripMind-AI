@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Eye, EyeOff, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { GoogleSignInButton } from '../components/auth/GoogleSignInButton';
 
 export const RegisterPage: React.FC = () => {
   const { register } = useAuth();
@@ -42,8 +43,8 @@ export const RegisterPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-[82vh] bg-white dark:bg-[#0F0F10] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center">
-      <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-[#EBEBEB] dark:border-zinc-800 shadow-[0_12px_40px_rgba(0,0,0,0.06)] bg-white dark:bg-zinc-900">
+    <div className="min-h-[82vh] bg-[#FBF8F3] dark:bg-[#0F0F10] py-12 px-4 sm:px-6 lg:px-8 flex items-center justify-center transition-colors">
+      <div className="max-w-4xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden border border-[#EAE3D5] dark:border-zinc-800 shadow-[0_14px_42px_rgba(28,25,23,0.08)] bg-white dark:bg-zinc-900">
         {/* Left Travel Photo Frame */}
         <div className="hidden lg:block lg:col-span-5 relative bg-zinc-900">
           <img
@@ -65,8 +66,8 @@ export const RegisterPage: React.FC = () => {
             <h1 className="text-2xl sm:text-3xl font-bold tracking-[-0.02em] text-[#222222] dark:text-white">
               Create your account
             </h1>
-            <p className="mt-1.5 text-sm text-[#717171] dark:text-zinc-400">
-              Start planning personalized Indian trips in seconds.
+            <p className="mt-1.5 text-sm text-[#6B655E] dark:text-zinc-400">
+              Continue instantly with Google or register with email.
             </p>
           </div>
 
@@ -75,6 +76,21 @@ export const RegisterPage: React.FC = () => {
               {errorMsg}
             </div>
           )}
+
+          {/* Direct Google Sign-Up */}
+          <GoogleSignInButton
+            mode="signup"
+            onSuccess={() => navigate(redirectTarget, { replace: true })}
+            onError={msg => setErrorMsg(msg)}
+          />
+
+          <div className="relative flex items-center py-0.5">
+            <div className="flex-grow border-t border-[#EAE3D5] dark:border-zinc-800" />
+            <span className="shrink mx-3 text-[11px] font-medium uppercase tracking-wider text-[#6B655E] dark:text-zinc-400">
+              or with email
+            </span>
+            <div className="flex-grow border-t border-[#EAE3D5] dark:border-zinc-800" />
+          </div>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

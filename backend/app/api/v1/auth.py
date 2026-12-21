@@ -1,15 +1,21 @@
 """Authentication API Routes."""
 from datetime import datetime, timezone
+import re
+import time
+from uuid import uuid4
 from bson import ObjectId
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+import httpx
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
 from app.api.deps import get_current_user
+from app.core.config import settings
 from app.core.database import get_database
 from app.core.errors import TripMindException, UnauthorizedException
 from app.core.rate_limit import get_client_ip, rate_limiter
 from app.core.security import create_access_token, hash_password, verify_password
 from app.schemas.auth import (
+    GoogleAuthRequest,
     PasswordChangeRequest,
     TokenResponse,
     TravelPreferences,
@@ -21,6 +27,144 @@ from app.schemas.auth import (
 from app.schemas.common import APIResponse
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
+
+
+async def _verify_google_id_token(id_token: str, expected_client_id: str) -> dict:
+    """Verify a Google Identity Services ID token with Google's OpenID endpoint."""
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            resp = await client.get(
+                "https://oauth2.googleapis.com/tokeninfo",
+                params={"id_token": id_token},
+            )
+    except httpx.HTTPError as exc:
+        raise TripMindException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Unable to reach Google identity verification service right now.",
+            code="GOOGLE_VERIFY_UNAVAILABLE",
+        ) from exc
+
+    if resp.status_code != 200:
+        raise UnauthorizedException("Invalid or expired Google sign-in token")
+
+    claims = resp.json()
+    aud = claims.get("aud")
+    iss = claims.get("iss")
+    email = (claims.get("email") or "").strip().lower()
+    email_verified = str(claims.get("email_verified", "")).lower() == "true"
+    sub = claims.get("sub")
+    try:
+        exp_ts = int(claims.get("exp", 0))
+    except (TypeError, ValueError):
+        exp_ts = 0
+
+    if (
+        aud != expected_client_id
+        or iss not in {"accounts.google.com", "https://accounts.google.com"}
+        or not email
+        or not email_verified
+        or not sub
+        or exp_ts <= int(time.time())
+    ):
+        raise UnauthorizedException("Google account verification failed")
+
+    return claims
+
+
+async def _generate_unique_username(db: AsyncIOMotorDatabase, email: str) -> str:
+    """Create a unique URL-safe username derived from the verified Google email."""
+    local_part = re.sub(r"[^a-zA-Z0-9_-]", "", email.split("@", 1)[0]).lower()
+    base = local_part[:28] if len(local_part) >= 3 else f"traveler{local_part}"
+    candidate = base
+    for _ in range(5):
+        if not await db.users.find_one({"username": candidate}):
+            return candidate
+        candidate = f"{base[:22]}_{uuid4().hex[:6]}"
+    return f"traveler_{uuid4().hex[:8]}"
+
+
+@router.get("/providers", response_model=APIResponse[dict])
+async def get_auth_providers():
+    """Return configured sign-in providers so the client enables Google OAuth cleanly."""
+    client_id = (settings.GOOGLE_CLIENT_ID or "").strip() or None
+    return APIResponse(
+        data={
+            "google": {
+                "enabled": bool(client_id),
+                "client_id": client_id,
+            }
+        }
+    )
+
+
+@router.post("/google", response_model=APIResponse[TokenResponse])
+async def google_login(
+    req: GoogleAuthRequest,
+    request: Request,
+    db: AsyncIOMotorDatabase = Depends(get_database)
+):
+    """Verify Google ID token and issue a TripMind session token."""
+    client_id = (settings.GOOGLE_CLIENT_ID or "").strip()
+    if not client_id:
+        raise TripMindException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Google Sign-In is not configured on this server. Set GOOGLE_CLIENT_ID in backend configuration.",
+            code="GOOGLE_AUTH_UNCONFIGURED",
+        )
+
+    rate_limiter.check(f"google_login:{get_client_ip(request)}", max_requests=15, window_seconds=60)
+    claims = await _verify_google_id_token(req.id_token, client_id)
+
+    email = claims["email"].strip().lower()
+    google_sub = claims["sub"]
+    full_name = (claims.get("name") or email.split("@", 1)[0]).strip()[:100]
+
+    user = await db.users.find_one({"$or": [{"google_sub": google_sub}, {"email": email}]})
+    if user:
+        if not user.get("is_active", True):
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account is disabled")
+        updates = {}
+        if not user.get("google_sub"):
+            updates["google_sub"] = google_sub
+        if not user.get("auth_provider"):
+            updates["auth_provider"] = "password+google" if user.get("password_hash") else "google"
+        if updates:
+            await db.users.update_one({"_id": user["_id"]}, {"$set": updates})
+        user_id = str(user["_id"])
+        token_version = int(user.get("token_version", 0))
+        username = user["username"]
+        display_name = user.get("full_name") or full_name
+    else:
+        username = await _generate_unique_username(db, email)
+        user_doc = {
+            "email": email,
+            "username": username,
+            "full_name": full_name,
+            "password_hash": "",
+            "google_sub": google_sub,
+            "auth_provider": "google",
+            "is_active": True,
+            "is_admin": False,
+            "token_version": 0,
+            "preferences": TravelPreferences().model_dump(),
+            "created_at": datetime.now(timezone.utc),
+        }
+        result = await db.users.insert_one(user_doc)
+        user_id = str(result.inserted_id)
+        token_version = 0
+        display_name = full_name
+
+    token = create_access_token(subject=user_id, token_version=token_version)
+    return APIResponse(
+        data=TokenResponse(
+            access_token=token,
+            user_id=user_id,
+            email=email,
+            username=username,
+            full_name=display_name,
+        ),
+        message="Signed in with Google",
+    )
 
 
 @router.post("/register", response_model=APIResponse[TokenResponse], status_code=status.HTTP_201_CREATED)

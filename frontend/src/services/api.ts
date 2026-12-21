@@ -75,7 +75,12 @@ class ApiClient {
     }
 
     if (!response.ok) {
-      if (response.status === 401 && !endpoint.startsWith('/auth/login') && !endpoint.startsWith('/auth/register')) {
+      if (
+        response.status === 401 &&
+        !endpoint.startsWith('/auth/login') &&
+        !endpoint.startsWith('/auth/register') &&
+        !endpoint.startsWith('/auth/google')
+      ) {
         this.setToken(null);
       }
       const errorMsg =
@@ -103,6 +108,19 @@ class ApiClient {
     const data = await this.request<{ access_token: string; user_id: string; email: string; username: string; full_name: string }>('/auth/register', {
       method: 'POST',
       body: JSON.stringify(payload),
+    });
+    this.setToken(data.access_token);
+    return data;
+  }
+
+  async getAuthProviders(): Promise<{ google: { enabled: boolean; client_id: string | null } }> {
+    return this.request<{ google: { enabled: boolean; client_id: string | null } }>('/auth/providers');
+  }
+
+  async googleLogin(idToken: string) {
+    const data = await this.request<{ access_token: string; user_id: string; email: string; username: string; full_name: string }>('/auth/google', {
+      method: 'POST',
+      body: JSON.stringify({ id_token: idToken }),
     });
     this.setToken(data.access_token);
     return data;

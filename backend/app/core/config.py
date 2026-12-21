@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     SECRET_KEY: str = "dev-insecure-secret-key-change-in-production-123456789012"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
+    GOOGLE_CLIENT_ID: Optional[str] = None
     
     # CORS (accepts JSON array string, comma-separated URLs, or list)
     BACKEND_CORS_ORIGINS: Union[List[str], str] = [
