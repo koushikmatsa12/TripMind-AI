@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: tripmind-ai-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: MONGODB_DB_NAME
+        value: tripmind_ai
+      - key: MONGODB_FORCE_MOCK
+        value: "false"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: BACKEND_CORS_ORIGINS
+        value: '["http://localhost:5173"]'
