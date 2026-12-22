@@ -12,6 +12,10 @@
 
 > **TripMind AI** is an evidence-based, full-stack, multi-agent AI travel planning platform engineered for realistic journeys. Built with a genuine multi-agent swarm, deterministic route optimization (Google OR-Tools), OpenStreetMap geodata, live weather forecasting (Open-Meteo), and real-time group collaboration.
 
+### Live Demo
+- **Live App (Frontend):** [https://frontend-eight-ebon-35.vercel.app](https://frontend-eight-ebon-35.vercel.app)
+- **API Health (Backend):** [https://tripmind-backend-six.vercel.app/api/v1/health](https://tripmind-backend-six.vercel.app/api/v1/health)
+
 ---
 
 ## 1. Core Vision & Principles
