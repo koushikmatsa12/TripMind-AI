@@ -67,8 +67,11 @@ class DatabaseManager:
 
     async def health_check(self) -> dict:
         """Check live database health."""
-        if not self.is_connected or self.client is None:
-            return {"status": "unhealthy", "connected": False, "is_mock": False, "error": "Database disconnected"}
+        if not self.is_connected or self.client is None or self.db is None:
+            try:
+                await self.connect()
+            except Exception as exc:
+                return {"status": "unhealthy", "connected": False, "is_mock": False, "error": str(exc)}
         
         if self.is_mock:
             return {"status": "healthy_mock", "connected": True, "is_mock": True, "message": "In-memory test database"}
@@ -124,8 +127,10 @@ class DatabaseManager:
 db_manager = DatabaseManager()
 
 
-def get_database() -> AsyncIOMotorDatabase:
-    """Dependency / accessor for the active database."""
+async def get_database() -> AsyncIOMotorDatabase:
+    """Dependency / accessor for the active database (supports serverless lazy cold-start connect)."""
+    if db_manager.db is None or not db_manager.is_connected:
+        await db_manager.connect()
     if db_manager.db is None:
-        raise RuntimeError("Database not initialized. Ensure app startup event ran.")
+        raise RuntimeError("Database not initialized.")
     return db_manager.db
